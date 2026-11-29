@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-29T13:17:56.450Z",
+  "generated_at": "2026-11-29T14:20:01.925Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "21c5fc6b084654e5",
   "stats": {
-    "total_videos": 53,
-    "all_videos": 71,
+    "total_videos": 54,
+    "all_videos": 72,
     "excluded_trial": 18,
-    "total_views": 896612,
-    "views_counted_over": 53,
+    "total_views": 896900,
+    "views_counted_over": 54,
     "views_sample": false,
     "top_visible_views": 242127,
     "top_visible_id": "17943051837086700",
-    "shown": 53,
+    "shown": 54,
     "hidden": 0,
     "embed": 1,
     "missing_media_url": 1,
@@ -21,6 +21,32 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": true,
+      "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18075636083597628.mp4",
+      "full_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18075636083597628.full.mp4",
+      "rail_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18075636083597628.rail.mp4",
+      "poster_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18075636083597628.webp",
+      "lqip": "data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAADwBgCdASoYACsAPu1oqU6ppiOiMBqoATAdiWoAuzLKbpR/CEK8uU7bmWs/1y8rdyQ5EAFfka+WbtiQMAUxv0QAAP72gu1lbl9ToDQcIDihMmwTajD8ll8vT8+HHlWvSSeOKo4ioUOXe8hvEKP68SvaeFRUFcZC8ShzbtghnyvVgNLM3XwGjeRIFuwwiszAilG+C26N0c0kvOsdkxV90feJtkCvGf1XfyVVBcjgu9NlKooi3V47DM4zkCLG72K6rg3L0vg/i7uQJlDeGX7/6KbUpmYVNBUGxCcPF+B220Jxbleno7cOgayAmf3UotDxWmbkn/VmEbbYy+rAg4d91jcwa4xBm+0WKfd1QAAA",
+      "width": 720,
+      "height": 1280,
+      "duration": 19,
+      "playback": "file",
+      "id": "18075636083597628",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgU9KRDyW5b/",
+      "timestamp": "2026-11-29T13:40:37+0000",
+      "caption": "ככה הייתי עושה את הפרומו להופעת הבכורה של ליאם גולן 🚪\nהחדר מהעטיפה של 4U נפתח ישר לבמה של רדינג 3.\n\n20.1 · רדינג 3 · תל אביב\n@liam_golan\n\nנוצר ב-AI.\n#ליאםגולן #רדינג3 #הופעה",
+      "lane": "reels",
+      "visible": true,
+      "status": "shown",
+      "is_shared_to_feed": true,
+      "flag_reason": "",
+      "views": 253,
+      "likes": 10,
+      "niche": "events",
+      "niche_source": "gemini"
+    },
     {
       "has_video": false,
       "id": "17979480198154805",
@@ -34,8 +60,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
-      "likes": 0
+      "views": 495,
+      "likes": 1
     },
     {
       "has_video": false,
@@ -50,7 +76,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
+      "views": 291,
       "likes": 0
     },
     {
@@ -66,8 +92,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
-      "likes": 0
+      "views": 410,
+      "likes": 1
     },
     {
       "has_video": false,
@@ -82,8 +108,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
-      "likes": 0
+      "views": 512,
+      "likes": 4
     },
     {
       "has_video": false,
@@ -98,8 +124,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
-      "likes": 0
+      "views": 437,
+      "likes": 2
     },
     {
       "has_video": false,
@@ -114,8 +140,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1228,
-      "likes": 13
+      "views": 1569,
+      "likes": 19
     },
     {
       "has_video": false,
@@ -130,7 +156,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1509,
+      "views": 1522,
       "likes": 8
     },
     {
@@ -146,7 +172,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3268,
+      "views": 3316,
       "likes": 20
     },
     {
@@ -178,7 +204,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 116,
+      "views": 117,
       "likes": 1
     },
     {
@@ -210,7 +236,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 219,
+      "views": 220,
       "likes": 1
     },
     {
@@ -226,7 +252,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1235,
+      "views": 1237,
       "likes": 13
     },
     {
@@ -258,7 +284,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3345,
+      "views": 3347,
       "likes": 57
     },
     {
@@ -298,7 +324,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8388,
+      "views": 8391,
       "likes": 162,
       "niche": "sport",
       "niche_source": "gemini"
@@ -324,7 +350,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1158,
+      "views": 1161,
       "likes": 54,
       "niche": "pov",
       "niche_source": "gemini"
@@ -350,7 +376,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 729,
+      "views": 733,
       "likes": 39,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -376,7 +402,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14112,
+      "views": 14118,
       "likes": 138,
       "niche": "pov",
       "niche_source": "gemini"
@@ -418,7 +444,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1178,
+      "views": 1179,
       "likes": 64,
       "niche": "pov",
       "niche_source": "gemini"
@@ -444,7 +470,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 10754,
+      "views": 10756,
       "likes": 467,
       "niche": "pov",
       "niche_source": "gemini"
@@ -470,7 +496,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2105,
+      "views": 2107,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -496,7 +522,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 986,
+      "views": 988,
       "likes": 22,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -522,8 +548,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4142,
-      "likes": 45,
+      "views": 4144,
+      "likes": 46,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -574,7 +600,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1865,
+      "views": 1866,
       "likes": 39,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -677,7 +703,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12764,
+      "views": 12765,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -1341,7 +1367,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52243,
+      "views": 52251,
       "likes": 1139,
       "playback": "file",
       "niche": "comedy",

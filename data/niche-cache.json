@@ -75,6 +75,11 @@
       "hash": "15fb4c0ccfdc9ad1",
       "niche": "sport",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-11-24"
+    },
+    "18075636083597628": {
+      "hash": "cdff3d47e565e754",
+      "niche": "events",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-11-29"
     }
   }
 }
