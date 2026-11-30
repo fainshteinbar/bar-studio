@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-30T04:17:50.182Z",
+  "generated_at": "2026-11-30T08:17:39.771Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 54,
-    "all_videos": 66,
-    "excluded_trial": 12,
-    "total_views": 898663,
+    "all_videos": 68,
+    "excluded_trial": 14,
+    "total_views": 898740,
     "views_counted_over": 54,
     "views_sample": false,
-    "top_visible_views": 242136,
+    "top_visible_views": 242142,
     "top_visible_id": "17943051837086700",
     "shown": 54,
     "hidden": 0,
@@ -21,6 +21,38 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18238852387322569",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgWnMEuSuBq/",
+      "timestamp": "2026-11-30T05:05:18+0000",
+      "caption": "Send this to whoever always blames the washing machine.\n\nMade with @kolbo.ai 🎬\n#pov #aivideo #laundry",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 177,
+      "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18135439997510039",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgWnGQcyqds/",
+      "timestamp": "2026-11-30T05:04:39+0000",
+      "caption": "Send this to whoever always blames the washing machine.\n\nMade with @kolbo.ai 🎬\n#pov #aivideo #laundry",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 1391,
+      "likes": 11
+    },
     {
       "has_video": false,
       "id": "18109270598365541",
@@ -34,8 +66,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
-      "likes": 0
+      "views": 1712,
+      "likes": 5
     },
     {
       "has_video": true,
@@ -58,7 +90,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1813,
+      "views": 1852,
       "likes": 39,
       "niche": "events",
       "niche_source": "gemini"
@@ -76,7 +108,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3443,
+      "views": 3449,
       "likes": 20
     },
     {
@@ -92,7 +124,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 136,
+      "views": 138,
       "likes": 1
     },
     {
@@ -140,8 +172,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 244,
-      "likes": 1
+      "views": 248,
+      "likes": 2
     },
     {
       "has_video": false,
@@ -228,7 +260,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8400,
+      "views": 8403,
       "likes": 162,
       "niche": "sport",
       "niche_source": "gemini"
@@ -254,7 +286,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1166,
+      "views": 1167,
       "likes": 55,
       "niche": "pov",
       "niche_source": "gemini"
@@ -306,7 +338,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14159,
+      "views": 14168,
       "likes": 138,
       "niche": "pov",
       "niche_source": "gemini"
@@ -374,7 +406,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 10798,
+      "views": 10803,
       "likes": 469,
       "niche": "pov",
       "niche_source": "gemini"
@@ -426,7 +458,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 990,
+      "views": 991,
       "likes": 22,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -478,7 +510,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 541,
+      "views": 542,
       "likes": 14,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -556,7 +588,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4707,
+      "views": 4708,
       "likes": 45,
       "niche": "food",
       "niche_source": "gemini"
@@ -582,7 +614,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1784,
+      "views": 1785,
       "likes": 14,
       "niche": "pov",
       "niche_source": "gemini"
@@ -607,7 +639,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12766,
+      "views": 12768,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -633,7 +665,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3601,
+      "views": 3604,
       "likes": 19,
       "playback": "file",
       "niche": "comedy",
@@ -659,7 +691,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49752,
+      "views": 49754,
       "likes": 123,
       "playback": "file",
       "niche": "comedy",
@@ -1219,7 +1251,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106594,
+      "views": 106595,
       "likes": 4653,
       "playback": "file",
       "niche": "sport",
@@ -1271,7 +1303,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52281,
+      "views": 52283,
       "likes": 1141,
       "playback": "file",
       "niche": "comedy",
@@ -1323,7 +1355,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242136,
+      "views": 242142,
       "likes": 5139,
       "playback": "file",
       "niche": "food",
