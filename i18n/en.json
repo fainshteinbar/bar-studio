@@ -283,6 +283,13 @@
       "wa": "Message me on WhatsApp"
     },
     "wa_prefill": "Hi Bar, I read the guide and I want an AI video for...",
-    "back_home": "All the work"
+    "back_home": "All the work",
+    "tool": {
+      "eyebrow": "The tool I work with",
+      "title": "I make the videos here in Kolbo AI",
+      "sub": "Sign up through the link and get 30% off your first three months. The code BARFAIN30 is applied automatically, or enter it on the payment page.",
+      "link": "Open Kolbo",
+      "note": "First purchase only, not on annual plans."
+    }
   }
 }

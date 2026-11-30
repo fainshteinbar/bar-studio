@@ -62,3 +62,7 @@
   .g-hero { padding-block-start: 96px; }
   .g-sector { grid-template-columns: minmax(180px, 42%) minmax(0, 1fr); gap: 28px; }
 }
+.g-tool { margin-block-start: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 28px; border: 1px solid rgb(255 255 255 / 0.14); }
+.g-tool-title { margin-block-start: 8px; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; line-height: 1.2; }
+.g-tool-sub { margin-block: 12px 24px; font-size: 1.05rem; max-inline-size: 52ch; opacity: 0.85; }
+.g-tool-note { margin-block-start: 14px; font-size: 0.85rem; opacity: 0.6; }
