@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-02T00:17:36.625Z",
+  "generated_at": "2026-12-02T06:17:43.940Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 54,
-    "all_videos": 79,
-    "excluded_trial": 25,
-    "total_views": 899256,
+    "all_videos": 77,
+    "excluded_trial": 23,
+    "total_views": 899296,
     "views_counted_over": 54,
     "views_sample": false,
     "top_visible_views": 242180,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "18103186334437474",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgb4F0HyMCw/",
+      "timestamp": "2026-12-02T06:09:43+0000",
+      "caption": "כל ערב חנוכה אותו תור. רק לי יש אמא כזאת 🍩\nתייגו את מי שתמיד מגיע אחרון לסופגניות\nנוצר עם Kolbo 🎬\n#חנוכה #סופגניות #רולאדין #אמא #נוצרבAI",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "has_video": false,
       "id": "18224043631349345",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/DgacUPiST23/",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1669,
+      "views": 1722,
       "likes": 12
     },
     {
@@ -50,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 4021,
+      "views": 4097,
       "likes": 27
     },
     {
@@ -66,8 +82,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 904,
-      "likes": 0
+      "views": 1732,
+      "likes": 3
     },
     {
       "has_video": false,
@@ -82,7 +98,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1834,
+      "views": 1843,
       "likes": 5
     },
     {
@@ -98,24 +114,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1630,
+      "views": 1658,
       "likes": 5
-    },
-    {
-      "has_video": false,
-      "id": "18088470353705856",
-      "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgaWjUCyfrP/",
-      "timestamp": "2026-12-01T15:56:55+0000",
-      "caption": "Every family has one dad who says “it’s fine” 🔥 #hanukkah #dad #aivideo",
-      "lane": "reels",
-      "visible": false,
-      "status": "excluded-trial",
-      "excluded": "trial",
-      "is_shared_to_feed": false,
-      "flag_reason": "",
-      "views": 238,
-      "likes": 0
     },
     {
       "has_video": false,
@@ -130,7 +130,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3654,
+      "views": 3699,
       "likes": 11
     },
     {
@@ -146,7 +146,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1755,
+      "views": 1766,
       "likes": 3
     },
     {
@@ -162,7 +162,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1389,
+      "views": 1421,
       "likes": 4
     },
     {
@@ -178,7 +178,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3378,
+      "views": 3411,
       "likes": 16
     },
     {
@@ -194,7 +194,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1914,
+      "views": 1921,
       "likes": 6
     },
     {
@@ -210,7 +210,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1488,
+      "views": 1492,
       "likes": 1
     },
     {
@@ -226,40 +226,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1208,
-      "likes": 3
-    },
-    {
-      "has_video": false,
-      "id": "18166586119494229",
-      "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgaRv5fSq7N/",
-      "timestamp": "2026-12-01T15:14:55+0000",
-      "caption": "Sending this to the family group before Friday 😂 #hanukkah #homevideo #aivideo",
-      "lane": "reels",
-      "visible": false,
-      "status": "excluded-trial",
-      "excluded": "trial",
-      "is_shared_to_feed": false,
-      "flag_reason": "",
-      "views": 175,
-      "likes": 0
-    },
-    {
-      "has_video": false,
-      "id": "18053219009823150",
-      "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgaRrTkSxcT/",
-      "timestamp": "2026-12-01T15:14:23+0000",
-      "caption": "Send this to the friend who’d miss the last boat. #pompeii #history #aivideo",
-      "lane": "reels",
-      "visible": false,
-      "status": "excluded-trial",
-      "excluded": "trial",
-      "is_shared_to_feed": false,
-      "flag_reason": "",
-      "views": 157,
-      "likes": 0
+      "views": 1555,
+      "likes": 4
     },
     {
       "has_video": false,
@@ -274,7 +242,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1768,
+      "views": 1775,
       "likes": 11
     },
     {
@@ -290,7 +258,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1453,
+      "views": 1454,
       "likes": 10
     },
     {
@@ -306,7 +274,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2002,
+      "views": 2004,
       "likes": 7
     },
     {
@@ -322,7 +290,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1530,
+      "views": 1532,
       "likes": 19
     },
     {
@@ -346,7 +314,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1950,
+      "views": 1951,
       "likes": 40,
       "niche": "events",
       "niche_source": "gemini"
@@ -412,7 +380,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3354,
+      "views": 3359,
       "likes": 57
     },
     {
@@ -530,7 +498,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14227,
+      "views": 14229,
       "likes": 138,
       "niche": "pov",
       "niche_source": "gemini"
@@ -557,7 +525,7 @@
       "is_shared_to_feed": true,
       "flag_reason": "",
       "views": 1183,
-      "likes": 65,
+      "likes": 64,
       "niche": "pov",
       "niche_source": "gemini"
     },
@@ -582,7 +550,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 10875,
+      "views": 10883,
       "likes": 469,
       "niche": "pov",
       "niche_source": "gemini"
@@ -608,7 +576,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2119,
+      "views": 2120,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -660,7 +628,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4184,
+      "views": 4185,
       "likes": 46,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -815,7 +783,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12778,
+      "views": 12780,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -867,7 +835,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49770,
+      "views": 49782,
       "likes": 123,
       "playback": "file",
       "niche": "comedy",
@@ -1219,8 +1187,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53005,
-      "likes": 860,
+      "views": 53017,
+      "likes": 862,
       "playback": "file",
       "niche": "pov",
       "niche_source": "manual"
@@ -1817,7 +1785,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2495,
+      "views": 2496,
       "likes": 12,
       "playback": "file",
       "niche": "comedy",
