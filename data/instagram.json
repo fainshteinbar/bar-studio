@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-03T15:17:44.744Z",
+  "generated_at": "2026-12-03T17:17:53.236Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 55,
-    "all_videos": 81,
-    "excluded_trial": 26,
-    "total_views": 921341,
+    "all_videos": 82,
+    "excluded_trial": 27,
+    "total_views": 921566,
     "views_counted_over": 55,
     "views_sample": false,
     "top_visible_views": 242221,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "17876339898643290",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgfiwPoSZrc/",
+      "timestamp": "2026-12-03T16:22:18+0000",
+      "caption": "תייגו את החבר שהוציא הכי הרבה גימלים בצבא 🤒\n\nנוצר ב-@kolbo.ai",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 115,
+      "likes": 2
+    },
+    {
+      "has_video": false,
       "id": "18082829798739286",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/DgfUAPQynzt/",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 130,
+      "views": 133,
       "likes": 0
     },
     {
@@ -50,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1417,
+      "views": 1418,
       "likes": 18
     },
     {
@@ -66,7 +82,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2651,
+      "views": 2655,
       "likes": 28
     },
     {
@@ -106,8 +122,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 21547,
-      "likes": 288,
+      "views": 21739,
+      "likes": 289,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -140,7 +156,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 4253,
+      "views": 4261,
       "likes": 27
     },
     {
@@ -156,7 +172,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1842,
+      "views": 1843,
       "likes": 4
     },
     {
@@ -188,7 +204,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1751,
+      "views": 1753,
       "likes": 5
     },
     {
@@ -204,7 +220,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3774,
+      "views": 3776,
       "likes": 13
     },
     {
@@ -252,7 +268,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3598,
+      "views": 3606,
       "likes": 18
     },
     {
@@ -348,7 +364,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2014,
+      "views": 2015,
       "likes": 7
     },
     {
@@ -388,7 +404,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1990,
+      "views": 1992,
       "likes": 40,
       "niche": "events",
       "niche_source": "gemini"
@@ -494,7 +510,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8436,
+      "views": 8437,
       "likes": 164,
       "niche": "sport",
       "niche_source": "gemini"
@@ -572,8 +588,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14391,
-      "likes": 138,
+      "views": 14410,
+      "likes": 139,
       "niche": "pov",
       "niche_source": "gemini"
     },
@@ -702,8 +718,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4202,
-      "likes": 46,
+      "views": 4203,
+      "likes": 47,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -857,7 +873,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12783,
+      "views": 12785,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -1115,7 +1131,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1079,
+      "views": 1080,
       "likes": 20,
       "playback": "file",
       "niche": "food",
@@ -1261,7 +1277,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53040,
+      "views": 53043,
       "likes": 862,
       "playback": "file",
       "niche": "pov",
@@ -1443,7 +1459,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 160449,
+      "views": 160450,
       "likes": 138,
       "playback": "file",
       "niche": "food",
@@ -1495,7 +1511,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4809,
+      "views": 4810,
       "likes": 110,
       "playback": "file",
       "niche": "comedy",
@@ -1521,7 +1537,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52351,
+      "views": 52353,
       "likes": 1142,
       "playback": "file",
       "niche": "comedy",
