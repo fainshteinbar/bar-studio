@@ -80,6 +80,11 @@
       "hash": "cdff3d47e565e754",
       "niche": "events",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-11-29"
+    },
+    "18103186334437474": {
+      "hash": "8b3393efefb469cb",
+      "niche": "comedy",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-03"
     }
   }
 }
