@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-05T19:17:42.748Z",
+  "generated_at": "2026-12-06T05:17:44.264Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 55,
-    "all_videos": 82,
-    "excluded_trial": 27,
-    "total_views": 922634,
+    "all_videos": 83,
+    "excluded_trial": 28,
+    "total_views": 922735,
     "views_counted_over": 55,
     "views_sample": false,
-    "top_visible_views": 242273,
+    "top_visible_views": 242280,
     "top_visible_id": "17943051837086700",
     "shown": 55,
     "hidden": 0,
@@ -23,34 +23,50 @@
   "items": [
     {
       "has_video": false,
-      "id": "17876339898643290",
+      "id": "18458116084122910",
       "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgfiwPoSZrc/",
-      "timestamp": "2026-12-03T16:22:18+0000",
-      "caption": "תייגו את החבר שהוציא הכי הרבה גימלים בצבא 🤒\n\nנוצר ב-@kolbo.ai",
+      "permalink": "https://www.instagram.com/reel/DgmCacmy7_9/",
+      "timestamp": "2026-12-06T04:52:04+0000",
+      "caption": "The real hero never got the credit 🥲\nTag the Mr. Satan in your office\n#dragonball #dbz #cellgames #mrsatan",
       "lane": "reels",
       "visible": false,
       "status": "excluded-trial",
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 739,
-      "likes": 9
+      "views": 67,
+      "likes": 0
     },
     {
       "has_video": false,
-      "id": "18082829798739286",
+      "id": "18004836704813112",
       "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgfUAPQynzt/",
-      "timestamp": "2026-12-03T14:11:08+0000",
-      "caption": "Send this to the friend who takes credit for the group project.\n\nMade with Kolbo AI\n\n#dragonball #dbz #cellgames #gohan #anime",
+      "permalink": "https://www.instagram.com/reel/Dgl_PyJOWuc/",
+      "timestamp": "2026-12-06T04:24:52+0000",
+      "caption": "הילד שעטש עליי בביקורופא, אני מחפש אותך 🤧\nתייגו את מי שהוציא איתכם גימלים\n#גימלים #צבא #ביקורופא",
       "lane": "reels",
       "visible": false,
       "status": "excluded-trial",
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 133,
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18147262771525403",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgl_HqhyABo/",
+      "timestamp": "2026-12-06T04:23:10+0000",
+      "caption": "באתי לזייף שיעול. יצאתי עם שיעול אמיתי 🤒\nשלחו לחבר שתמיד “חולה” ביום ראשון\n#גימלים #צבא #ביקורופא",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 0,
       "likes": 0
     },
     {
@@ -82,7 +98,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2692,
+      "views": 2703,
       "likes": 28
     },
     {
@@ -98,7 +114,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1770,
+      "views": 1771,
       "likes": 32
     },
     {
@@ -122,8 +138,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22396,
-      "likes": 295,
+      "views": 22444,
+      "likes": 296,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -156,8 +172,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 4325,
-      "likes": 29
+      "views": 4332,
+      "likes": 30
     },
     {
       "has_video": false,
@@ -172,7 +188,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1872,
+      "views": 1873,
       "likes": 4
     },
     {
@@ -204,7 +220,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1755,
+      "views": 1757,
       "likes": 5
     },
     {
@@ -220,7 +236,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3805,
+      "views": 3806,
       "likes": 13
     },
     {
@@ -236,7 +252,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1804,
+      "views": 1805,
       "likes": 3
     },
     {
@@ -348,7 +364,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1489,
+      "views": 1491,
       "likes": 10
     },
     {
@@ -364,7 +380,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2058,
+      "views": 2066,
       "likes": 7
     },
     {
@@ -404,7 +420,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2029,
+      "views": 2032,
       "likes": 41,
       "niche": "events",
       "niche_source": "gemini"
@@ -510,7 +526,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8437,
+      "views": 8438,
       "likes": 164,
       "niche": "sport",
       "niche_source": "gemini"
@@ -588,7 +604,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14527,
+      "views": 14540,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -640,7 +656,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 10993,
+      "views": 11006,
       "likes": 471,
       "niche": "pov",
       "niche_source": "gemini"
@@ -770,7 +786,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1877,
+      "views": 1879,
       "likes": 39,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -925,7 +941,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49816,
+      "views": 49817,
       "likes": 124,
       "playback": "file",
       "niche": "comedy",
@@ -1131,7 +1147,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1082,
+      "views": 1083,
       "likes": 20,
       "playback": "file",
       "niche": "food",
@@ -1177,7 +1193,7 @@
       "is_shared_to_feed": false,
       "flag_reason": "",
       "views": 5329,
-      "likes": 308
+      "likes": 307
     },
     {
       "has_video": true,
@@ -1277,7 +1293,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53057,
+      "views": 53058,
       "likes": 862,
       "playback": "file",
       "niche": "pov",
@@ -1407,7 +1423,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 25946,
+      "views": 25950,
       "likes": 358,
       "playback": "file",
       "niche": "pov",
@@ -1485,7 +1501,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106619,
+      "views": 106622,
       "likes": 4653,
       "playback": "file",
       "niche": "sport",
@@ -1511,7 +1527,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4817,
+      "views": 4818,
       "likes": 110,
       "playback": "file",
       "niche": "comedy",
@@ -1589,7 +1605,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242273,
+      "views": 242280,
       "likes": 5141,
       "playback": "file",
       "niche": "food",
@@ -1771,7 +1787,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6272,
+      "views": 6273,
       "likes": 92,
       "playback": "file",
       "niche": "comedy",
@@ -1823,7 +1839,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 58642,
+      "views": 58644,
       "likes": 2084,
       "playback": "file",
       "niche": "sport",
