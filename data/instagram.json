@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-06T12:17:32.532Z",
+  "generated_at": "2026-12-06T13:17:32.257Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 55,
-    "all_videos": 83,
-    "excluded_trial": 28,
-    "total_views": 922827,
+    "all_videos": 84,
+    "excluded_trial": 29,
+    "total_views": 922847,
     "views_counted_over": 55,
     "views_sample": false,
-    "top_visible_views": 242283,
+    "top_visible_views": 242284,
     "top_visible_id": "17943051837086700",
     "shown": 55,
     "hidden": 0,
@@ -21,6 +21,22 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18102312422206736",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgm2TPTSt6a/",
+      "timestamp": "2026-12-06T12:25:24+0000",
+      "caption": "תייגו את מי שתמיד נכנס עם “רק שאלה” 😤\n\n#ביקורופא #גימלים #רקשאלה #תורלרופא",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 141,
+      "likes": 0
+    },
     {
       "has_video": false,
       "id": "17912110545598585",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1057,
+      "views": 1098,
       "likes": 10
     },
     {
@@ -50,8 +66,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 307,
-      "likes": 0
+      "views": 387,
+      "likes": 1
     },
     {
       "has_video": false,
@@ -66,7 +82,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 156,
+      "views": 157,
       "likes": 0
     },
     {
@@ -138,7 +154,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22484,
+      "views": 22495,
       "likes": 298,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -172,7 +188,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 4332,
+      "views": 4333,
       "likes": 30
     },
     {
@@ -220,7 +236,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1758,
+      "views": 1759,
       "likes": 5
     },
     {
@@ -236,7 +252,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3811,
+      "views": 3812,
       "likes": 13
     },
     {
@@ -284,7 +300,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3615,
+      "views": 3616,
       "likes": 18
     },
     {
@@ -332,7 +348,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1714,
+      "views": 1715,
       "likes": 5
     },
     {
@@ -734,7 +750,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4210,
+      "views": 4212,
       "likes": 47,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -889,7 +905,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12787,
+      "views": 12789,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -1018,7 +1034,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 721,
+      "views": 723,
       "likes": 23,
       "niche": "realestate",
       "niche_source": "manual"
@@ -1553,7 +1569,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52389,
+      "views": 52390,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
@@ -1605,7 +1621,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242283,
+      "views": 242284,
       "likes": 5141,
       "playback": "file",
       "niche": "food",
@@ -1839,7 +1855,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 58647,
+      "views": 58648,
       "likes": 2084,
       "playback": "file",
       "niche": "sport",
