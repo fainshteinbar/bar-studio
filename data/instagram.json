@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:39:43.997Z",
+  "generated_at": "2026-12-08T15:17:52.367Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,10 +8,10 @@
     "total_videos": 57,
     "all_videos": 91,
     "excluded_trial": 34,
-    "total_views": 934393,
+    "total_views": 934454,
     "views_counted_over": 57,
     "views_sample": false,
-    "top_visible_views": 242327,
+    "top_visible_views": 242329,
     "top_visible_id": "17943051837086700",
     "shown": 57,
     "hidden": 0,
@@ -34,7 +34,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1844,
+      "views": 1845,
       "likes": 15
     },
     {
@@ -50,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 154,
+      "views": 155,
       "likes": 0
     },
     {
@@ -122,8 +122,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5413,
-      "likes": 49,
+      "views": 5469,
+      "likes": 50,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -400,7 +400,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1811,
+      "views": 1813,
       "likes": 3
     },
     {
@@ -752,7 +752,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14616,
+      "views": 14617,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1701,7 +1701,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52422,
+      "views": 52424,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
@@ -1753,8 +1753,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242327,
-      "likes": 5143,
+      "views": 242329,
+      "likes": 5144,
       "playback": "file",
       "niche": "food",
       "niche_source": "manual"
