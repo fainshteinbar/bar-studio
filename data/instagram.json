@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T06:26:29.629Z",
+  "generated_at": "2026-12-09T07:17:45.033Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 57,
-    "all_videos": 89,
-    "excluded_trial": 32,
-    "total_views": 934856,
+    "all_videos": 90,
+    "excluded_trial": 33,
+    "total_views": 934878,
     "views_counted_over": 57,
     "views_sample": false,
     "top_visible_views": 242336,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "18137200099789381",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgt9bzoy00g/",
+      "timestamp": "2026-12-09T06:42:24+0000",
+      "caption": "אף אחד לא ביקש, אז עשיתי לפסק זמן פרסומת אימה 🫣\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #פרסומת #AI",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 117,
+      "likes": 0
+    },
+    {
+      "has_video": false,
       "id": "18105292673551770",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/Dgt5V1ByOx9/",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 0,
+      "views": 121,
       "likes": 0
     },
     {
@@ -90,7 +106,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5746,
+      "views": 5762,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -116,7 +132,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5594,
+      "views": 5598,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -166,7 +182,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3008,
+      "views": 3012,
       "likes": 18
     },
     {
@@ -254,7 +270,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22714,
+      "views": 22715,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -772,7 +788,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11109,
+      "views": 11110,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
