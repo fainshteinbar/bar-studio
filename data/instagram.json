@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:17:55.453Z",
+  "generated_at": "2026-12-09T21:17:45.279Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 58,
     "all_videos": 95,
     "excluded_trial": 37,
-    "total_views": 935512,
+    "total_views": 935535,
     "views_counted_over": 58,
     "views_sample": false,
     "top_visible_views": 242337,
@@ -34,8 +34,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 396,
-      "likes": 4
+      "views": 468,
+      "likes": 5
     },
     {
       "has_video": false,
@@ -50,8 +50,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1556,
-      "likes": 18
+      "views": 1718,
+      "likes": 19
     },
     {
       "has_video": false,
@@ -66,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2252,
+      "views": 2259,
       "likes": 4
     },
     {
@@ -82,7 +82,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2742,
+      "views": 2749,
       "likes": 14
     },
     {
@@ -106,7 +106,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 397,
+      "views": 409,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -124,7 +124,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2905,
+      "views": 2909,
       "likes": 6
     },
     {
@@ -196,7 +196,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5843,
+      "views": 5844,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -272,7 +272,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3029,
+      "views": 3030,
       "likes": 18
     },
     {
@@ -708,7 +708,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3448,
+      "views": 3451,
       "likes": 58
     },
     {
@@ -826,7 +826,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14648,
+      "views": 14651,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -878,7 +878,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11150,
+      "views": 11154,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
@@ -956,7 +956,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4216,
+      "views": 4217,
       "likes": 47,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1008,7 +1008,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1884,
+      "views": 1885,
       "likes": 39,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1515,7 +1515,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53077,
+      "views": 53078,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
