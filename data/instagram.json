@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-09T14:18:38.881Z",
+  "generated_at": "2026-12-09T16:21:43.191Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 58,
-    "all_videos": 93,
-    "excluded_trial": 35,
-    "total_views": 935172,
+    "all_videos": 94,
+    "excluded_trial": 36,
+    "total_views": 935363,
     "views_counted_over": 58,
     "views_sample": false,
-    "top_visible_views": 242336,
+    "top_visible_views": 242337,
     "top_visible_id": "17943051837086700",
     "shown": 58,
     "hidden": 0,
@@ -21,6 +21,22 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18100903712697671",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgu0NcAym1U/",
+      "timestamp": "2026-12-09T14:42:38+0000",
+      "caption": "כל ישראלי שירד לאילת מכיר את הרגע שבו הוא מתחיל לחסוך.\nשלחו את זה למי שיורד לאילת בחנוכה 🌊\n\nנוצר ב @kolbo.ai .\n#אילת #חנוכה #קניוןמולהים #ישראלים",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 282,
+      "likes": 0
+    },
     {
       "has_video": false,
       "id": "18147681007590308",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1810,
+      "views": 2199,
       "likes": 4
     },
     {
@@ -50,8 +66,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 935,
-      "likes": 5
+      "views": 2280,
+      "likes": 11
     },
     {
       "has_video": true,
@@ -68,16 +84,16 @@
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/DguDZGVy9cM/",
       "timestamp": "2026-12-09T07:34:25+0000",
-      "caption": "⁨\tהמוניטור הראה מיטה ריקה 😳\nשלחו להורה שמכיר את הרגע הזה\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #הורות #אימה⁩",
+      "caption": "⁨\t⁨\tהמוניטור הראה מיטה ריקה 😳\nשלחו להורה שמכיר את הרגע הזה\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #הורות #אימה⁩⁩",
       "lane": "reels",
       "visible": true,
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 158,
-      "likes": 0,
+      "views": 312,
+      "likes": 13,
       "niche": "comedy",
-      "niche_source": "gemini"
+      "niche_source": "keywords"
     },
     {
       "has_video": false,
@@ -92,7 +108,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2840,
+      "views": 2856,
       "likes": 6
     },
     {
@@ -164,7 +180,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5817,
+      "views": 5829,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -190,7 +206,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5609,
+      "views": 5616,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -240,7 +256,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3025,
+      "views": 3027,
       "likes": 18
     },
     {
@@ -328,7 +344,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22734,
+      "views": 22737,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -378,7 +394,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1889,
+      "views": 1894,
       "likes": 4
     },
     {
@@ -676,7 +692,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3436,
+      "views": 3441,
       "likes": 58
     },
     {
@@ -794,7 +810,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14638,
+      "views": 14640,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -846,7 +862,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11131,
+      "views": 11134,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
@@ -872,7 +888,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2148,
+      "views": 2149,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1028,7 +1044,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4720,
+      "views": 4721,
       "likes": 45,
       "niche": "food",
       "niche_source": "gemini"
@@ -1691,8 +1707,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106651,
-      "likes": 4652,
+      "views": 106655,
+      "likes": 4651,
       "playback": "file",
       "niche": "sport",
       "niche_source": "manual"
@@ -1795,7 +1811,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242336,
+      "views": 242337,
       "likes": 5144,
       "playback": "file",
       "niche": "food",
@@ -2029,7 +2045,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 58652,
+      "views": 58655,
       "likes": 2084,
       "playback": "file",
       "niche": "sport",
