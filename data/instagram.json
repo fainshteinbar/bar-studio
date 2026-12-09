@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-08T20:55:45.321Z",
+  "generated_at": "2026-12-09T06:26:29.629Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 57,
-    "all_videos": 90,
-    "excluded_trial": 33,
-    "total_views": 934737,
+    "all_videos": 89,
+    "excluded_trial": 32,
+    "total_views": 934856,
     "views_counted_over": 57,
     "views_sample": false,
-    "top_visible_views": 242335,
+    "top_visible_views": 242336,
     "top_visible_id": "17943051837086700",
     "shown": 57,
     "hidden": 0,
@@ -23,34 +23,18 @@
   "items": [
     {
       "has_video": false,
-      "id": "17959525551033247",
+      "id": "18105292673551770",
       "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgseQnyu09x/",
-      "timestamp": "2026-12-08T16:50:49+0000",
-      "caption": "היא סוף סוף נרדמה. ואז דרכתי על לגו 🥲\nשלחו לאבא שיודע בדיוק כמה זה כואב בשקט\n\nפרסומת ספק לפסק זמן, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #הורות #אבא #AI",
+      "permalink": "https://www.instagram.com/reel/Dgt5V1ByOx9/",
+      "timestamp": "2026-12-09T06:06:49+0000",
+      "caption": "הלילה של כל אבא 🥲\nשלחו לאבא שעדיין מחכה לפסק זמן שלו\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #אבא #הורות",
       "lane": "reels",
       "visible": false,
       "status": "excluded-trial",
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 182,
-      "likes": 0
-    },
-    {
-      "has_video": false,
-      "id": "18384114589214494",
-      "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/DgsWBQbO9au/",
-      "timestamp": "2026-12-08T15:38:57+0000",
-      "caption": "23:30. היא סוף סוף נרדמה. נשאר רק דבר אחד לעשות, בשקט מוחלט 🤫\nשלחו לאבא שמחביא פסק זמן בארון הכי גבוה 😅\n\nפרסומת ספק לפסק זמן, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #הורות #אבא #AI",
-      "lane": "reels",
-      "visible": false,
-      "status": "excluded-trial",
-      "excluded": "trial",
-      "is_shared_to_feed": false,
-      "flag_reason": "",
-      "views": 146,
+      "views": 0,
       "likes": 0
     },
     {
@@ -106,7 +90,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5668,
+      "views": 5746,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -132,7 +116,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5584,
+      "views": 5594,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -182,7 +166,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2997,
+      "views": 3008,
       "likes": 18
     },
     {
@@ -246,8 +230,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1772,
-      "likes": 33
+      "views": 1773,
+      "likes": 34
     },
     {
       "has_video": true,
@@ -270,7 +254,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22708,
+      "views": 22714,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -304,7 +288,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 4336,
+      "views": 4343,
       "likes": 30
     },
     {
@@ -320,7 +304,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1882,
+      "views": 1886,
       "likes": 4
     },
     {
@@ -336,7 +320,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1851,
+      "views": 1853,
       "likes": 5
     },
     {
@@ -368,7 +352,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3814,
+      "views": 3819,
       "likes": 13
     },
     {
@@ -464,7 +448,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1725,
+      "views": 1726,
       "likes": 5
     },
     {
@@ -618,7 +602,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3415,
+      "views": 3421,
       "likes": 58
     },
     {
@@ -736,7 +720,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14626,
+      "views": 14629,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -788,7 +772,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11103,
+      "views": 11109,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
@@ -814,7 +798,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2146,
+      "views": 2148,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1125,7 +1109,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3745,
+      "views": 3746,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -1175,7 +1159,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 693,
+      "views": 694,
       "likes": 19,
       "playback": "file",
       "niche": "food",
@@ -1425,8 +1409,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53071,
-      "likes": 861,
+      "views": 53075,
+      "likes": 860,
       "playback": "file",
       "niche": "pov",
       "niche_source": "manual"
@@ -1633,8 +1617,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106646,
-      "likes": 4654,
+      "views": 106648,
+      "likes": 4653,
       "playback": "file",
       "niche": "sport",
       "niche_source": "manual"
@@ -1685,7 +1669,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52427,
+      "views": 52432,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
@@ -1737,7 +1721,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242335,
+      "views": 242336,
       "likes": 5144,
       "playback": "file",
       "niche": "food",
