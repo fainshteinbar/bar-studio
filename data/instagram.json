@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T07:17:45.033Z",
+  "generated_at": "2026-12-09T13:17:51.159Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 57,
-    "all_videos": 90,
-    "excluded_trial": 33,
-    "total_views": 934878,
+    "all_videos": 93,
+    "excluded_trial": 36,
+    "total_views": 935001,
     "views_counted_over": 57,
     "views_sample": false,
     "top_visible_views": 242336,
@@ -23,19 +23,67 @@
   "items": [
     {
       "has_video": false,
-      "id": "18137200099789381",
+      "id": "18147681007590308",
       "placeholder": false,
-      "permalink": "https://www.instagram.com/reel/Dgt9bzoy00g/",
-      "timestamp": "2026-12-09T06:42:24+0000",
-      "caption": "אף אחד לא ביקש, אז עשיתי לפסק זמן פרסומת אימה 🫣\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #פרסומת #AI",
+      "permalink": "https://www.instagram.com/reel/DgucuEEywbQ/",
+      "timestamp": "2026-12-09T11:15:38+0000",
+      "caption": "שלחו לאבא שאוכל חטיפים רק בחושך 🍫\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #אבא #הורות",
       "lane": "reels",
       "visible": false,
       "status": "excluded-trial",
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 117,
+      "views": 1678,
+      "likes": 4
+    },
+    {
+      "has_video": false,
+      "id": "18110669474260269",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DguTETCSJwA/",
+      "timestamp": "2026-12-09T09:51:40+0000",
+      "caption": "מראה את זה לאשתי בפעם הבאה שהיא שואלת מי גמר את הפסק זמן 🙃\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #אבא #הורות",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 447,
+      "likes": 2
+    },
+    {
+      "has_video": false,
+      "id": "17878162809639636",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DguDZGVy9cM/",
+      "timestamp": "2026-12-09T07:34:25+0000",
+      "caption": "⁨\tהמוניטור הראה מיטה ריקה 😳\nשלחו להורה שמכיר את הרגע הזה\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #הורות #אימה⁩",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 157,
       "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18137200099789381",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgt9bzoy00g/",
+      "timestamp": "2026-12-09T06:42:24+0000",
+      "caption": "⁨\tאף אחד לא ביקש, אז עשיתי לפסק זמן פרסומת אימה 🫣\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #פרסומת #AI⁩",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 2819,
+      "likes": 6
     },
     {
       "has_video": false,
@@ -43,14 +91,14 @@
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/Dgt5V1ByOx9/",
       "timestamp": "2026-12-09T06:06:49+0000",
-      "caption": "הלילה של כל אבא 🥲\nשלחו לאבא שעדיין מחכה לפסק זמן שלו\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #אבא #הורות",
+      "caption": "⁨\tהלילה של כל אבא 🥲\nשלחו לאבא שעדיין מחכה לפסק זמן שלו\nפרסומת ספק, לא בשיתוף עלית. נוצר ב-AI ב-Kolbo.\n#פסקזמן #אבא #הורות⁩",
       "lane": "reels",
       "visible": false,
       "status": "excluded-trial",
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 121,
+      "views": 166,
       "likes": 0
     },
     {
@@ -106,7 +154,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5762,
+      "views": 5809,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -132,7 +180,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5598,
+      "views": 5609,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -182,7 +230,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3012,
+      "views": 3025,
       "likes": 18
     },
     {
@@ -198,7 +246,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1420,
+      "views": 1421,
       "likes": 17
     },
     {
@@ -230,7 +278,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2737,
+      "views": 2742,
       "likes": 28
     },
     {
@@ -270,7 +318,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22715,
+      "views": 22731,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -352,7 +400,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1771,
+      "views": 1773,
       "likes": 5
     },
     {
@@ -552,7 +600,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2043,
+      "views": 2049,
       "likes": 41,
       "niche": "events",
       "niche_source": "gemini"
@@ -618,7 +666,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3421,
+      "views": 3436,
       "likes": 58
     },
     {
@@ -634,7 +682,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3297,
+      "views": 3299,
       "likes": 70
     },
     {
@@ -736,7 +784,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14629,
+      "views": 14638,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -788,7 +836,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11110,
+      "views": 11130,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
@@ -892,7 +940,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 561,
+      "views": 563,
       "likes": 14,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1073,7 +1121,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49837,
+      "views": 49840,
       "likes": 124,
       "playback": "file",
       "niche": "comedy",
@@ -1125,7 +1173,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3746,
+      "views": 3747,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -1279,7 +1327,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1086,
+      "views": 1088,
       "likes": 20,
       "playback": "file",
       "niche": "food",
@@ -1633,8 +1681,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106648,
-      "likes": 4653,
+      "views": 106651,
+      "likes": 4652,
       "playback": "file",
       "niche": "sport",
       "niche_source": "manual"
@@ -1685,7 +1733,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52432,
+      "views": 52435,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
