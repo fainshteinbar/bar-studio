@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T17:21:15.987Z",
+  "generated_at": "2026-12-09T18:17:45.556Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 58,
-    "all_videos": 94,
-    "excluded_trial": 36,
-    "total_views": 935391,
+    "all_videos": 95,
+    "excluded_trial": 37,
+    "total_views": 935427,
     "views_counted_over": 58,
     "views_sample": false,
     "top_visible_views": 242337,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "18224118904345971",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgvGDP5ykeg/",
+      "timestamp": "2026-12-09T17:17:29+0000",
+      "caption": "⁨\tחסכתי באילת 7,000 שקל. עלה לי 40,000.\nירדתי לאילת רק בשביל הים 🌊⁩",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 136,
+      "likes": 1
+    },
+    {
+      "has_video": false,
       "id": "18100903712697671",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/Dgu0NcAym1U/",
@@ -34,8 +50,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 392,
-      "likes": 2
+      "views": 992,
+      "likes": 5
     },
     {
       "has_video": false,
@@ -50,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2223,
+      "views": 2242,
       "likes": 4
     },
     {
@@ -66,7 +82,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2557,
+      "views": 2689,
       "likes": 13
     },
     {
@@ -90,7 +106,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 329,
+      "views": 350,
       "likes": 13,
       "niche": "food",
       "niche_source": "gemini"
@@ -108,7 +124,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2868,
+      "views": 2881,
       "likes": 6
     },
     {
@@ -206,7 +222,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5616,
+      "views": 5617,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -344,7 +360,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22738,
+      "views": 22741,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -626,7 +642,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2049,
+      "views": 2050,
       "likes": 41,
       "niche": "events",
       "niche_source": "gemini"
@@ -692,7 +708,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3441,
+      "views": 3446,
       "likes": 58
     },
     {
@@ -784,7 +800,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 772,
+      "views": 774,
       "likes": 41,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -810,7 +826,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14640,
+      "views": 14643,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -862,7 +878,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11139,
+      "views": 11141,
       "likes": 470,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1224,7 +1240,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 725,
+      "views": 726,
       "likes": 23,
       "niche": "realestate",
       "niche_source": "manual"
@@ -1499,7 +1515,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53075,
+      "views": 53077,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
@@ -1630,7 +1646,7 @@
       "is_shared_to_feed": true,
       "flag_reason": "",
       "views": 25957,
-      "likes": 357,
+      "likes": 356,
       "playback": "file",
       "niche": "pov",
       "niche_source": "manual"
