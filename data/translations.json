@@ -282,6 +282,12 @@
       "pitch": "The first one is always free. That is how they get you.",
       "more": "A Jerusalem crime story about the sweetest trap in every coffee shop. A fictional AI-generated ad for Aroma, made for the @ran_nuriani challenge.",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-12-10"
+    },
+    "18347610376286028": {
+      "hash": "68e049bdd174fdeb",
+      "pitch": "I made a film about a student convinced she is at Reichman University just for the degree.",
+      "more": "And it took third place in the Reichman All-AI competition. No camera, no actors, no crew.",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-10"
     }
   }
 }

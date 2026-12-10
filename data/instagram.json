@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-10T17:18:16.107Z",
+  "generated_at": "2026-12-10T18:19:09.301Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 60,
-    "all_videos": 99,
-    "excluded_trial": 39,
-    "total_views": 938830,
+    "all_videos": 100,
+    "excluded_trial": 40,
+    "total_views": 937332,
     "views_counted_over": 60,
     "views_sample": false,
-    "top_visible_views": 242346,
+    "top_visible_views": 242347,
     "top_visible_id": "17943051837086700",
     "shown": 60,
     "hidden": 0,
@@ -21,6 +21,32 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": true,
+      "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18347610376286028.mp4",
+      "full_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18347610376286028.full.mp4",
+      "rail_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18347610376286028.rail.mp4",
+      "poster_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18347610376286028.webp",
+      "lqip": "data:image/webp;base64,UklGRmgBAABXRUJQVlA4IFwBAACwBwCdASoYACsAPu1wrVGppqQiqrgIATAdiWIAtswLX0BKnW/A/iYrUQf8UjcwdL1Gt3EEh79yhCdfww9YHcHTkUKpwDYYAPmuGBXs+vzUEhikCYnAavtmSWUUeaTIBfy9pzT5umG+7Mdvz545e5bMFzAp4DAG4l9cLUQeU24uRcB2tgC+Gn5+7qsFrtyrqIJ2zZJWXkd/kZeHgOgHImVPheeBo193JwAhEBT9cTCjuQNJzFTNUK9EBMSfuIQb/lXbRDBZlZpbYQQrmkzgQUzFiwoQYO9zXJvQdAqAwQjMd3XMsfSa4e6zR53CqKdG9nDX5zRAdFjgcavy+YcmmCR9kr5GxcqTSsYfyzLoP2oyai7FybDpJNqVeSt6rBIDU6hmz3YBJkVTYp2OKzhZRYsTjYbMwtnwjcTC6RSClET654TXO1qpDS7qzeicOTQPi0/yM5fVUTSYw40oQAA=",
+      "width": 720,
+      "height": 1280,
+      "duration": 41.2,
+      "playback": "file",
+      "id": "18347610376286028",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgxri_gSdKd/",
+      "timestamp": "2026-12-10T17:24:30+0000",
+      "caption": "עשיתי סרט על סטודנטית שבטוחה שהיא ברייכמן “רק בשביל הנייר”.\nוהוא לקח מקום שלישי בתחרות של רייכמן 🥉\n\nהכל AI. בלי מצלמה, בלי שחקנים, בלי צוות.\nאת הקמפוס האמיתי צילמה לי אחותי, ומשם בניתי כל סצנה.\n\nואני? סיימתי שם ב-2023, אז אני יודע בדיוק כמה זה לא רק נייר.\n\nמה הסצנה שהכי הייתם מזדהים איתה? 👇\n\n#AI #רייכמן #AdArena",
+      "lane": "reels",
+      "visible": true,
+      "status": "shown",
+      "is_shared_to_feed": true,
+      "flag_reason": "",
+      "views": 233,
+      "likes": 5,
+      "niche": "comedy",
+      "niche_source": "gemini"
+    },
     {
       "has_video": false,
       "id": "18114173078461093",
@@ -34,7 +60,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 154,
+      "views": 161,
       "likes": 0
     },
     {
@@ -58,7 +84,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1270,
+      "views": 1321,
       "likes": 55,
       "niche": "food",
       "niche_source": "gemini"
@@ -84,7 +110,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1695,
+      "views": 1705,
       "likes": 33,
       "niche": "events",
       "niche_source": "gemini"
@@ -102,7 +128,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1486,
+      "views": 1493,
       "likes": 7
     },
     {
@@ -118,7 +144,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1557,
+      "views": 1560,
       "likes": 22
     },
     {
@@ -190,7 +216,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 595,
+      "views": 603,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -280,7 +306,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5877,
+      "views": 5878,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -444,7 +470,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22768,
+      "views": 22769,
       "likes": 304,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -574,7 +600,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1458,
+      "views": 1460,
       "likes": 4
     },
     {
@@ -726,8 +752,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2057,
-      "likes": 41,
+      "views": 2060,
+      "likes": 42,
       "niche": "events",
       "niche_source": "gemini"
     },
@@ -792,7 +818,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3465,
+      "views": 3468,
       "likes": 58
     },
     {
@@ -884,7 +910,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 774,
+      "views": 775,
       "likes": 41,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -962,7 +988,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11185,
+      "views": 11188,
       "likes": 473,
       "niche": "pov",
       "niche_source": "gemini"
@@ -988,7 +1014,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2151,
+      "views": 2152,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1114,14 +1140,15 @@
       "timestamp": "2026-11-05T15:45:36+0000",
       "caption": "Meet my crew. 🎬\nSound, camera, director, stunts, food stylist. All me.\nAnd unfortunately, the client. Also me.\n\nOne Israeli. Zero crew. A lot of chutzpah.\nEvery frame is AI-generated, “shot on location” across Israel.\n\nתכירו את הצוות שלי 🎬\nסאונד, צלם, במאי, פעלולים, סטייליסט אוכל. כולם אני.\nוגם הלקוח, לצערי. גם הוא אני.\n\nישראלי אחד. אפס צוות. הרבה חוצפה.\nכל פריים בסרטון נוצר ב-AI, “בצילומים” בירושלים, ים המלח, אילת, תל אביב, מצדה ויפו.\n\n#aivideo #aifilm #madewithai #seedance #filmmaking israel ישראל בינהמלאכותית",
       "lane": "reels",
-      "visible": true,
-      "status": "shown",
-      "is_shared_to_feed": true,
+      "visible": false,
+      "status": "excluded-trial",
+      "is_shared_to_feed": false,
       "flag_reason": "",
       "views": 1815,
       "likes": 46,
       "niche": "comedy",
-      "niche_source": "gemini"
+      "niche_source": "gemini",
+      "excluded": "trial"
     },
     {
       "has_video": true,
@@ -1144,7 +1171,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4721,
+      "views": 4722,
       "likes": 45,
       "niche": "food",
       "niche_source": "gemini"
@@ -1599,7 +1626,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53083,
+      "views": 53084,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
@@ -1807,7 +1834,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106657,
+      "views": 106658,
       "likes": 4650,
       "playback": "file",
       "niche": "sport",
@@ -1911,7 +1938,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242346,
+      "views": 242347,
       "likes": 5145,
       "playback": "file",
       "niche": "food",
@@ -2093,7 +2120,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6276,
+      "views": 6277,
       "likes": 92,
       "playback": "file",
       "niche": "comedy",
