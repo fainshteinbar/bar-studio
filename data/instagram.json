@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:17:53.358Z",
+  "generated_at": "2026-12-10T15:17:52.098Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 60,
     "all_videos": 98,
     "excluded_trial": 38,
-    "total_views": 938451,
+    "total_views": 938614,
     "views_counted_over": 60,
     "views_sample": false,
     "top_visible_views": 242341,
@@ -42,8 +42,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 990,
-      "likes": 44,
+      "views": 1107,
+      "likes": 50,
       "niche": "food",
       "niche_source": "gemini"
     },
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1654,
+      "views": 1675,
       "likes": 33,
       "niche": "events",
       "niche_source": "gemini"
@@ -86,7 +86,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1437,
+      "views": 1458,
       "likes": 7
     },
     {
@@ -102,7 +102,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1544,
+      "views": 1551,
       "likes": 22
     },
     {
@@ -118,7 +118,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2267,
+      "views": 2273,
       "likes": 24
     },
     {
@@ -150,7 +150,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2790,
+      "views": 2791,
       "likes": 14
     },
     {
@@ -174,7 +174,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 574,
+      "views": 584,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -264,7 +264,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5871,
+      "views": 5873,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -340,7 +340,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3041,
+      "views": 3044,
       "likes": 19
     },
     {
@@ -428,8 +428,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22763,
-      "likes": 303,
+      "views": 22766,
+      "likes": 304,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -510,7 +510,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1782,
+      "views": 1785,
       "likes": 5
     },
     {
@@ -574,7 +574,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3625,
+      "views": 3627,
       "likes": 18
     },
     {
@@ -710,7 +710,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2056,
+      "views": 2057,
       "likes": 41,
       "niche": "events",
       "niche_source": "gemini"
@@ -776,7 +776,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3463,
+      "views": 3465,
       "likes": 58
     },
     {
@@ -946,7 +946,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11175,
+      "views": 11181,
       "likes": 472,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1283,7 +1283,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3749,
+      "views": 3750,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -1843,7 +1843,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52445,
+      "views": 52447,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
