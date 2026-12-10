@@ -100,6 +100,11 @@
       "hash": "6f3a2f28f0971a07",
       "niche": "food",
       "source": "gemini-3.8-flash (Gemini), 2026-12-09"
+    },
+    "17933173746185915": {
+      "hash": "d6ddd9496d6b1d07",
+      "niche": "events",
+      "source": "gemini-3.8-flash (Gemini), 2026-12-10"
     }
   }
 }

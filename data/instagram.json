@@ -1,26 +1,68 @@
 {
-  "generated_at": "2026-12-10T06:17:41.425Z",
+  "generated_at": "2026-12-10T07:18:55.642Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
-    "total_videos": 58,
-    "all_videos": 95,
-    "excluded_trial": 37,
-    "total_views": 935599,
-    "views_counted_over": 58,
+    "total_videos": 59,
+    "all_videos": 97,
+    "excluded_trial": 38,
+    "total_views": 935652,
+    "views_counted_over": 59,
     "views_sample": false,
-    "top_visible_views": 242337,
+    "top_visible_views": 242338,
     "top_visible_id": "17943051837086700",
-    "shown": 58,
+    "shown": 59,
     "hidden": 0,
     "embed": 1,
     "missing_media_url": 1,
-    "missing_media_url_pct": 1.1
+    "missing_media_url_pct": 1
   },
   "hero": null,
   "items": [
+    {
+      "has_video": true,
+      "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/17933173746185915.mp4",
+      "full_url": "https://fainshteinbar.github.io/bar-studio-media/reels/17933173746185915.full.mp4",
+      "rail_url": "https://fainshteinbar.github.io/bar-studio-media/reels/17933173746185915.rail.mp4",
+      "poster_url": "https://fainshteinbar.github.io/bar-studio-media/reels/17933173746185915.webp",
+      "lqip": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAACwBwCdASoYACsAPu1wslKppiSipWmZMB2JQBcVgS8/k37C3Wsw2k+oJLlnwBRxUDnFEt9xioMh58PkVFUMP2Ih4HefeNEYAP7Iv0quFPox7UAHBktrolSWU71rjLiGOlKtqBEb9ww8RtMcKQU9uXSv6S/UgAMv1dEy+DmxWR7w3ISvhTjZ9iq8IehbYgFG6PFAY1P7EZptjmctB4p4EN2w29q0YPdCE+N2uXiH736y46hqBN9t6PWyazc5JJqxhrOWxHJxoGAtvcv2edNXH8rbjFUOJlLI4syPOAc3UsZbPAd7TfIxpJxhw3YJ0GT9/RrRK+yaRalzrm5ckqP6ljzhMLlv/knFyicbtugzxUqZInDGEXGgO64835gcndQA505rt3hOwgaQAA==",
+      "width": 720,
+      "height": 1280,
+      "duration": 54.3,
+      "playback": "file",
+      "id": "17933173746185915",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgwkOzmSMNm/",
+      "timestamp": "2026-12-10T07:00:29+0000",
+      "caption": "Nine years on the job. Ranger has stopped every threat that came up the driveway: the mailman, the drone, the eggs.\nThen came the one he can’t smell. 🐕🛡️\n\nGuardio sees it before you do.\n\n@guardiosecurity @adarena.app\n#Guardio #AdArena #GoodBoy #ScamAwareness #AIAd",
+      "lane": "reels",
+      "visible": true,
+      "status": "shown",
+      "is_shared_to_feed": true,
+      "flag_reason": "",
+      "views": 32,
+      "likes": 2,
+      "niche": "events",
+      "niche_source": "gemini"
+    },
+    {
+      "has_video": false,
+      "id": "17958948627035261",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgwie0dyXlD/",
+      "timestamp": "2026-12-10T06:44:42+0000",
+      "caption": "תייגו את האבא שחוזר מאילת עם טלוויזיה 📺",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 112,
+      "likes": 0
+    },
     {
       "has_video": false,
       "id": "18224118904345971",
@@ -34,7 +76,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1337,
+      "views": 1447,
       "likes": 21
     },
     {
@@ -50,7 +92,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2045,
+      "views": 2062,
       "likes": 23
     },
     {
@@ -66,7 +108,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2264,
+      "views": 2266,
       "likes": 4
     },
     {
@@ -82,7 +124,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2770,
+      "views": 2774,
       "likes": 14
     },
     {
@@ -106,7 +148,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 433,
+      "views": 445,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -124,7 +166,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2924,
+      "views": 2926,
       "likes": 6
     },
     {
@@ -196,7 +238,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5854,
+      "views": 5856,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -222,7 +264,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5617,
+      "views": 5619,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -360,7 +402,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22758,
+      "views": 22760,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -602,7 +644,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2079,
+      "views": 2080,
       "likes": 7
     },
     {
@@ -1034,7 +1076,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1813,
+      "views": 1814,
       "likes": 46,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1515,7 +1557,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53079,
+      "views": 53080,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
@@ -1827,8 +1869,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242337,
-      "likes": 5144,
+      "views": 242338,
+      "likes": 5145,
       "playback": "file",
       "niche": "food",
       "niche_source": "manual"
