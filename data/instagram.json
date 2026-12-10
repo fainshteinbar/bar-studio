@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:18:00.488Z",
+  "generated_at": "2026-12-10T06:17:41.425Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 58,
     "all_videos": 95,
     "excluded_trial": 37,
-    "total_views": 935588,
+    "total_views": 935599,
     "views_counted_over": 58,
     "views_sample": false,
     "top_visible_views": 242337,
@@ -34,7 +34,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1260,
+      "views": 1337,
       "likes": 21
     },
     {
@@ -50,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2032,
+      "views": 2045,
       "likes": 23
     },
     {
@@ -66,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2263,
+      "views": 2264,
       "likes": 4
     },
     {
@@ -82,7 +82,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2768,
+      "views": 2770,
       "likes": 14
     },
     {
@@ -106,7 +106,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 423,
+      "views": 433,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -140,7 +140,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 170,
+      "views": 171,
       "likes": 0
     },
     {
@@ -272,7 +272,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3036,
+      "views": 3037,
       "likes": 18
     },
     {
@@ -1317,7 +1317,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 619,
+      "views": 620,
       "likes": 7,
       "playback": "file",
       "niche": "realestate",
