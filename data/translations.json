@@ -276,6 +276,12 @@
       "pitch": "The baby monitor showed an empty crib",
       "more": "Send to a parent who knows this moment. Spec ad, not in collaboration with Elite. Created with AI at Kolbo.",
       "source": "gemini-3.8-flash (Gemini), 2026-12-09"
+    },
+    "18047919314837218": {
+      "hash": "1adf83ecd1cc299b",
+      "pitch": "The first one is always free. That is how they get you.",
+      "more": "A Jerusalem crime story about the sweetest trap in every coffee shop. A fictional AI-generated ad for Aroma, made for the @ran_nuriani challenge.",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-10"
     }
   }
 }

@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-10T09:17:43.219Z",
+  "generated_at": "2026-12-10T10:01:32.881Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
-    "total_videos": 59,
-    "all_videos": 97,
+    "total_videos": 60,
+    "all_videos": 98,
     "excluded_trial": 38,
-    "total_views": 936385,
-    "views_counted_over": 59,
+    "total_views": 937007,
+    "views_counted_over": 60,
     "views_sample": false,
-    "top_visible_views": 242339,
+    "top_visible_views": 242341,
     "top_visible_id": "17943051837086700",
-    "shown": 59,
+    "shown": 60,
     "hidden": 0,
     "embed": 1,
     "missing_media_url": 1,
@@ -21,6 +21,32 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": true,
+      "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18047919314837218.mp4",
+      "full_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18047919314837218.full.mp4",
+      "rail_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18047919314837218.rail.mp4",
+      "poster_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18047919314837218.webp",
+      "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBgCdASoYACsAPu1mq1AppSOiqrgMATAdiWcAA+bEPtLEg91G5KqafBPUcRLxRvwSVjCKeB5ggAAA/vpbu0CeENwFrNWJr2xqZfsbD/UJ4nU25JZuaa8OcjSDksGgEqsXBi8DfAP2Udd/nCOahVUyz4AVKgK9paoOaOve/NCk4M5iuu8ZkAaNS+E6M7fItZfU6gOObPQH9og9whysT2OL4wv7mpHDyhId5BVQAAA=",
+      "width": 720,
+      "height": 1280,
+      "duration": 74,
+      "playback": "file",
+      "id": "18047919314837218",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dgw3Niyymxv/",
+      "timestamp": "2026-12-10T09:46:36+0000",
+      "caption": "הראשון תמיד חינם. ככה הם תופסים אותך.\nסיפור פשע ירושלמי על המלכודת הכי מתוקה בכל בית קפה.\nפרסומת פיקטיבית לארומה שיצרנו ב-AI, במסגרת האתגר של @ran_nuriani .\n@efi_penkar @aroma.espresso.bar \n#ארומה #פרסומת #AI",
+      "lane": "reels",
+      "visible": true,
+      "status": "shown",
+      "is_shared_to_feed": true,
+      "flag_reason": "",
+      "views": 70,
+      "likes": 8,
+      "niche": "food",
+      "niche_source": "gemini"
+    },
     {
       "has_video": true,
       "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/17933173746185915.mp4",
@@ -42,8 +68,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 744,
-      "likes": 16,
+      "views": 1260,
+      "likes": 26,
       "niche": "events",
       "niche_source": "gemini"
     },
@@ -60,8 +86,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 702,
-      "likes": 1
+      "views": 960,
+      "likes": 3
     },
     {
       "has_video": false,
@@ -92,8 +118,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2124,
-      "likes": 23
+      "views": 2154,
+      "likes": 24
     },
     {
       "has_video": false,
@@ -124,7 +150,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2785,
+      "views": 2786,
       "likes": 14
     },
     {
@@ -148,7 +174,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 455,
+      "views": 478,
       "likes": 15,
       "niche": "food",
       "niche_source": "gemini"
@@ -238,7 +264,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5863,
+      "views": 5869,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -868,7 +894,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14651,
+      "views": 14653,
       "likes": 142,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1076,7 +1102,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1814,
+      "views": 1815,
       "likes": 46,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1257,7 +1283,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3748,
+      "views": 3749,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -1282,7 +1308,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 726,
+      "views": 727,
       "likes": 23,
       "niche": "realestate",
       "niche_source": "manual"
@@ -1869,7 +1895,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242339,
+      "views": 242341,
       "likes": 5145,
       "playback": "file",
       "niche": "food",
