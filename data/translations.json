@@ -288,6 +288,12 @@
       "pitch": "I made a film about a student convinced she is at Reichman University just for the degree.",
       "more": "And it took third place in the Reichman All-AI competition. No camera, no actors, no crew.",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-12-10"
+    },
+    "18082311935743187": {
+      "hash": "8bc2bf3c831c5f24",
+      "pitch": "Three words you send before starting the car.",
+      "more": "Send this to whoever texts you from the road. 100% AI. No one was hurt.",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-11"
     }
   }
 }
