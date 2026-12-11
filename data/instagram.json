@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-11T06:17:57.651Z",
+  "generated_at": "2026-12-11T08:18:27.863Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
-    "total_videos": 60,
-    "all_videos": 100,
+    "total_videos": 61,
+    "all_videos": 101,
     "excluded_trial": 40,
-    "total_views": 939569,
-    "views_counted_over": 60,
+    "total_views": 940031,
+    "views_counted_over": 61,
     "views_sample": false,
     "top_visible_views": 242348,
     "top_visible_id": "17943051837086700",
-    "shown": 60,
+    "shown": 61,
     "hidden": 0,
     "embed": 1,
     "missing_media_url": 1,
@@ -21,6 +21,32 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": true,
+      "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18082311935743187.mp4",
+      "full_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18082311935743187.full.mp4",
+      "rail_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18082311935743187.rail.mp4",
+      "poster_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18082311935743187.webp",
+      "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBQCdASoYACsAPu1gqk2ppSQiMBqqqTAdiWcAzjg6fWfTqn1GcdaW4NHYVjZGhVsr2QAA/vhHs6J3F83VhARyTnP8taZG4b5jkRjRTZ4ixKcrOIpgoF/rfB0gx6h3ngYt9JBMkV50bS82BhUppwASRKLus6cQyBVzCBaO6dtRtRYJhZeEAAAA",
+      "width": 720,
+      "height": 1280,
+      "duration": 35.5,
+      "playback": "file",
+      "id": "18082311935743187",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DgzK7Quydxj/",
+      "timestamp": "2026-12-11T07:17:19+0000",
+      "caption": "שלוש מילים ששולחים לפני שמתניעים.\nתשלחו את זה למי שעונה לכם מהכביש.\nנוצר כולו ב-AI. אף אחד לא נפגע.\n#נוהג #בטיחותבדרכים #לאמסמסיםבנהיגה #רלבד #AI",
+      "lane": "reels",
+      "visible": true,
+      "status": "shown",
+      "is_shared_to_feed": true,
+      "flag_reason": "",
+      "views": 212,
+      "likes": 7,
+      "niche": "comedy",
+      "niche_source": "gemini"
+    },
     {
       "has_video": true,
       "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18347610376286028.mp4",
@@ -42,8 +68,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1645,
-      "likes": 22,
+      "views": 1798,
+      "likes": 24,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -60,7 +86,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 172,
+      "views": 173,
       "likes": 0
     },
     {
@@ -84,8 +110,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1948,
-      "likes": 69,
+      "views": 2020,
+      "likes": 70,
       "niche": "food",
       "niche_source": "gemini"
     },
@@ -110,7 +136,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1757,
+      "views": 1760,
       "likes": 36,
       "niche": "events",
       "niche_source": "gemini"
@@ -128,7 +154,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1588,
+      "views": 1591,
       "likes": 9
     },
     {
@@ -192,7 +218,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2794,
+      "views": 2795,
       "likes": 14
     },
     {
@@ -216,7 +242,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 624,
+      "views": 630,
       "likes": 16,
       "niche": "food",
       "niche_source": "gemini"
@@ -234,7 +260,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2929,
+      "views": 2930,
       "likes": 6
     },
     {
@@ -306,7 +332,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5883,
+      "views": 5884,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -382,7 +408,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3049,
+      "views": 3052,
       "likes": 19
     },
     {
@@ -430,7 +456,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2757,
+      "views": 2758,
       "likes": 28
     },
     {
@@ -470,7 +496,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22779,
+      "views": 22780,
       "likes": 304,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -752,7 +778,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2066,
+      "views": 2067,
       "likes": 42,
       "niche": "events",
       "niche_source": "gemini"
@@ -818,7 +844,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3475,
+      "views": 3477,
       "likes": 58
     },
     {
@@ -988,8 +1014,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11214,
-      "likes": 474,
+      "views": 11221,
+      "likes": 475,
       "niche": "pov",
       "niche_source": "gemini"
     },
@@ -1274,7 +1300,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49900,
+      "views": 49905,
       "likes": 124,
       "playback": "file",
       "niche": "comedy",
@@ -1525,7 +1551,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 5335,
+      "views": 5338,
       "likes": 307
     },
     {
@@ -1886,7 +1912,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52450,
+      "views": 52451,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
