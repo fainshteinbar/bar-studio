@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:17:56.647Z",
+  "generated_at": "2026-12-11T00:17:59.687Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 60,
     "all_videos": 100,
     "excluded_trial": 40,
-    "total_views": 938904,
+    "total_views": 939222,
     "views_counted_over": 60,
     "views_sample": false,
     "top_visible_views": 242348,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1344,
+      "views": 1508,
       "likes": 20,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -84,8 +84,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1695,
-      "likes": 66,
+      "views": 1839,
+      "likes": 68,
       "niche": "food",
       "niche_source": "gemini"
     },
@@ -110,7 +110,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1735,
+      "views": 1743,
       "likes": 34,
       "niche": "events",
       "niche_source": "gemini"
@@ -128,7 +128,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1547,
+      "views": 1552,
       "likes": 9
     },
     {
@@ -176,7 +176,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2271,
+      "views": 2272,
       "likes": 4
     },
     {
@@ -520,7 +520,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1897,
+      "views": 1898,
       "likes": 4
     },
     {
@@ -988,7 +988,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11201,
+      "views": 11203,
       "likes": 473,
       "niche": "pov",
       "niche_source": "gemini"
