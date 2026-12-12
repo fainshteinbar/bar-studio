@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-12T10:17:45.161Z",
+  "generated_at": "2026-12-12T11:17:50.611Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 61,
-    "all_videos": 101,
-    "excluded_trial": 40,
-    "total_views": 942528,
+    "all_videos": 104,
+    "excluded_trial": 43,
+    "total_views": 942549,
     "views_counted_over": 61,
     "views_sample": false,
-    "top_visible_views": 242362,
+    "top_visible_views": 242364,
     "top_visible_id": "17943051837086700",
     "shown": 61,
     "hidden": 0,
@@ -21,6 +21,54 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18173983822466730",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg2E7Lvy0bj/",
+      "timestamp": "2026-12-12T10:21:42+0000",
+      "caption": "תשלחו את זה למי שעונה לכם מהכביש.\nשלוש מילים לפני שמתניעים: נוהג. נדבר כשאגיע.\n\nנוצר כולו ב-AI. אף אחד לא נפגע.\n#נוהג #בטיחותבדרכים #לאמסמסיםבנהיגה",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 106,
+      "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18153667522560556",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg2E3U5yNdX/",
+      "timestamp": "2026-12-12T10:21:10+0000",
+      "caption": "למי הוא כתב? התשובה בסוף.\n\nנוצר כולו ב-AI. אף אחד לא נפגע.\n#נוהג #בטיחותבדרכים #רלבד",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 111,
+      "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18361099591173917",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg2EydVStbe/",
+      "timestamp": "2026-12-12T10:20:37+0000",
+      "caption": "הרכב התהפך. הוא עדיין מקליד.\nנוהג. נדבר כשאגיע.\n\nנוצר כולו ב-AI. אף אחד לא נפגע.\n#נוהג #בטיחותבדרכים #לאמסמסיםבנהיגה",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 70,
+      "likes": 1
+    },
     {
       "has_video": true,
       "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18082311935743187.mp4",
@@ -42,7 +90,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1820,
+      "views": 1821,
       "likes": 53,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -68,7 +116,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2291,
+      "views": 2293,
       "likes": 29,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -110,7 +158,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2098,
+      "views": 2099,
       "likes": 72,
       "niche": "food",
       "niche_source": "gemini"
@@ -136,7 +184,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1839,
+      "views": 1843,
       "likes": 36,
       "niche": "events",
       "niche_source": "gemini"
@@ -154,7 +202,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1598,
+      "views": 1600,
       "likes": 9
     },
     {
@@ -170,7 +218,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1594,
+      "views": 1598,
       "likes": 22
     },
     {
@@ -186,7 +234,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2303,
+      "views": 2306,
       "likes": 25
     },
     {
@@ -242,7 +290,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 643,
+      "views": 645,
       "likes": 16,
       "niche": "food",
       "niche_source": "gemini"
@@ -332,7 +380,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5914,
+      "views": 5915,
       "likes": 51,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -496,7 +544,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22794,
+      "views": 22795,
       "likes": 304,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -778,7 +826,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2070,
+      "views": 2071,
       "likes": 42,
       "niche": "events",
       "niche_source": "gemini"
@@ -1014,7 +1062,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11301,
+      "views": 11304,
       "likes": 476,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1040,7 +1088,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2158,
+      "views": 2159,
       "likes": 25,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1300,7 +1348,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49920,
+      "views": 49922,
       "likes": 124,
       "playback": "file",
       "niche": "comedy",
@@ -1964,7 +2012,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242362,
+      "views": 242364,
       "likes": 5145,
       "playback": "file",
       "niche": "food",
