@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-13T03:17:38.280Z",
+  "generated_at": "2026-12-13T08:17:34.598Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "959b3abcc4e7fbe0",
   "stats": {
     "total_videos": 61,
-    "all_videos": 104,
-    "excluded_trial": 43,
-    "total_views": 942923,
+    "all_videos": 107,
+    "excluded_trial": 46,
+    "total_views": 943050,
     "views_counted_over": 61,
     "views_sample": false,
     "top_visible_views": 242373,
@@ -17,10 +17,58 @@
     "hidden": 0,
     "embed": 1,
     "missing_media_url": 1,
-    "missing_media_url_pct": 1
+    "missing_media_url_pct": 0.9
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18104199575663971",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg4QcU1yVWk/",
+      "timestamp": "2026-12-13T06:41:37+0000",
+      "caption": "לא טסתי לנוח מישראלים. טסתי לנוח מהארץ.\n\nשלחו את זה למי שנמצא עכשיו בתאילנד 🇹🇭🇮🇱\n\nהמקומות אמיתיים: מלון מנדלאי בצ’לוקלום, חוף בוטל ביץ’, הסלע בתצפית ובית חב”ד בסריתנו. הכל נוצר ב-AI.\n\n#קופנגן #ישראליםבתאילנד #תאילנד #AI",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 1588,
+      "likes": 29
+    },
+    {
+      "has_video": false,
+      "id": "18149078074607439",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg4OjHayRp-/",
+      "timestamp": "2026-12-13T06:25:16+0000",
+      "caption": "שוקו או וניל קודם?\nתשלחו לאבא שמתקשר לשירות לקוחות.\n\n#קסטה #טעמקור\n\nלא בשיתוף מגנום ישראל. נוצר עם AI.",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 189,
+      "likes": 0
+    },
+    {
+      "has_video": false,
+      "id": "18139822711670030",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dg4OZVgy6bu/",
+      "timestamp": "2026-12-13T06:23:17+0000",
+      "caption": "תייגו את מי שלא זז מהספה בשישי 🧽\n\nמלאך המוות הגיע ביום שישי בצהריים. טעות קלאסית.\nאצלנו בבית יש סדר עדיפויות: קודם הרצפה, אחר כך כל השאר.\n\nשבת שלום מכל מי שעוד מחכה שהרצפה תתייבש 🕯️\n\n#ספונגה #יוםשישי #אמאישראלית #הומור #AI",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 3127,
+      "likes": 32
+    },
     {
       "has_video": false,
       "id": "18173983822466730",
@@ -66,7 +114,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 206,
+      "views": 231,
       "likes": 3
     },
     {
@@ -90,8 +138,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1850,
-      "likes": 53,
+      "views": 1913,
+      "likes": 57,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -116,7 +164,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2358,
+      "views": 2368,
       "likes": 29,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -158,8 +206,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2139,
-      "likes": 74,
+      "views": 2145,
+      "likes": 75,
       "niche": "food",
       "niche_source": "gemini"
     },
@@ -184,7 +232,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1886,
+      "views": 1893,
       "likes": 37,
       "niche": "events",
       "niche_source": "gemini"
@@ -218,7 +266,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1602,
+      "views": 1605,
       "likes": 22
     },
     {
@@ -234,7 +282,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2324,
+      "views": 2331,
       "likes": 25
     },
     {
@@ -290,7 +338,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 652,
+      "views": 657,
       "likes": 16,
       "niche": "food",
       "niche_source": "gemini"
@@ -380,7 +428,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5930,
+      "views": 5940,
       "likes": 52,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -406,7 +454,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5651,
+      "views": 5662,
       "likes": 35,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -544,7 +592,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22816,
+      "views": 22819,
       "likes": 304,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1062,7 +1110,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11349,
+      "views": 11356,
       "likes": 477,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1089,7 +1137,7 @@
       "is_shared_to_feed": true,
       "flag_reason": "",
       "views": 2161,
-      "likes": 25,
+      "likes": 26,
       "niche": "pov",
       "niche_source": "gemini"
     },
@@ -1296,7 +1344,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12799,
+      "views": 12801,
       "likes": 25,
       "playback": "file",
       "niche": "comedy",
@@ -1804,7 +1852,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 529,
+      "views": 530,
       "likes": 4,
       "playback": "file",
       "niche": "events",
@@ -1960,7 +2008,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52479,
+      "views": 52481,
       "likes": 1143,
       "playback": "file",
       "niche": "comedy",
