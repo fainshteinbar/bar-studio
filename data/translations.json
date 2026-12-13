@@ -294,6 +294,12 @@
       "pitch": "Three words you send before starting the car.",
       "more": "Send this to whoever texts you from the road. 100% AI. No one was hurt.",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-12-11"
+    },
+    "18139822711670030": {
+      "hash": "c6c6ffd74cf2d0e3",
+      "pitch": "Tag whoever won't move off the couch on Friday",
+      "more": "The Grim Reaper showed up on Friday afternoon. Classic mistake. In this house we have priorities: floors first, then everything else.",
+      "source": "gemini-3.8-flash (Gemini), 2026-12-13"
     }
   }
 }
