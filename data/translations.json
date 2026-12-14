@@ -300,6 +300,12 @@
       "pitch": "Tag whoever won't move off the couch on Friday",
       "more": "The Grim Reaper showed up on Friday afternoon. Classic mistake. In this house we have priorities: floors first, then everything else.",
       "source": "gemini-3.8-flash (Gemini), 2026-12-13"
+    },
+    "18104199575663971": {
+      "hash": "d8d28ae8488c306d",
+      "pitch": "I didn't fly to get away from Israelis. I flew to get away from Israel.",
+      "more": "Send this to anyone currently in Thailand. Real locations used: Mandalay Hotel in Chaloklum, Bottle Beach, the viewpoint rock, and Chabad House in Thong Sala. E",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-14"
     }
   }
 }
