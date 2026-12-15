@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:17:46.959Z",
+  "generated_at": "2026-12-15T13:17:49.128Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,10 +8,10 @@
     "total_videos": 64,
     "all_videos": 109,
     "excluded_trial": 45,
-    "total_views": 963195,
+    "total_views": 963284,
     "views_counted_over": 64,
     "views_sample": false,
-    "top_visible_views": 242397,
+    "top_visible_views": 242399,
     "top_visible_id": "17943051837086700",
     "shown": 64,
     "hidden": 0,
@@ -58,8 +58,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1800,
-      "likes": 22,
+      "views": 1816,
+      "likes": 23,
       "niche": "food",
       "niche_source": "gemini"
     },
@@ -126,8 +126,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 12676,
-      "likes": 129,
+      "views": 12734,
+      "likes": 133,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -226,8 +226,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2585,
-      "likes": 32,
+      "views": 2590,
+      "likes": 33,
       "niche": "comedy",
       "niche_source": "gemini"
     },
@@ -268,7 +268,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2256,
+      "views": 2259,
       "likes": 80,
       "niche": "food",
       "niche_source": "gemini"
@@ -312,7 +312,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1615,
+      "views": 1617,
       "likes": 9
     },
     {
@@ -490,7 +490,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6034,
+      "views": 6035,
       "likes": 54,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -516,7 +516,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5711,
+      "views": 5712,
       "likes": 36,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -566,7 +566,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3098,
+      "views": 3102,
       "likes": 19
     },
     {
@@ -614,7 +614,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2774,
+      "views": 2775,
       "likes": 29
     },
     {
@@ -704,7 +704,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1918,
+      "views": 1919,
       "likes": 5
     },
     {
@@ -800,7 +800,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3631,
+      "views": 3633,
       "likes": 18
     },
     {
@@ -848,7 +848,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1739,
+      "views": 1741,
       "likes": 5
     },
     {
@@ -1120,7 +1120,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14687,
+      "views": 14688,
       "likes": 143,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1172,7 +1172,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11456,
+      "views": 11457,
       "likes": 478,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1535,7 +1535,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 733,
+      "views": 734,
       "likes": 24,
       "niche": "realestate",
       "niche_source": "manual"
@@ -2122,7 +2122,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242397,
+      "views": 242399,
       "likes": 5143,
       "playback": "file",
       "niche": "food",
