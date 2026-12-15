@@ -306,6 +306,12 @@
       "pitch": "I didn't fly to get away from Israelis. I flew to get away from Israel.",
       "more": "Send this to anyone currently in Thailand. Real locations used: Mandalay Hotel in Chaloklum, Bottle Beach, the viewpoint rock, and Chabad House in Thong Sala. E",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-12-14"
+    },
+    "17876595288645170": {
+      "hash": "18c5acf202a83313",
+      "pitch": "Every Israeli home has a box of tea opened only when someone's sick.",
+      "more": "Send this to someone whose tea stays shut until someone catches a cold. Spec ad created entirely with AI. Not in collaboration with Wissotzky.",
+      "source": "gemini-3.8-flash (Gemini), 2026-12-15"
     }
   }
 }

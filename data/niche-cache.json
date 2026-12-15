@@ -130,6 +130,11 @@
       "hash": "d8d28ae8488c306d",
       "niche": "comedy",
       "source": "gemini-3.8-flash (Gemini), 2026-12-14"
+    },
+    "17876595288645170": {
+      "hash": "18c5acf202a83313",
+      "niche": "food",
+      "source": "gemini-3.8-flash (Gemini), 2026-12-15"
     }
   }
 }
