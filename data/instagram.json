@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:17:45.053Z",
+  "generated_at": "2026-12-20T18:54:09.799Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 65,
     "all_videos": 110,
     "excluded_trial": 45,
-    "total_views": 968829,
+    "total_views": 968846,
     "views_counted_over": 65,
     "views_sample": false,
     "top_visible_views": 242473,
@@ -34,7 +34,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 897,
+      "views": 899,
       "likes": 3
     },
     {
@@ -142,7 +142,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 13978,
+      "views": 13982,
       "likes": 154,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -368,7 +368,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2822,
+      "views": 2823,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -426,7 +426,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 690,
+      "views": 691,
       "likes": 17,
       "niche": "food",
       "niche_source": "gemini"
@@ -516,7 +516,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6117,
+      "views": 6119,
       "likes": 56,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -542,7 +542,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5757,
+      "views": 5758,
       "likes": 37,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1484,7 +1484,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 49968,
+      "views": 49976,
       "likes": 124,
       "playback": "file",
       "niche": "comedy",
