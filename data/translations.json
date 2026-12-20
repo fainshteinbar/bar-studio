@@ -312,6 +312,12 @@
       "pitch": "Every Israeli home has a box of tea opened only when someone's sick.",
       "more": "Send this to someone whose tea stays shut until someone catches a cold. Spec ad created entirely with AI. Not in collaboration with Wissotzky.",
       "source": "gemini-3.8-flash (Gemini), 2026-12-15"
+    },
+    "18100903712697671": {
+      "hash": "c383075f617af337",
+      "pitch": "Every Israeli who goes down to Eilat knows the exact moment they start pinching pennies.",
+      "more": "Send this to whoever is going down to Eilat for Chanukah created at @kolbo.ai .",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-20"
     }
   }
 }
