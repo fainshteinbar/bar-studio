@@ -20,9 +20,10 @@ export const writeNicheCache = (c) => writeFileSync(NICHE_CACHE, JSON.stringify(
 export const nicheKeys = (cfg) => cfg.rows.filter((r) => !r.top).map((r) => r.key);
 const known = (cfg, key) => nicheKeys(cfg).includes(key);
 
-// Hash of the files the build reads besides the manifest that only Bar edits (rows, titles, the layout flag),
+// Hash of the files the build reads besides the manifest that only Bar edits (rows, titles, the layout flag, Reels
+// from other accounts),
 // so the sync rebuilds the site when one of them changes, the same way it reacts to a new Reel.
-export function buildInputsHash(files = [NICHES, 'i18n/he.json', 'i18n/en.json']) {
+export function buildInputsHash(files = [NICHES, 'i18n/he.json', 'i18n/en.json', 'data/external.json']) {
   const h = createHash('sha256');
   for (const f of files) h.update(`${f}\n${existsSync(f) ? readFileSync(f, 'utf8') : ''}\n`);
   return h.digest('hex').slice(0, 16);

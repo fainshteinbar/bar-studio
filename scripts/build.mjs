@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { pitchOf, englishPitch, readTranslations } from './lib/captions.mjs';
 import { compactFor } from './lib/display.mjs';
 import { readNiches, readNicheCache, nicheOf, buildRows } from './lib/niches.mjs';
+import { readExternal } from './lib/external.mjs';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const site = read('i18n/site.json');
@@ -36,6 +37,16 @@ const LOGO = `<svg class="logo-svg" viewBox="${LOGO_VIEWBOX}" aria-hidden="true"
 const translations = readTranslations();
 const overridesAll = existsSync('data/overrides.json') ? read('data/overrides.json') : {};
 console.log(`manifest: ${MANIFEST}`);
+// Reels from other accounts (data/external.json, client work on the client's page): merged into the page's list by
+// date. manifest.stats is left alone, so the site's totals stay Bar's own account only.
+{
+  const external = readExternal();
+  if (external.length) {
+    overridesAll.captions_en = { ...Object.fromEntries(external.filter((x) => x.caption_en).map((x) => [x.id, x.caption_en])), ...overridesAll.captions_en };
+    manifest.items = [...manifest.items, ...external].sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
+    console.log(`external: ${external.length} Reel(s) from other accounts (${external.map((x) => x.id).join(', ')})`);
+  }
+}
 const langs = { he: read('i18n/he.json'), en: read('i18n/en.json') };
 // Layout flag (data/niches.json): "rows" = niche rows instead of the featured Reel + grid; "grid" = the page as it
 // was before the rows (the grid code below is untouched and still renders when the flag says so).
