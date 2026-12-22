@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-22T11:18:01.088Z",
+  "generated_at": "2026-12-22T13:18:03.766Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "6950a6d5c72899a3",
   "stats": {
     "total_videos": 65,
-    "all_videos": 110,
-    "excluded_trial": 45,
-    "total_views": 969250,
+    "all_videos": 111,
+    "excluded_trial": 46,
+    "total_views": 969275,
     "views_counted_over": 65,
     "views_sample": false,
     "top_visible_views": 242487,
@@ -21,6 +21,22 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "17939698422144435",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DhQBUKTSpMY/",
+      "timestamp": "2026-12-22T12:10:40+0000",
+      "caption": "אשתי מרוקאית. המשפחה שלי מברית המועצות.\nאת הנובי גוד הראשון שלה היא לא תשכח.\nהיום היא זאת שמסבירה לחדשים 🎄❌ 🎅❌ 🥂✅\n\nשלחו למי שבן או בת הזוג שלו “רוסים”.\n\nנוצר ב-AI, לפי סיפור אמיתי.\n#נוביגוד #זוגותמעורבים #עלייה #חגיםבמשפחה",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 1033,
+      "likes": 9
+    },
     {
       "has_video": false,
       "id": "18431292862158232",
@@ -142,7 +158,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14078,
+      "views": 14088,
       "likes": 156,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -216,7 +232,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2160,
+      "views": 2162,
       "likes": 60,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -284,7 +300,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2424,
+      "views": 2428,
       "likes": 83,
       "niche": "food",
       "niche_source": "gemini"
@@ -368,7 +384,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2857,
+      "views": 2861,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -680,7 +696,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22891,
+      "views": 22893,
       "likes": 303,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -762,7 +778,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1859,
+      "views": 1862,
       "likes": 5
     },
     {
@@ -1028,7 +1044,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3559,
+      "views": 3560,
       "likes": 62
     },
     {
@@ -1044,7 +1060,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3300,
+      "views": 3302,
       "likes": 70
     },
     {
@@ -1120,7 +1136,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 793,
+      "views": 794,
       "likes": 41,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -2044,7 +2060,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 106708,
+      "views": 106709,
       "likes": 4645,
       "playback": "file",
       "niche": "sport",
@@ -2070,7 +2086,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4838,
+      "views": 4839,
       "likes": 110,
       "playback": "file",
       "niche": "comedy",
