@@ -492,8 +492,6 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 
 /* Poster to player morph */
 .player.is-morph, .player.is-morph::backdrop { transition: none; }
-::view-transition-group(film) { animation-duration: var(--d2, 0.5s); animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
-::view-transition-old(film), ::view-transition-new(film) { block-size: 100%; object-fit: cover; }
 
 /* A medal rises above its poster: the row's title block leaves it room. */
 .row:has(.medal) .row-head { margin-block-end: clamp(26px, 2.6vw, 34px); }
@@ -725,7 +723,6 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .wa-float.is-away { opacity: 0; visibility: hidden; }
 .row-want { display: inline-flex; align-items: center; min-block-size: 44px; }
 .row-head { gap: 12px; }
-::view-transition { pointer-events: none; }
 @media (max-width: 899px) { .player.is-embed .player-embed { block-size: min(60dvh, calc(var(--ew) * 1.25 + 240px)); } }
 @media (max-width: 599px) {
   .proof { gap: 22px; padding-block: 36px 40px; }

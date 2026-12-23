@@ -146,7 +146,7 @@ for (const d of dirs) {
       await page.screenshot({ path: `${OUT}/${key}-full.jpg`, type: 'jpeg', quality: 60, fullPage: true });
       // The player with Instagram's embed open (licensed-audio Reels), when the page has one.
       { const more = page.locator('.unfold'); if (await more.count() && await more.isVisible()) { await more.click(); await sleep(400); } }
-      const embedCard = page.locator('[data-reel][data-embed]').first();
+      const embedCard = page.locator('section.row [data-reel][data-embed]').first();
       if (await embedCard.count()) {
         await embedCard.scrollIntoViewIfNeeded();
         await embedCard.click();

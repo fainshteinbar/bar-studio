@@ -108,7 +108,6 @@
     const ig = dlg.querySelector('.player-ig');
     let opener = null;
     let pushed = false;
-    let opening = false; // between the tap and the dialog, while the browser captures the poster
 
     // Licensed-audio Reels (data-embed) play in Instagram's official embed: the iframe is created on open and removed
     // on close, so the page itself never loads anything from Instagram. "Open on Instagram" stays as the way out.
@@ -116,7 +115,7 @@
     // A click inside the cross-origin embed moves focus into it, where Esc never reaches this page. When focus went
     // there by a click (not by Tab: keyboard users keep focus in the embed to operate it), it comes back to the
     // close button. The page sees no pointer events over the frame, so "the last key was not Tab" is the signal.
-    addEventListener('keydown', (e) => { tabbed = e.key === 'Tab'; if (opening && e.key === 'Escape') close(); }, true);
+    addEventListener('keydown', (e) => { tabbed = e.key === 'Tab'; }, true);
     addEventListener('blur', () => {
       if (dlg.open && frame && !tabbed) setTimeout(() => { if (document.activeElement === frame) dlg.querySelector('.player-close').focus({ preventScroll: true }); }, 0);
     });
@@ -214,32 +213,29 @@
       queue(a); load(a);
       window.reels?.suspend(true);
       stage?.hold(true); window.dive?.hold(true); window.alive?.hold(true);
-      // The tapped poster grows into the player (View Transitions; without them the dialog just fades in).
-      const media = !embed && a.querySelector('.row-media, .film img, img');
-      const show = () => { if (!dlg.open) dlg.showModal(); };
-      if (media && document.startViewTransition && !reduce) {
-        media.style.viewTransitionName = 'film';
-        dlg.classList.add('is-morph');
-        opening = true;
-        const vt = document.startViewTransition(() => { opening = false; media.style.viewTransitionName = ''; vid.style.viewTransitionName = 'film'; if (opener === a && pushed) show(); });
-        // A slow device can hold the transition back: the player opens after 300 ms at the latest.
-        setTimeout(() => { if (opening && opener === a && pushed) { vt.skipTransition(); show(); } }, 300);
-        vt.finished.finally(() => { vid.style.viewTransitionName = ''; dlg.classList.remove('is-morph'); });
-      } else show();
+      // The player opens at once and the film grows out of the tapped poster. (A view transition first captures the
+      // whole page: in Safari's engine that held the player back for up to two seconds.)
+      const from = !embed && !reduce && a.querySelector('.row-media, .film img, img')?.getBoundingClientRect();
+      if (from?.width) dlg.classList.add('is-morph');
+      if (!dlg.open) dlg.showModal();
+      if (from?.width) {
+        const to = vid.getBoundingClientRect(), mid = (r) => [r.left + r.width / 2, r.top + r.height / 2], [x0, y0] = mid(from), [x1, y1] = mid(to);
+        const grow = vid.animate([{ transform: `translate(${x0 - x1}px, ${y0 - y1}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+        grow.finished.catch(() => {}).finally(() => dlg.classList.remove('is-morph'));
+      }
       if (!embed) play();
       history.pushState({ player: true }, '');
       pushed = true;
       return true;
     };
     const close = (fromHistory = false) => {
-      if (!dlg.open && !opening) return;
+      if (!dlg.open) return;
       vid.pause();
       vid.removeAttribute('src');
       vid.load();
       ahead.removeAttribute('src'); ahead.load();
       frame?.remove();
       frame = null;
-      opening = false;
       if (dlg.open) dlg.close();
       window.reels?.suspend(false);
       stage?.hold(false); window.dive?.hold(false); window.alive?.hold(false);
