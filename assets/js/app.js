@@ -213,7 +213,7 @@
       const embed = a.dataset.embed;
       queue(a); load(a);
       window.reels?.suspend(true);
-      stage?.hold(true); window.dive?.hold(true);
+      stage?.hold(true); window.dive?.hold(true); window.alive?.hold(true);
       // The tapped poster grows into the player (View Transitions; without them the dialog just fades in).
       const media = !embed && a.querySelector('.row-media, .film img, img');
       const show = () => { if (!dlg.open) dlg.showModal(); };
@@ -242,7 +242,7 @@
       opening = false;
       if (dlg.open) dlg.close();
       window.reels?.suspend(false);
-      stage?.hold(false); window.dive?.hold(false);
+      stage?.hold(false); window.dive?.hold(false); window.alive?.hold(false);
       if (pushed && !fromHistory) history.back();
       pushed = false;
       opener?.focus({ preventScroll: true });

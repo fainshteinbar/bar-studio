@@ -846,3 +846,34 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .process { padding-block-end: clamp(56px, 6vw, 96px); }
 /* On phones the picture starts one step later: the brief is still an empty page. */
 @media (max-width: 899px) { .step-art img { inset-block-start: calc((var(--i) - 1) * -100%); } .process li:nth-child(4) img { filter: grayscale(0.4); } }
+
+/* ALIVE — moving pictures where the page used to stand still (assets/js/alive.js). Text itself never moves. */
+.wall button { position: relative; }
+.wall video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.wall video.on { opacity: 1; }
+.wall .tl:not(.tl-cover) img, .wall .tl video { transform: scale(var(--z)) translateY(var(--c)); }
+.proof dl > div:first-child .num { position: relative; align-self: flex-start; padding-inline: 0.05em; margin-inline: -0.05em; }
+.num video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; }
+.proof dl > div:first-child .num.has-film { isolation: isolate; mix-blend-mode: lighten; background: none; filter: none; color: #fff; padding: 0; margin-inline: 0; }
+.has-film video { opacity: 1; }
+.has-film .ltr { position: relative; display: block; padding: 0.03em 0.05em; background: #000; mix-blend-mode: multiply; }
+.facts li { display: flex; align-items: center; gap: 18px; }
+.facts video { flex: none; inline-size: clamp(76px, 7.4vw, 124px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: #10102B; }
+.process li, .process li:first-child, .process li:last-child { overflow: clip; } .step-art { overflow: clip; }
+.step-art canvas { position: absolute; inset-block: 0; inset-inline-start: calc(var(--i) * -100%); inline-size: 500%; max-inline-size: none; block-size: 100%; object-fit: cover; opacity: 0; }
+.step-art canvas.on { opacity: 1; } .step-art canvas[width="64"] { image-rendering: pixelated; filter: saturate(0.6); }
+.step-dev { position: absolute; inset: 0; } .step-src { position: absolute; inline-size: 2px; block-size: 2px; opacity: 0; }
+.process li:nth-child(4) canvas { filter: grayscale(0.55) contrast(0.9); }
+@media (max-width: 899px) {
+  .step-art canvas { inset-inline-start: 0; inline-size: 100%; inset-block-start: calc((var(--i) - 1) * -100%); inset-block-end: auto; block-size: 500%; }
+  .process li:nth-child(4) canvas { filter: grayscale(0.4); }
+  .facts li { gap: 14px; } .facts video { inline-size: 66px; }
+}
+/* Each slice starts as a drawing and develops into its picture as it scrolls up the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step-dev { animation: develop linear both; animation-timeline: view(); animation-range: cover calc(4% + var(--i) * 5%) cover calc(22% + var(--i) * 6%); }
+    @keyframes develop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 899px) { .step-dev { animation-range: cover 6% cover 30%; } }
+}

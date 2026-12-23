@@ -4,6 +4,7 @@ node_modules/
 *.mp4
 !assets/stage/*.mp4
 !assets/dive/*.mp4
+!assets/process/*.mp4
 !assets/external/*.mp4
 .env
 .env.*

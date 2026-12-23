@@ -65,7 +65,7 @@
       const q = Math.min(1.5, 2048 / Math.max(W, H)), g = sheet.getContext('2d');
       sheet.width = W * q; sheet.height = H * q; g.scale(q, q); g.fillStyle = '#07071C'; g.fillRect(0, 0, W, H);
       const o = view.getBoundingClientRect();
-      tiles.forEach((li) => { const i = li.querySelector('img'); if (li.hidden || !i.complete || !i.naturalWidth) return; const r = li.getBoundingClientRect(), k = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight), w = r.width / k, h = r.height / k; try { g.drawImage(i, (i.naturalWidth - w) / 2, (i.naturalHeight - h) / 2, w, h, r.left - o.left, r.top - o.top, r.width, r.height); } catch {} });
+      tiles.forEach((li) => { const i = li.querySelector('img'); if (li.hidden || !i.complete || !i.naturalWidth) return; const r = li.getBoundingClientRect(), b = li.firstElementChild, crop = b.matches('.tl:not(.tl-cover)'), z = crop ? +b.style.getPropertyValue('--z') : 1, k = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight) * z, w = r.width / k, h = r.height / k, c = crop ? parseFloat(b.style.getPropertyValue('--c')) / 100 * i.naturalHeight : 0; try { g.drawImage(i, (i.naturalWidth - w) / 2, (i.naturalHeight - h) / 2 - c, w, h, r.left - o.left, r.top - o.top, r.width, r.height); } catch {} });
       const m = g.createLinearGradient(0, 0, 0, H); m.addColorStop(0, 'rgb(7 7 28 / 0.35)'); m.addColorStop(0.45, 'rgb(7 7 28 / 0.1)'); m.addColorStop(1, 'rgb(7 7 28 / 0.95)'); g.fillStyle = m; g.fillRect(0, 0, W, H);
       try { put(pic, sheet); } catch {}
     });
@@ -100,6 +100,21 @@
   };
   new ResizeObserver(size).observe(view); size();
 
+  // At the wall a few tiles come alive, a different one every moment.
+  const slots = []; let beat = 0, turn = 0;
+  const swap = (v) => {
+    const pool = tiles.filter((li) => !li.hidden && li.firstElementChild.dataset.rail && !li.querySelector('video'));
+    v.classList.remove('on');
+    setTimeout(() => { if (!beat || !pool.length) return; const b = pool[(turn += 7) % pool.length].firstElementChild; if (b.querySelector('video')) return; b.append(v); v.src = b.dataset.rail; v.play().catch(() => {}); }, 400);
+  };
+  const life = (on) => {
+    if (save || on === !!beat) return;
+    if (!on) { clearInterval(beat); beat = 0; slots.forEach((v) => { v.pause(); v.classList.remove('on'); }); return; }
+    if (!slots.length) for (let i = 0; i < (W < 700 ? 4 : 7); i++) { const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, tabIndex: -1 }); v.addEventListener('playing', () => { if (beat) v.classList.add('on'); }); slots.push(v); }
+    let n = 0; beat = setInterval(() => swap(slots[n++ % slots.length]), 1300);
+    slots.forEach((v, i) => setTimeout(() => beat && swap(v), i * 180));
+  };
+
   let paused = false, cur = null, lens = 0, mx = 0, my = 0, tx = 0, ty = 0, over = false, last = 0, held = false, awake = false, idle = false;
   if (fine && !calm) {
     view.addEventListener('pointermove', (e) => { const r = view.getBoundingClientRect(); tx = ((e.clientX - r.left) / W - 0.5) * asp; ty = (e.clientY - r.top) / H - 0.5; if (!over) { mx = tx; my = ty; } over = !e.target.closest('a,button'); });
@@ -107,7 +122,7 @@
   }
   const frame = (now) => {
     const r = root.getBoundingClientRect(), max = r.height - H;
-    if (r.bottom < 0 || document.hidden || held) { FILMS.forEach((s) => run(s, false)); idle = true; return; }
+    if (r.bottom < 0 || document.hidden || held) { FILMS.forEach((s) => run(s, false)); life(false); idle = true; return; }
     requestAnimationFrame(frame); pace(now);
     // The last stretch (one view) belongs to the wall, at rest.
     const target = clamp(-r.top / Math.max(1, max) * (N + 0.35), 0, N);
@@ -134,6 +149,7 @@
       last = at; root.classList.toggle('moving', at < 0); root.classList.toggle('at-wall', at === N); wall.inert = at !== N;
       caps.forEach((c) => { const on = +c.dataset.i === at; c.classList.toggle('on', on); c.inert = !on; });
     }
+    life(at === N && !paused);
     const near = Math.round(cur); dots.forEach((d, j) => d.classList.toggle('on', j === near));
   };
   const pause = $('.dive-pause');

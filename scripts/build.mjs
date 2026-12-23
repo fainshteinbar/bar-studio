@@ -317,12 +317,23 @@ function context(lang, root, base, page = 'home') {
   const dive_json = JSON.stringify(dive.map(({ s }) => ({ v: url(`assets/dive/${s.file}.mp4`), p: url(`assets/dive/${s.file}.webp`), w: s.size[0], h: s.size[1], c: s.circle.slice(0, 2), r: s.circle[2], f: s.focus })));
   // The wall: every film, the most watched first; the films of the journey lead.
   const wall = dive.length ? [...dive, ...[...items].sort((a, b) => (b.views || 0) - (a.views || 0)).filter((x) => !dive.some((d) => d.id === x.id))] : [];
+  // Moving tiles use the small row clips; films between black bars are enlarged to fill their tile (overrides letterbox).
+  wall.forEach((x) => {
+    const b = overridesAll.letterbox?.[x.id];
+    x.rail_src = x.rail_url && !x.embed ? url(x.rail_url) : '';
+    x.crop = b ? ` class="tl${b[2] ? ' tl-cover' : ''}" style="--z:${(1.02 / (b[1] - b[0])).toFixed(2)};--c:${((0.5 - (b[0] + b[1]) / 2) * 100).toFixed(1)}%"` : '';
+  });
   const featuredCtx = featured && { ...featured, media_big: mediaHtml(featured, {}) };
   const words = (str) => str.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
   t.brief.q.forEach((x, i) => { x.html = x.options.map((o) => `<label><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join(''); });
   t.lang = lang;
   // The five steps share one picture from a film: lines, blocks, then the film itself (assets/process).
-  t.process.steps.forEach((x, i) => { x.art = `<span class="step-art" style="--i:${i}" aria-hidden="true"><img src="${root}assets/process/${['sketch', 'sketch', 'blocks', 'film', 'film'][i]}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>`; });
+  const art = (name) => `<img src="${root}assets/process/${name}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">`;
+  t.process.steps.forEach((x, i) => {
+    x.art = `<span class="step-art" style="--i:${i}" aria-hidden="true">${art('sketch')}` + (i < 2 ? '' : `<span class="step-dev">${art(i === 2 ? 'blocks' : 'film')}<canvas width="${i === 2 ? 64 : 960}" height="${i === 2 ? 36 : 540}"></canvas></span>`) +
+      (i === 4 ? `<video class="step-src" data-alive="${root}assets/process/film.mp4" muted loop playsinline preload="none" tabindex="-1"></video>` : '') + '</span>';
+  });
+  t.intro.facts.forEach((x, i) => { const f = ['skull', 'bubble', 'dasa'][i]; x.clip = f ? `<video data-alive="${root}assets/dive/${f}.mp4" data-still="${root}assets/dive/${f}.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''; });
   const rows_html = ROWS ? rowsHtml(t, items) : '';
 
   const h = manifest.hero || { landscape: { poster_url: '', video_url: '', width: 16, height: 9 }, portrait: { poster_url: '', video_url: '', width: 9, height: 16 } };
