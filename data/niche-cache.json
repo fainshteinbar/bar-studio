@@ -140,6 +140,11 @@
       "hash": "c383075f617af337",
       "niche": "comedy",
       "source": "gemini-3.8-flash (Gemini), 2026-12-20"
+    },
+    "17939698422144435": {
+      "hash": "2687c8b322dedf24",
+      "niche": "comedy",
+      "source": "gemini-3.5-flash-lite (Gemini), 2026-12-23"
     }
   }
 }
