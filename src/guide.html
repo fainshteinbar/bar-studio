@@ -118,14 +118,18 @@
   <span>{{t.footer.copy}}</span>
 </footer>
 
-<dialog class="player" aria-label="{{t.d6.player_label}}">
+<dialog class="player" aria-label="{{t.d6.player_label}}" data-wa="https://wa.me/{{site.whatsapp_number}}?text=" data-wa-text="{{t.feed.wa}}">
   <div class="player-box">
     <video class="player-video" controls playsinline preload="none"></video>
     <div class="player-meta">
-      <p class="player-pitch"></p>
+      <p class="player-pitch" aria-live="polite"></p>
+      <p class="player-note" hidden></p>
       <p class="player-views"><span class="ltr"></span> {{t.grid.views}}</p>
+      <a class="pill pill-cyan player-want" href="{{wa_url}}" target="_blank" rel="noopener"><span class="pill-in">{{{wa_icon}}}{{t.feed.want}}</span></a>
+      <button type="button" class="player-up"><img alt="" width="54" height="96"><span><small>{{t.feed.up_next}}</small><b></b></span></button>
       <a class="ul player-ig" href="#" target="_blank" rel="noopener">{{t.d6.open_ig}}</a>
     </div>
+    <div class="player-nav"><button type="button" class="player-prev" aria-label="{{t.feed.prev}}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg></button><button type="button" class="player-next" aria-label="{{t.feed.next}}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button></div>
     <button class="player-close" type="button" aria-label="{{t.d6.close}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </dialog>

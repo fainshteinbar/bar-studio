@@ -130,7 +130,7 @@
     const queue = (a) => {
       const cards = [...document.querySelectorAll('.row-card')], wall = [...document.querySelectorAll('.wall button')];
       const from = cards.indexOf(a), row = a.closest('.row');
-      const pool = from >= 0 ? cards.slice(cards.indexOf(row.querySelector('.row-card'))).concat(cards) : wall.length ? wall : cards;
+      const pool = from >= 0 ? cards.slice(cards.indexOf(row.querySelector('.row-card'))).concat(cards) : wall.length ? wall : [...document.querySelectorAll('[data-reel]')];
       const seen = new Set();
       // Films that only play inside Instagram's own frame would stop the feed (no swipe, no end): they open by a tap only.
       list = pool.filter((x) => key(x) && (x === a || !x.dataset.embed) && !seen.has(key(x)) && seen.add(key(x)));
