@@ -6,7 +6,8 @@ import { chromium, webkit } from 'playwright';
 import { mkdirSync } from 'node:fs';
 import { serve } from './serve.mjs';
 
-const PORT = 4183;
+const PORT = +(process.env.DESK_PORT || 4183);
+// DESK_ENGINE=chrome|webkit and DESK_LANG=he|en run one part, so parts can run side by side (each with its own DESK_PORT).
 const LIVE = process.argv.slice(2).find((a) => /^https?:/.test(a));
 const BASE = LIVE ? LIVE.replace(/\/?$/, '/') : `http://localhost:${PORT}/`;
 const OUT = `${process.env.SHOTS_OUT || `shots-local/${LIVE ? 'live' : 'local'}`}/desktop`;
@@ -15,9 +16,9 @@ const server = LIVE ? null : await serve(PORT, process.cwd());
 const SIZES = [[1440, 790], [1280, 700], [1440, 900], [1920, 1000]];   // 13" MacBook (Safari/Chrome window), smaller, full, external
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const failures = [];
-for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }], ['webkit', webkit, {}]]) {
+for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }], ['webkit', webkit, {}]].filter(([e]) => !process.env.DESK_ENGINE || e === process.env.DESK_ENGINE)) {
   const browser = await type.launch({ headless: true, ...opts });
-  for (const [w, h] of SIZES) for (const lang of ['he', 'en']) {
+  for (const [w, h] of SIZES) for (const lang of (process.env.DESK_LANG ? [process.env.DESK_LANG] : ['he', 'en'])) {
     const key = `${engine}-${w}x${h}-${lang}`;
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
@@ -26,14 +27,16 @@ for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }],
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await page.goto(`${BASE}${lang === 'en' ? 'en/' : ''}`, { waitUntil: 'load' });
     await sleep(1500);
+    // Open the folded rows the way a visitor does, so they are checked too.
+    { const more = page.locator('.unfold'); if (await more.isVisible()) { await more.click(); await sleep(400); } }
     // The row with the most cards (one that has something to scroll).
     const idx = await page.evaluate(() => { const rs = [...document.querySelectorAll('section.row')]; return rs.reduce((m, r, i) => (r.querySelectorAll('.row-item').length > rs[m].querySelectorAll('.row-item').length ? i : m), 0); });
     const row = page.locator('section.row').nth(idx);
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
-    await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - 8));
+    await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - document.querySelector('.chips').offsetHeight));
     await sleep(3000);
     const r = await row.evaluate((row) => {
-      const s = row.querySelector('.row-strip'), sr = s.getBoundingClientRect(), nav = document.querySelector('.nav').getBoundingClientRect().bottom;
+      const s = row.querySelector('.row-strip'), sr = s.getBoundingClientRect(), nav = document.querySelector('.chips').getBoundingClientRect().bottom;
       const items = [...row.querySelectorAll('.row-item')].map((li) => {
         const b = li.querySelector('.row-media').getBoundingClientRect(), img = li.querySelector('img'), v = li.querySelector('video');
         const vis = Math.max(0, Math.min(b.right, sr.right) - Math.max(b.left, sr.left)) / b.width;
@@ -62,7 +65,7 @@ for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }],
     await row.locator('.row-card').first().click(); await sleep(700);
     r.clickOpens = await page.evaluate(() => !!document.querySelector('dialog.player[open]'));
     await page.keyboard.press('Escape'); await sleep(300);
-    await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - 8));
+    await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - document.querySelector('.chips').offsetHeight));
     await page.mouse.move(box.x + box.width / 2, box.y + 100); await sleep(700);
     await page.screenshot({ path: `${OUT}/${key}.jpg`, type: 'jpeg', quality: 70 });
     const ok = r.fits && r.fullCards >= 2 && r.posters.split('/')[0] === r.posters.split('/')[1] && r.dragOk && r.clickOpens && !errors.length && (engine === 'webkit' || r.playing > 0);

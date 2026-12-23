@@ -16,8 +16,8 @@ export function readNiches() {
 export const readNicheCache = () => (existsSync(NICHE_CACHE) ? JSON.parse(readFileSync(NICHE_CACHE, 'utf8')) : { items: {} });
 export const writeNicheCache = (c) => writeFileSync(NICHE_CACHE, JSON.stringify(c, null, 2) + '\n');
 
-// Niche keys a Reel can be classified into (every row except the "top N" one), in page order.
-export const nicheKeys = (cfg) => cfg.rows.filter((r) => !r.top).map((r) => r.key);
+// Niche keys a Reel can be classified into (every row except "top N" and hand-picked "ids" ones), in page order.
+export const nicheKeys = (cfg) => cfg.rows.filter((r) => !r.top && !r.ids).map((r) => r.key);
 const known = (cfg, key) => nicheKeys(cfg).includes(key);
 
 // Hash of the files the build reads besides the manifest that only Bar edits (rows, titles, the layout flag, Reels
@@ -34,7 +34,8 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[⁦-⁩‎‏"'׳״�
 
 export function keywordNiche(caption, cfg) {
   const c = norm(caption);
-  for (const r of cfg.rows) if (!r.top && (r.keywords || []).some((k) => c.includes(norm(k)))) return r.key;
+  const rows = [...cfg.rows].sort((a, b) => !!a.keywords_last - !!b.keywords_last);
+  for (const r of rows) if (!r.top && (r.keywords || []).some((k) => c.includes(norm(k)))) return r.key;
   return cfg.fallback;
 }
 
@@ -50,7 +51,7 @@ export function nicheOf(item, cfg, cache = { items: {} }) {
 
 const SYSTEM = (cfg) => `You sort Instagram Reels by an Israeli AI-video creator into the rows of his portfolio site.
 Read the caption (Hebrew or English, hashtags included) and answer with exactly one row key from this closed list:
-${cfg.rows.filter((r) => !r.top).map((r) => `- ${r.key}: ${r.about || r.key}`).join('\n')}
+${cfg.rows.filter((r) => !r.top && !r.ids).map((r) => `- ${r.key}: ${r.about || r.key}`).join('\n')}
 Pick the row a potential client in that field would look in. Almost every Reel is AI-generated, so "made with AI" alone
 does not make a Reel "ai": that row is for Reels about building things with AI tools. If nothing fits, answer "${cfg.fallback}".`;
 
@@ -94,7 +95,7 @@ export async function classifyMissing(items, cfg, cache) {
 }
 
 // The rows the page shows, from visible Reels: the top N by views (ties: newer first), then one row per niche in
-// config order, newest first. A niche row with fewer than min_row Reels merges into the fallback row; empty rows
+// config order: the row's pins first (in their order), then by views, then newest. A niche row with fewer than min_row Reels merges into the fallback row; empty rows
 // are dropped. Each Reel is in exactly one niche row (plus, possibly, the top row).
 export function buildRows(items, cfg, cache) {
   const byTime = (a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || ''));
@@ -111,6 +112,13 @@ export function buildRows(items, cfg, cache) {
       const list = [...items].sort((a, b) => (b.views ?? -1) - (a.views ?? -1) || byTime(a, b)).slice(0, r.top);
       return { key: r.key, top: true, items: list };
     }
-    return { key: r.key, top: false, items: (groups[r.key] || []).sort(byTime) };
+    if (r.ids) {
+      const picked = r.ids.map((id) => items.find((it) => it.id === id)).filter(Boolean);
+      const tagged = items.filter((it) => !picked.includes(it) && (r.match || []).some((k) => norm(it.caption).includes(norm(k)))).sort(byTime);
+      return { key: r.key, top: false, fold: !!r.fold, items: [...picked, ...tagged] };
+    }
+    const pin = (it) => { const i = (r.pins || []).indexOf(it.id); return i < 0 ? Infinity : i; };
+    const list = (groups[r.key] || []).sort((a, b) => (pin(a) === pin(b) ? 0 : pin(a) - pin(b)) || (b.views ?? -1) - (a.views ?? -1) || byTime(a, b));
+    return { key: r.key, top: false, fold: !!r.fold, items: list };
   }).filter((r) => r.items.length);
 }

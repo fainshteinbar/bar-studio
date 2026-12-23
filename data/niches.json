@@ -1,5 +1,5 @@
 {
-  "_help": "Rows on the home page (PLAN.md 4.10). layout: \"rows\" (niche rows) or \"grid\" (the previous featured Reel + grid, built exactly as before); the hourly sync rebuilds the site when this file or i18n/*.json changes. rows: the order on the page; titles live in i18n/<lang>.json rows.titles.<key>. A row with top: N is the N most-watched Reels and is the only row a Reel can share with another. about: what the niche means, for the Gemini classifier. keywords: the fallback when Gemini is unavailable, matched in row order against the caption and its hashtags; no match goes to fallback. min_row: a row with fewer Reels merges into fallback. manual: {media ID: row key}, always wins. A new niche is a new entry here plus its title in i18n, no code change.",
+  "_help": "Rows on the home page (PLAN.md 4.10). layout: \"rows\" (niche rows) or \"grid\" (the previous featured Reel + grid, built exactly as before); the hourly sync rebuilds the site when this file or i18n/*.json changes. rows: the order on the page; titles live in i18n/<lang>.json rows.titles.<key>. A row with top: N is the N most-watched Reels and is the only row a Reel can share with another. about: what the niche means, for the Gemini classifier. keywords: the fallback when Gemini is unavailable, matched in row order against the caption and its hashtags; no match goes to fallback. min_row: a row with fewer Reels merges into fallback. manual: {media ID: row key}, always wins. A new niche is a new entry here plus its title in i18n, no code change. pins: media IDs that open the row, in this order; the rest follow by views, then date. fold: true puts the row behind the \"more fields\" button. keywords_last: this row's keywords are tried after every other row's. Row subtitles and jump chips: i18n rows.subs / rows.chips. ids + match: an extra row: the ids first, in order, then every Reel whose caption contains a match word (newest first), so new ones join by themselves; its Reels also stay in their own niche row, and nothing is classified into it. awards: {media ID: {place: 1|2|3}} puts a medal on that Reel's card in every row.",
   "layout": "rows",
   "min_row": 3,
   "fallback": "comedy",
@@ -20,6 +20,43 @@
         "realestate",
         "apartment",
         "property"
+      ],
+      "pins": [
+        "ext-bravo-bubble"
+      ]
+    },
+    {
+      "key": "ads",
+      "about": "ads and brands: commercials, spec ads, product films, fashion, tech, vehicles, airlines, campaigns and competitions for a brand (food goes to food, sport to sport, homes to realestate)",
+      "keywords": [
+        "פרסומת",
+        "קמפיין",
+        "מותג",
+        "commercial",
+        "spec ad",
+        "campaign"
+      ],
+      "pins": [
+        "ext-DhIp8DiiqBp"
+      ],
+      "keywords_last": true
+    },
+    {
+      "key": "food",
+      "about": "food and drink: restaurants, cafes, food brands, markets, dishes, ice cream, kitchens",
+      "keywords": [
+        "אוכל",
+        "מסעדה",
+        "מטבח",
+        "גלידה",
+        "עוגה",
+        "קייק",
+        "בראנץ",
+        "food",
+        "restaurant",
+        "brunch",
+        "cake",
+        "pizza"
       ]
     },
     {
@@ -41,26 +78,8 @@
       ]
     },
     {
-      "key": "food",
-      "about": "food and drink: restaurants, cafes, food brands, markets, dishes, ice cream, kitchens",
-      "keywords": [
-        "אוכל",
-        "מסעדה",
-        "מטבח",
-        "גלידה",
-        "עוגה",
-        "קייק",
-        "בראנץ",
-        "food",
-        "restaurant",
-        "brunch",
-        "cake",
-        "pizza"
-      ]
-    },
-    {
       "key": "events",
-      "about": "events and brands: weddings, birthdays, family films, event companies, shows, brand activations",
+      "about": "events and shows: weddings, birthdays, family films, event companies, concerts, productions",
       "keywords": [
         "חתונה",
         "מתחתנים",
@@ -70,16 +89,33 @@
         "wedding",
         "birthday",
         "event"
+      ],
+      "fold": true
+    },
+    {
+      "key": "contests",
+      "ids": [
+        "18347610376286028",
+        "17933173746185915",
+        "18127153129842174",
+        "18047919314837218",
+        "18487666432129017",
+        "18123537206060714"
+      ],
+      "match": [
+        "adarena",
+        "base44"
       ]
     },
     {
       "key": "comedy",
       "about": "comedy: everyday Israeli situations, relatable sketches, parody, satire (the default when nothing else fits)",
-      "keywords": []
+      "keywords": [],
+      "fold": true
     },
     {
       "key": "pov",
-      "about": "POV and what-if: cinematic point-of-view stories, Bible scenes, nostalgia, anime and fantasy worlds",
+      "about": "stories and worlds: cinematic point-of-view stories, Bible scenes, nostalgia, anime, games, fantasy worlds, personal stories",
       "keywords": [
         "bible",
         "exodus",
@@ -87,7 +123,8 @@
         "anime",
         "what if",
         "תנך"
-      ]
+      ],
+      "fold": true
     },
     {
       "key": "ai",
@@ -101,7 +138,8 @@
         "סקיל",
         "superagent",
         "internal tool"
-      ]
+      ],
+      "fold": true
     }
   ],
   "manual": {
@@ -138,10 +176,28 @@
     "17958556212232372": "comedy",
     "18130994455682363": "comedy",
     "17957239818238876": "sport",
-    "17981987253079891": "comedy",
+    "17981987253079891": "events",
     "18110908592128454": "events",
     "18115863469771345": "sport",
     "18627196816008046": "sport",
-    "18105146096190451": "comedy"
+    "18105146096190451": "comedy",
+    "18138334996642102": "ads",
+    "18120137798287952": "ads",
+    "17971135155390808": "ads",
+    "17933173746185915": "ads",
+    "18139383016635871": "ads",
+    "18047919314837218": "ads",
+    "18347610376286028": "ads",
+    "18082311935743187": "ads",
+    "17876595288645170": "ads",
+    "17878162809639636": "ads",
+    "18103186334437474": "food",
+    "18075636083597628": "events",
+    "18076447565727421": "ads"
+  },
+  "awards": {
+    "18347610376286028": {
+      "place": 3
+    }
   }
 }

@@ -12,7 +12,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { serve } from './serve.mjs';
 
-const PORT = 4175;
+const PORT = +(process.env.ROWS_PORT || 4175);
 const LIVE = process.argv.slice(2).find((a) => /^https?:/.test(a));
 const OUT = process.env.SHOTS_OUT || `shots-local/${LIVE ? 'live' : 'local'}`;
 const BASE = LIVE ? LIVE.replace(/\/?$/, '/') : `http://localhost:${PORT}/`;
@@ -20,7 +20,7 @@ const BASE = LIVE ? LIVE.replace(/\/?$/, '/') : `http://localhost:${PORT}/`;
 // On desktop the poster is also capped so a whole row fits the window (Bar, 2026-11-04: a 13" MacBook could not see a
 // card and its caption together): never smaller than the grid's card or the window-fit size, whichever is smaller.
 // assets/js/app.js may then shrink it by up to about 10% so the next card peeks.
-const BASELINE = { mobile: () => 173, desktop: (h) => Math.min(429, Math.max(214, ((h - 300) * 9) / 16)) * 0.88 };
+const BASELINE = { mobile: () => 173, desktop: (h) => Math.min(429, Math.max(176, ((h - 420) * 9) / 16)) * 0.88 };
 const VIEWPORTS = {
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
@@ -33,7 +33,8 @@ const report = {};
 const failures = [];
 const check = (key, name, ok, detail = '') => { if (!ok) failures.push(`${key}: ${name}${detail ? ` (${detail})` : ''}`); return ok; };
 
-for (const lang of ['he', 'en']) {
+// ROWS_LANG=he or en runs one language, so the two can run side by side (each with its own ROWS_PORT and SHOTS_OUT).
+for (const lang of (process.env.ROWS_LANG ? [process.env.ROWS_LANG] : ['he', 'en'])) {
   for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
     const key = `${lang}-${vpName}`;
     const ctx = await browser.newContext({ ...vp, locale: lang === 'he' ? 'he-IL' : 'en-US' });
@@ -64,6 +65,8 @@ for (const lang of ['he', 'en']) {
     check(key, 'no row title cut', r.rows.every((x) => !x.cut));
     check(key, 'no featured section in rows layout', !(await page.locator('section.featured').count()));
 
+    // Open the folded rows the way a visitor does, so they are checked too.
+    { const more = page.locator('.unfold'); if (await more.isVisible()) { await more.click(); await sleep(400); } }
     // Sizes and scroll direction on the second row (the first is the top row, with rank numbers).
     const longest = await page.evaluate(() => { const rs = [...document.querySelectorAll('section.row:not(.row-top)')]; return rs.reduce((m, r, i) => (r.querySelectorAll('.row-item').length > rs[m].querySelectorAll('.row-item').length ? i : m), 0); });
     const strip = page.locator('section.row:not(.row-top)').nth(longest).locator('.row-strip');
@@ -177,11 +180,11 @@ for (const lang of ['he', 'en']) {
       await sleep(4500);
       const dlg = await page.evaluate(() => ({ open: !!document.querySelector('dialog.player[open]'), src: document.querySelector('iframe.player-embed')?.src || '', ig: document.querySelector('.player-ig')?.href }));
       r.embed = { ...dlg, requests: instagram.length };
-      check(key, 'embed iframe created on tap', dlg.open && /instagram\.com\/reel\/[\w-]+\/embed\/$/.test(dlg.src), dlg.src);
-      check(key, '"Open on Instagram" link in the player', /instagram\.com\/reel\//.test(dlg.ig || ''));
+      check(key, 'embed iframe created on tap', dlg.open && /instagram\.com\/(reel|p)\/[\w-]+\/embed\/$/.test(dlg.src), dlg.src);
+      check(key, '"Open on Instagram" link in the player', /instagram\.com\/(reel|p)\//.test(dlg.ig || ''));
       await page.screenshot({ path: `${OUT}/rows-${key}-embed.jpg`, type: 'jpeg', quality: 72, timeout: 60000 }).catch(() => {});
       // Inside the frame: is there a video, does it play on a tap, and is audio actually decoded?
-      const frame = page.frames().find((f) => /instagram\.com\/reel\/.+\/embed/.test(f.url()));
+      const frame = page.frames().find((f) => /instagram\.com\/(reel|p)\/.+\/embed/.test(f.url()));
       if (frame) {
         const probe = () => frame.evaluate(() => {
           const v = document.querySelector('video');

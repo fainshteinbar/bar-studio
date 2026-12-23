@@ -21,7 +21,8 @@
     "about": "Why me",
     "process": "Process",
     "contact": "Let's talk",
-    "lang_switch": "עב"
+    "lang_switch": "עב",
+    "faq": "FAQ"
   },
   "name": "Bar Fainshtein",
   "role": "Creative director · AI video",
@@ -30,7 +31,7 @@
     "title": "AI videos that stop the scroll",
     "title_a": "AI videos",
     "title_b": "that stop the scroll",
-    "sub": "I turn a brand's idea into an AI video. A comedy reel, an ad or a sports film, ready for the feed.",
+    "sub": "I turn a brand's idea into an AI video. A real estate film, an ad or a comedy reel, ready for the feed.",
     "cta": "Start a project",
     "secondary": "See the work"
   },
@@ -77,13 +78,42 @@
       "realestate": "Homes that don't exist yet",
       "sport": "On the pitch",
       "food": "On the table",
-      "events": "For events & brands",
+      "events": "Events & shows",
       "comedy": "Know someone like this?",
-      "pov": "POV: You were there",
-      "ai": "Built with AI"
+      "pov": "Stories & worlds",
+      "ai": "Built with AI",
+      "ads": "Ads",
+      "contests": "Contests & challenges"
     },
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "subs": {
+      "top": "What people watched and passed on",
+      "ads": "Ads, concept films and spec spots",
+      "sport": "Signings, launches and match stories",
+      "comedy": "Israeli humor people send to friends",
+      "food": "Restaurants, desserts and food brands",
+      "realestate": "Sell the life in a home before it is built",
+      "events": "Weddings, birthdays, shows and productions",
+      "pov": "Bible scenes, anime, games and personal stories",
+      "ai": "Tools, skills and behind the scenes",
+      "contests": "Films made for a real brief and a short deadline"
+    },
+    "chips_label": "Jump to a field",
+    "unfold": "More fields",
+    "chips": {
+      "top": "Most watched",
+      "ads": "Ads",
+      "sport": "Sport",
+      "comedy": "Comedy",
+      "food": "Food",
+      "realestate": "Real estate",
+      "events": "Events",
+      "pov": "Stories",
+      "ai": "AI",
+      "contests": "Contests"
+    },
+    "medal": "Place"
   },
   "proof": {
     "title": "By the numbers",
@@ -143,9 +173,9 @@
     "wa": "Message me on WhatsApp",
     "email_label": "Or by email",
     "ig": "More work on Instagram",
-    "email_subject": "AI video for [brand]"
+    "email_subject": "AI video for my business"
   },
-  "wa_prefill": "Hi Bar, saw your site. I'm from [company] and I'm interested in an AI video for [goal].",
+  "wa_prefill": "Hi Bar, I saw your site and I'd like to talk about an AI video for my business.",
   "footer": {
     "copy": "© 2026 bfain.studio · Bar Fainshtein",
     "line": "AI video for brands · Israel and worldwide",
@@ -282,7 +312,7 @@
       "sub": "Tell me in a few words what the business is and what you want the video to do.",
       "wa": "Message me on WhatsApp"
     },
-    "wa_prefill": "Hi Bar, I read the guide and I want an AI video for...",
+    "wa_prefill": "Hi Bar, I read the guide and I'd like to hear which AI video would fit my business.",
     "back_home": "All the work",
     "tool": {
       "eyebrow": "The tool I work with",
@@ -291,5 +321,117 @@
       "link": "Open Kolbo",
       "note": "First purchase only, not on annual plans."
     }
+  },
+  "faq": {
+    "_help": "pending: true = no answer from Bar yet; hidden on the site until \"a\" is filled in and \"pending\" removed.",
+    "eyebrow": "Before we start",
+    "title": "FAQ",
+    "items": [
+      {
+        "q": "How much does a video cost?",
+        "a": "From ₪1,800. The exact price depends on length, number of scenes and complexity, and you get it before we start."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "",
+        "pending": true
+      },
+      {
+        "q": "What should I prepare before I get in touch?",
+        "a": "A few words on WhatsApp are enough: your business, your goal and where the video will run. A logo, product photos or a video you liked all help."
+      },
+      {
+        "q": "Can I approve the idea before production starts?",
+        "a": "Yes. You get the idea and a second-by-second script first, and production starts only once you approve them."
+      },
+      {
+        "q": "Which formats do I get?",
+        "a": "Files ready for every platform, vertical and horizontal, with edit, music, voiceover and captions."
+      }
+    ]
+  },
+  "stage": {
+    "label": "Opening films",
+    "pause": "Pause the films",
+    "play": "Play the films"
+  },
+  "dive": {
+    "label": "A journey through the films",
+    "watch": "Watch the film",
+    "skip": "All films",
+    "scroll": "Scroll in",
+    "wall": "{n} films.",
+    "wall2": "Pick a world.",
+    "wall_label": "All films"
+  },
+  "feed": {
+    "next": "Next film",
+    "prev": "Previous film",
+    "up_next": "Next",
+    "want": "Want one like this?",
+    "wa": "Hi Bar, I saw \"{title}\" on your site and I'd like to talk about a video like it.",
+    "row_wa": "Hi Bar, I saw your work on your site ({niche}) and I'd like to talk about a video.",
+    "count": "{n} films"
+  },
+  "intro": {
+    "title": "What you get",
+    "facts": [
+      {
+        "title": "No shoot day",
+        "body": "Everything is made with AI: no crew, no location."
+      },
+      {
+        "title": "You approve first",
+        "body": "Idea and script come first. Production starts after your OK."
+      },
+      {
+        "title": "Ready to publish",
+        "body": "Edited, with music, voice-over and captions, vertical and horizontal."
+      }
+    ]
+  },
+  "brief": {
+    "title": "An idea for your business? Three taps.",
+    "sub": "Choose, and the WhatsApp message is already written. Videos start from ₪1,800.",
+    "open": "Hi Bar, I came from your site and I'd like to talk about a video.",
+    "send": "Send on WhatsApp",
+    "note": "You can edit the message before sending.",
+    "idea": "Want an idea for your business?",
+    "idea_sub": "Three taps and I'm on it",
+    "q": [
+      {
+        "label": "Type",
+        "q": "What kind of video?",
+        "options": [
+          "Real estate",
+          "Ad",
+          "Food",
+          "Sport",
+          "Event",
+          "Comedy reel",
+          "Not sure yet"
+        ]
+      },
+      {
+        "label": "Goal",
+        "q": "What is it for?",
+        "options": [
+          "More leads and sales",
+          "Launching something new",
+          "Reach on social",
+          "Something else"
+        ]
+      },
+      {
+        "label": "When",
+        "q": "When do you need it?",
+        "options": [
+          "As soon as possible",
+          "Within a month",
+          "Just checking"
+        ]
+      }
+    ],
+    "row": "An idea for your project? Three taps"
   }
 }

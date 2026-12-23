@@ -15,20 +15,24 @@ export function readExternal() {
   const cfg = JSON.parse(readFileSync(EXTERNAL, 'utf8'));
   return (cfg.items || []).flatMap((x, i) => {
     const m = parse(x.permalink);
-    const missing = ['permalink', 'timestamp', 'poster_url', 'width', 'height'].filter((k) => !x[k]);
-    if (!m || missing.length) {
-      console.warn(`   external[${i}]: skipped (${m ? `missing ${missing.join(', ')}` : 'not an Instagram post link'})`);
+    const own = !!(x.video_url && x.full_url && existsSync(x.video_url) && existsSync(x.full_url)); // files in this repo: plays on the site itself
+    const code = m?.[2] || (own && /^[\w-]+$/.test(x.id || '') ? x.id : '');
+    const missing = ['timestamp', 'poster_url', 'width', 'height'].filter((k) => !x[k]);
+    if (!code || missing.length) {
+      console.warn(`   external[${i}]: skipped (${code ? `missing ${missing.join(', ')}` : 'not an Instagram post link'})`);
       return [];
     }
     if (!existsSync(x.poster_url)) {
-      console.warn(`   external[${i}] ${m[2]}: poster ${x.poster_url} not found; skipped (make it with scripts/external-poster.mjs)`);
+      console.warn(`   external[${i}] ${code}: poster ${x.poster_url} not found; skipped (make it with scripts/external-poster.mjs)`);
       return [];
     }
-    const kind = m[1] === 'p' ? 'p' : 'reel';
+    const kind = m?.[1] === 'p' ? 'p' : 'reel';
     return [{
-      id: `ext-${m[2]}`, placeholder: false, external: true, owner: x.owner || '',
-      permalink: x.permalink, timestamp: x.timestamp, caption: x.caption || '',
-      has_video: false, playback: 'embed', embed_url: `https://www.instagram.com/${kind}/${m[2]}/embed/`,
+      id: `ext-${code}`, placeholder: false, external: true, owner: x.owner || '',
+      permalink: x.permalink || x.full_url, timestamp: x.timestamp, caption: x.caption || '',
+      ...(own
+        ? { has_video: true, playback: 'file', video_url: x.video_url, full_url: x.full_url, wide: !!x.wide }
+        : { has_video: false, playback: 'embed', embed_url: `https://www.instagram.com/${kind}/${code}/embed/` }),
       poster_url: x.poster_url, lqip: x.lqip || '', width: x.width, height: x.height, poster_source: 'external',
       lane: x.lane || 'ads', niche: x.niche || undefined, visible: x.visible !== false, status: 'shown',
       views: typeof x.views === 'number' ? x.views : null, likes: null,

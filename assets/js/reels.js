@@ -58,6 +58,9 @@
   const visible = new Set();
   let preferred = null; // set by window.reels.prefer(video), e.g. on card hover
   let suspended = false; // set while an overlay player is open
+  // A card is judged by its frame: the video inside may be cropped or enlarged (.lb), which would skew its own box.
+  const frameOf = new Map([...vids].map((v) => [v, v.closest('.reel-media') || v]));
+  const videoOf = new Map([...frameOf].map(([v, f]) => [f, v]));
   const isHero = (v) => 'hero' in v.dataset;
   const srcFor = (v) => v.dataset.src || (portrait.matches ? v.dataset.srcPortrait : v.dataset.srcLandscape);
 
@@ -76,7 +79,7 @@
     if (document.hidden || suspended) { vids.forEach((v) => v.pause()); return; }
     // Top-most first; within a row, nearest the inline start first (cards on one row share a top).
     const rtl = document.documentElement.dir === 'rtl';
-    const key = (v) => { const r = v.getBoundingClientRect(); return [Math.round(r.top / 40), rtl ? -r.right : r.left]; };
+    const key = (v) => { const r = frameOf.get(v).getBoundingClientRect(); return [Math.round(r.top / 40), rtl ? -r.right : r.left]; };
     const grid = [...visible].filter((v) => !isHero(v))
       .map((v) => [v, key(v)])
       .sort(([a, ka], [b, kb]) => (b === preferred) - (a === preferred) || ka[0] - kb[0] || ka[1] - kb[1])
@@ -100,7 +103,7 @@
 
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+      for (const e of entries) e.isIntersecting ? visible.add(videoOf.get(e.target)) : visible.delete(videoOf.get(e.target));
       schedule();
     },
     { threshold: 0.5 }
@@ -112,5 +115,5 @@
 
   window.reels = { prefer(v) { preferred = v && visible.has(v) ? v : null; schedule(); }, suspend(on) { suspended = !!on; schedule(); } };
 
-  afterFirstPaint(() => vids.forEach((v) => io.observe(v)));
+  afterFirstPaint(() => frameOf.forEach((f) => io.observe(f)));
 })();

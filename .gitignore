@@ -2,6 +2,9 @@
 _temp*
 node_modules/
 *.mp4
+!assets/stage/*.mp4
+!assets/dive/*.mp4
+!assets/external/*.mp4
 .env
 .env.*
 directions/shots/*.jpg
@@ -20,3 +23,12 @@ directions/shots/compare/
 shots-local/
 
 reel-capture/
+
+# Client quotes and scripts (private, never commit)
+clients-private/
+
+# Internal working documents (this repo and the site are public)
+/BRIEF.md
+/PLAN.md
+/account_snapshot.md
+/bfain-docs-backup-*.json

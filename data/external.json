@@ -1,5 +1,5 @@
 {
-  "_help": "Reels from other accounts, shown on the site with Instagram's official embed (client work posted on the client's page: the Instagram API returns only media Bar's own account owns, so these never arrive by the sync). One entry per Reel: permalink (the post link), owner (the account, without @), timestamp (ISO, sets its place by date), caption (Hebrew: line 1 is the card's title, lines 2-3 the 'more'), caption_en (English title, or {\"pitch\": \"...\", \"more\": \"...\"}), niche (a row key from data/niches.json, else the keywords decide), views (optional number; leave it out: it is the other account's count and is never refreshed), visible (false hides it). Poster: node scripts/external-poster.mjs <shortcode> <video.mp4> [seconds] writes assets/external/<shortcode>.webp and prints poster_url, lqip, width and height to paste here. These Reels never count in the site's totals.",
+  "_help": "Reels from other accounts, shown on the site with Instagram's official embed (client work posted on the client's page: the Instagram API returns only media Bar's own account owns, so these never arrive by the sync). One entry per Reel: permalink (the post link), owner (the account, without @), timestamp (ISO, sets its place by date), caption (Hebrew: line 1 is the card's title, lines 2-3 the 'more'), caption_en (English title, or {\"pitch\": \"...\", \"more\": \"...\"}), niche (a row key from data/niches.json, else the keywords decide), views (optional number; leave it out: it is the other account's count and is never refreshed), visible (false hides it). Poster: node scripts/external-poster.mjs <shortcode> <video.mp4> [seconds] writes assets/external/<shortcode>.webp and prints poster_url, lqip, width and height to paste here. These Reels never count in the site's totals. With video_url (short silent 9:16 preview) and full_url (whole film with sound) in this repo, the film plays on the site itself like any other, with no Instagram embed; permalink is then optional (give id instead) and wide: true marks a 16:9 film.",
   "items": [
     {
       "permalink": "https://www.instagram.com/p/DhIp8DiiqBp/",
@@ -10,9 +10,28 @@
         "pitch": "Operation Lisa: the Mona Lisa is smuggled to Holon to finally get eyebrows",
         "more": "AI film for brow artist Shir Jahan, posted on her page."
       },
-      "niche": "comedy",
+      "niche": "ads",
       "poster_url": "assets/external/DhIp8DiiqBp.webp",
       "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBgCdASoYACsAPt1ap02opSOiMA1REBuJQBXhgxog2SThZiR9wPyrCt4rsUoCnELSTAvwdGEQvtB3QAD9fvRpBT8EXXv3QX160tzdjxN9Hxv+jpfIitxOOp2Hljvy0rEsVDTs58m4sTQQF7UW3jtoUiPjyRB8CKouI9MBf+QdWvygi/C3azqNNFMFq0NXWVdTksi1lv9n/ssYCJnRgQCs20/kL3DXPXZhcEZUDu+HOhuMAc01v6fwAAA=",
+      "width": 540,
+      "height": 960,
+      "video_url": "assets/stage/ext-DhIp8DiiqBp.mp4",
+      "full_url": "assets/external/DhIp8DiiqBp.mp4"
+    },
+    {
+      "id": "bravo-bubble",
+      "timestamp": "2026-12-06T18:16:21+0000",
+      "caption": "הבועה: אומרים לנו לצאת מהבועה. ומה אם יש אחת שלא תרצו לצאת ממנה?\nסרט AI לפרויקט המגורים BRAVO ברמת אפעל החדשה.",
+      "caption_en": {
+        "pitch": "The Bubble: they say you should leave your bubble. What if there is one you never want to leave?",
+        "more": "AI film for BRAVO, a residential project in Ramat Gan."
+      },
+      "niche": "realestate",
+      "video_url": "assets/stage/ext-bravo-bubble.mp4",
+      "full_url": "assets/external/bravo-bubble.mp4",
+      "wide": true,
+      "poster_url": "assets/external/bravo-bubble.webp",
+      "lqip": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAAAwBwCdASoYACsAPu1or1KppSQiqrgIATAdiWQAtRvWZyRVKq21o61VxiAh+xr5s0VUB9nx2tYKXEHyuifW2UTd9xAA+nV7+V08DF9qm53MKrDpvzwBmPeuZLX4NXcPJDOE3lrpi6AzL8ubrpzGSXr26QUNsSFuu52ASGfj5s3J34v7bcdzPda0KUkaAqTPds/iT8DPpIBhBJ0CuXc1N/nkO2pmf9GBwJHEqfinjbp9xiRZPbGyJqWqwTcbw2OXOVpM1j5YJurznlLw28xXL0kAqRKkC7P/Zm1U4oiUgw7LrWyukhKZPBvUKB5FAuCgObUG6Qfa2F8yY379uT7MOuGrV5GZFPE3CF2ZuMFxMEbrt+5cb78DdAAAAAA=",
       "width": 540,
       "height": 960
     }

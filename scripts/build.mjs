@@ -178,30 +178,51 @@ const CHEVRON = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="tr
 function rowsHtml(t, items) {
   const hide = new Set(overridesAll.guide?.hide_views || []);
   const rows = buildRows(items, niches, nicheCache);
+  // Medal for a Reel that placed in a contest (data/niches.json awards): hangs over the poster's top corner.
+  const medal = (place) => `<span class="medal medal-${place}" aria-hidden="true"><i></i><b><small>${esc(t.rows.medal)}</small>${place}</b></span>`;
   const card = (it, rank) => {
-    const views = hide.has(nicheOf(it, niches, nicheCache)) ? '' : it.views_fmt;
-    const play = it.embed ? `data-embed="${esc(it.embed)}"` : `data-full="${it.full}"`;
-    return `<li class="row-item">` +
+    const place = niches.awards?.[it.id]?.place;
+    const views = hide.has(nicheOf(it, niches, nicheCache)) || (it.views ?? 0) < 1000 ? '' : it.views_fmt; // a count under 1K says nothing good
+    const play = it.embed ? `data-embed="${esc(it.embed)}"` : `data-full="${it.full}"${it.wide ? ' data-wide' : ''}`;
+    return `<li class="row-item${place ? ' has-medal' : ''}">` +
       (rank ? `<span class="rank" aria-hidden="true">${rank}</span>` : '') +
-      `<button type="button" class="row-card" aria-label="${esc(it.title)}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}">` +
-      `<span class="row-media">${it.media}</span>` +
+      `<button type="button" class="row-card" aria-label="${esc(place ? `${it.title} · ${t.rows.medal} ${place}` : it.title)}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
+      `<span class="row-media">${it.media}</span>` + (place ? medal(place) : '') +
       `<span class="row-meta" aria-hidden="true">` +
       (it.pitch ? `<span class="row-pitch" lang="${it.pitch_lang}" dir="${it.pitch_dir}">${esc(it.pitch)}</span>` : '') +
+      (overridesAll.labels?.[it.id]?.[t.lang] ? `<span class="row-label">${esc(overridesAll.labels[it.id][t.lang])}</span>` : '') +
       (views ? `<span class="row-stat"><span class="ltr row-num">${views}</span> ${esc(t.grid.views)}</span>` : '') +
       `</span></button></li>`;
   };
-  return rows.map((r, i) => {
+  // Jump chips: one per row, sticky under the header (assets/js/app.js lights the row in view).
+  const chips = `<nav class="chips" aria-label="${esc(t.rows.chips_label)}"><ul>` +
+    rows.map((r) => `<li><a href="#row-${r.key}">${esc(t.rows.chips?.[r.key] || t.rows.titles[r.key] || r.key)}</a></li>`).join('') + '</ul></nav>';
+  const unfold = rows.some((r) => r.fold) ? `<button type="button" class="pill pill-ghost unfold" hidden><span class="pill-in">${esc(`${t.rows.unfold}: ${rows.filter((r) => r.fold).map((r) => t.rows.chips?.[r.key] || r.key).join(', ')}`)}</span></button>` : '';
+  const sp = overridesAll.spot, film = sp && items.find((x) => x.id === sp.id && x.full);
+  const spot = film ? `<div class="spot" style="--bg:url(${film.lqip})"><div class="spot-film"><button type="button" aria-label="${esc(film.title)}" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}">${film.media}</button></div>` +
+    `<div class="spot-copy"><h2>${esc(sp[t.lang][0])}</h2><p>${esc(sp[t.lang][1])}</p><button type="button" class="pill pill-cream" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}"><span class="pill-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(t.dive.watch)}</span></button></div></div>` : '';
+  const inTop = new Set((rows.find((r) => r.top)?.items || []).map((x) => x.id));
+  // A field opens with a film the visitor has not just seen in the top row; pinned films keep their place, the rest follow by views.
+  const order = (r) => {
+    const list = [...r.items].sort((a, b) => !!a.embed - !!b.embed), pins = niches.rows.find((x) => x.key === r.key)?.pins || [];
+    const k = r.top || pins.includes(list[0]?.id) ? 0 : list.findIndex((x) => !inTop.has(x.id) && !x.embed);
+    if (k > 0) list.unshift(...list.splice(k, 1));
+    return list;
+  };
+  return chips + '\n' + rows.map((r, i) => {
     const id = `row-${r.key}`;
+    const sub = t.rows.subs?.[r.key];
     const title = t.rows.titles[r.key] || (console.warn(`   rows: no title for "${r.key}" in i18n rows.titles`), r.key);
+    const name = t.rows.chips?.[r.key] || title; // the plain name of the field leads; the creative line sits under it
     const tag = r.top ? 'ol' : 'ul';
-    return `<section class="row${r.top ? ' row-top' : ''}" aria-labelledby="${id}-title">` +
-      `<div class="row-head"><h2 id="${id}-title" class="row-title">${esc(title)}</h2><span class="row-pages" aria-hidden="true"></span></div>` +
+    return `<section class="row${r.top ? ' row-top' : ''}${r.fold ? ' row-fold' : ''}" id="${id}" data-glow="${esc(r.items[0]?.lqip || '')}" aria-labelledby="${id}-title">` +
+      `<div class="row-head"><div><h2 id="${id}-title" class="row-title">${esc(name)}</h2>${!title.toLowerCase().startsWith(name.toLowerCase()) ? `<p class="row-line">${esc(title)}</p>` : ''}${sub ? `<p class="row-sub">${esc(sub)}</p>` : ''}</div><a class="ul row-want" href="https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(r.top ? t.wa_prefill : t.feed.row_wa.replace('{niche}', name))}" target="_blank" rel="noopener">${esc(t.feed.want)}</a><span class="row-pages" aria-hidden="true"></span></div>` +
       `<div class="row-wrap">` +
-      `<${tag} class="row-strip" tabindex="0" aria-labelledby="${id}-title"${i === 0 ? ' data-eager' : ''}>${r.items.map((it, k) => card(it, r.top ? k + 1 : 0)).join('')}</${tag}>` +
+      `<${tag} class="row-strip" tabindex="0" aria-labelledby="${id}-title"${i === 0 ? ' data-eager' : ''}>${(r.top ? r.items : order(r)).map((it, k) => card(it, r.top ? k + 1 : 0)).join('')}</${tag}>` +
       `<button type="button" class="row-arrow row-prev" aria-label="${esc(`${t.rows.prev}: ${title}`)}" aria-disabled="true">${CHEVRON}</button>` +
       `<button type="button" class="row-arrow row-next" aria-label="${esc(`${t.rows.next}: ${title}`)}">${CHEVRON}</button>` +
-      `</div></section>`;
-  }).join('\n');
+      `</div></section>` + (r.key === 'realestate' ? `<p class="row-brief"><a class="pill pill-ghost" href="#brief"><span class="pill-in">${esc(t.brief.row)}</span></a></p>` : '') + (sp?.after === r.key ? spot : '');
+  }).join('\n') + unfold;
 }
 
 // page: 'home' (/, /en/) or 'guide' (/guide/, /en/guide/). root is the path back to the site root.
@@ -224,8 +245,13 @@ function context(lang, root, base, page = 'home') {
   const ig_url = `https://www.instagram.com/${site.instagram}/`;
 
   const dateFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+  // A wide film between black bars (overrides letterbox) gets its picture enlarged over a blurred fill (.lb in site.css).
+  const mediaOpen = (it) => {
+    const b = overridesAll.letterbox?.[it.id], pc = (x) => `${+(x * 100).toFixed(1)}%`;
+    return `<span class="reel-media${b && it.lqip ? ` lb${b[2] ? ' lb-cover' : ''}` : ''}" style="aspect-ratio:${it.width}/${it.height}${b && it.lqip ? `;--t:${pc(b[0])};--b:${pc(1 - b[1])};--c:${pc(0.5 - (b[0] + b[1]) / 2)};--z:${(1.02 / (b[1] - b[0])).toFixed(2)};--lq:url(${it.lqip})` : ''}">`;
+  };
   const mediaHtml = (it, { eager = false, priority = false, railVideo = false } = {}) =>
-    `<span class="reel-media" style="aspect-ratio:${it.width}/${it.height}">` +
+    mediaOpen(it) +
     (eager
       ? `<img class="reel-poster" src="${esc(url(firstLocal[it.id] || it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async" fetchpriority="${priority ? 'high' : 'low'}" style="background-image:url(${it.lqip})">`
       : `<img class="reel-poster" src="${it.lqip || 'data:,'}" data-poster="${esc(url(it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async">`) +
@@ -239,12 +265,12 @@ function context(lang, root, base, page = 'home') {
   const items = manifest.items.filter((it) => it.visible !== false).map((it, i) => {
     const n = String(i + 1).padStart(2, '0');
     // English pages never show Hebrew: manual override > cached translation > English original > no pitch.
-    const src = it.placeholder ? { pitch: `${t.grid.sample_title} ${n}`, more: '' } : lang === 'en' ? englishPitch(it, translations, overridesAll) : pitchOf(it.caption);
+    const src = it.placeholder ? { pitch: `${t.grid.sample_title} ${n}`, more: '' } : lang === 'en' ? englishPitch(it, translations, overridesAll) : overridesAll.captions_he?.[it.id] ? { ...pitchOf(it.caption), pitch: overridesAll.captions_he[it.id] } : pitchOf(it.caption);
     const fallbackLabel = `${t.lane_names[it.lane] || t.lane_names.reels} ${n}`;
     const title = src.pitch || fallbackLabel; // accessible name: always present, always in the page language
     const pitchHe = /[\u0590-\u05FF]/.test(src.pitch);
     const media =
-      `<span class="reel-media" style="aspect-ratio:${it.width}/${it.height}">` +
+      mediaOpen(it) +
       `<img class="reel-poster" src="${it.lqip || 'data:,'}" data-poster="${esc(url(it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async">` +
       (it.has_video
         ? `<video class="reel-video" muted loop playsinline preload="none" data-src="${esc(url(it.video_url))}" aria-hidden="true" tabindex="-1"></video>`
@@ -256,6 +282,7 @@ function context(lang, root, base, page = 'home') {
       title,
       media,
       lane_name: t.lane_names[it.lane] || it.lane,
+      note: overridesAll.labels?.[it.id]?.[lang] || '',
       views_fmt: it.views == null ? '' : compact.format(it.views),
       views_html: it.views == null ? '' : `<span class="ltr">${compact.format(it.views)}</span> ${esc(t.grid.views)}`,
       href: it.permalink,
@@ -273,8 +300,29 @@ function context(lang, root, base, page = 'home') {
   // The two first-screen rail posters (either can be the LCP image) load at high priority.
   const { featured, others, rail: railSrc } = pickRail(items, overridesAll);
   const rail = railSrc.map((x, i) => ({ ...x, media_rail: mediaHtml(x, { eager: i < 2, priority: i < 2, railVideo: true }) }));
+  // Opening films (data/overrides.json stage): one at a time, full height; clips and first frames live in assets/stage.
+  const stageFiles = (id) => ['mp4', 'webp', 'lq.webp'].every((x) => existsSync(`assets/stage/${id}.${x}`));
+  const stagePicked = (overridesAll.stage || []).filter((s) => stageFiles(s.id)).map((s) => ({ ...items.find((x) => x.id === s.id), s })).filter((x) => x.id);
+  const stage = (stagePicked.length >= 2 ? stagePicked : []).map((x, i) => {
+    const f = `assets/stage/${x.id}`;
+    const full = existsSync(`${f}.w.mp4`) && existsSync(`${f}.w.webp`); // a 16:9 cut: fills the whole stage from 900 px
+    const src = `src="${esc(url(`${f}.webp`))}"`;
+    return { ...x, on: i === 0, label: x.s[lang], hold: Math.round(x.s.seconds * 1000), full_stage: full, clip_w: full ? esc(url(`${f}.w.mp4`)) : '', clip: esc(url(`${f}.mp4`)),
+      glow: `data:image/webp;base64,${readFileSync(`${f}.lq.webp`).toString('base64')}`,
+      img: (full ? `<picture><source media="(min-width: 900px)" ${i ? 'data-' : ''}srcset="${esc(url(`${f}.w.webp`))}" width="1600" height="900">` : '') + `<img ${i ? `data-${src}` : `${src} fetchpriority="high"`} width="720" height="1280" alt="" decoding="async">` + (full ? '</picture>' : '') };
+  });
+  // Opening journey (data/overrides.json dive): the scroll goes through a circle in each film into the next (assets/js/dive.js).
+  const divePicked = (overridesAll.dive || []).filter((s) => existsSync(`assets/dive/${s.file}.mp4`) && existsSync(`assets/dive/${s.file}.webp`)).map((s) => ({ ...items.find((x) => x.id === s.id), s })).filter((x) => x.id);
+  const dive = (divePicked.length >= 2 ? divePicked : []).map((x, i) => ({ ...x, k: i, on: i === 0, name: x.s[lang][0], line: x.s[lang][1].replace('{views}', x.views_fmt.replace(/\u200f/g, '')) }));
+  const dive_json = JSON.stringify(dive.map(({ s }) => ({ v: url(`assets/dive/${s.file}.mp4`), p: url(`assets/dive/${s.file}.webp`), w: s.size[0], h: s.size[1], c: s.circle.slice(0, 2), r: s.circle[2], f: s.focus })));
+  // The wall: every film, the most watched first; the films of the journey lead.
+  const wall = dive.length ? [...dive, ...[...items].sort((a, b) => (b.views || 0) - (a.views || 0)).filter((x) => !dive.some((d) => d.id === x.id))] : [];
   const featuredCtx = featured && { ...featured, media_big: mediaHtml(featured, {}) };
   const words = (str) => str.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+  t.brief.q.forEach((x, i) => { x.html = x.options.map((o) => `<label><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join(''); });
+  t.lang = lang;
+  // The five steps share one picture from a film: lines, blocks, then the film itself (assets/process).
+  t.process.steps.forEach((x, i) => { x.art = `<span class="step-art" style="--i:${i}" aria-hidden="true"><img src="${root}assets/process/${['sketch', 'sketch', 'blocks', 'film', 'film'][i]}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>`; });
   const rows_html = ROWS ? rowsHtml(t, items) : '';
 
   const h = manifest.hero || { landscape: { poster_url: '', video_url: '', width: 16, height: 9 }, portrait: { poster_url: '', video_url: '', width: 9, height: 16 } };
@@ -371,9 +419,15 @@ function context(lang, root, base, page = 'home') {
     placeholder: !!manifest.placeholder,
     sample,
     rail,
+    // Visit counting (Umami, no cookies): only when i18n/site.json umami_website_id is filled. Events: assets/js/app.js track().
+    analytics: site.umami_website_id ? `<script src="https://cloud.umami.is/script.js" data-website-id="${esc(site.umami_website_id)}" data-domains="${new URL(site.site_url).hostname}" defer></script>\n` : '',
+    stage, dive, dive_json, wall, dive_first: dive[0] ? url(`assets/dive/${dive[0].s.file}.webp`) : '',
+    wall_a: t.dive.wall.replace('{n}', wall.length),
+    stage_first: stage[0] ? `--pic:url(${url(`assets/stage/${stage[0].id}.webp`)});--picw:url(${url(`assets/stage/${stage[0].id}${stage[0].full_stage ? '.w' : ''}.webp`)})` : '',
     featured: featuredCtx,
     rows_layout: ROWS,
     rows_html,
+    faq: (t.faq?.items || []).filter((x) => x.a && !x.pending).map((x, i) => ({ ...x, open: i ? '' : 'open' })),
     others,
     hero_words_a: words(t.hero.title_a),
     hero_words_b: words(t.hero.title_b),
@@ -387,7 +441,7 @@ function context(lang, root, base, page = 'home') {
     },
     site_css: inlineCss(CSS.site, root),
     skip: `<a class="skip-link" href="#main">${esc(t.a11y.skip)}</a>`,
-    logo: LOGO,
+    logo: LOGO, logo_big: `<svg viewBox="${LOGO_VIEWBOX}" role="img" aria-label="bfain.studio">${LOGO_PATHS}</svg>`,
     logo_defs: LOGO_DEFS,
     home_url: lang === 'he' ? he_home : en_home,
     guide_url,
@@ -422,17 +476,20 @@ function context(lang, root, base, page = 'home') {
   };
 }
 
+// Narkiss Hadash draws the Hebrew gershayim and geresh (״ ׳) low, in the middle of the letters, so a word like נדל״ן looks
+// broken. Its straight marks sit at letter height. Scripts (JSON) and styles are left alone.
+const quoteMarks = (html) => html.split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>)/).map((x, i) => (i % 2 ? x : x.replace(/״/g, '&quot;').replace(/׳/g, '&#39;'))).join('');
 const tpl = readFileSync('src/index.html', 'utf8');
-writeFileSync('index.html', render(tpl, context('he', '', '')));
+writeFileSync('index.html', quoteMarks(render(tpl, context('he', '', ''))));
 mkdirSync('en', { recursive: true });
-writeFileSync(join('en', 'index.html'), render(tpl, context('en', '../', '../')));
+writeFileSync(join('en', 'index.html'), quoteMarks(render(tpl, context('en', '../', '../'))));
 
 const guideTpl = readFileSync('src/guide.html', 'utf8');
 for (const lang of ['he', 'en']) {
   const dir = lang === 'he' ? langs.he.guide.slug : join('en', langs.en.guide.slug);
   const root = lang === 'he' ? '../' : '../../';
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), render(guideTpl, context(lang, root, root, 'guide')));
+  writeFileSync(join(dir, 'index.html'), quoteMarks(render(guideTpl, context(lang, root, root, 'guide'))));
 }
 
 const SITE = site.site_url;

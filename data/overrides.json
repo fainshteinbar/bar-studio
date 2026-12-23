@@ -1,7 +1,7 @@
 {
   "lanes": {},
   "hero": [],
-  "_help": "Art direction and manual content. rail: media IDs for the four hero Reels, in order (falls back to the newest). hero: IDs for the generated hero loops. lanes: {id: comedy|ads|sport}. captions_en: {id: \"English pitch\"} or {id: {\"pitch\": \"...\", \"more\": \"...\"}}; always wins over the machine translation in data/translations.json.",
+  "_help": "Art direction and manual content. rail: media IDs for the four hero Reels, in order (falls back to the newest). hero: IDs for the generated hero loops. lanes: {id: comedy|ads|sport}. captions_en: {id: \"English pitch\"} or {id: {\"pitch\": \"...\", \"more\": \"...\"}}; always wins over the machine translation in data/translations.json. stage: the opening films, in order: id, seconds on screen, title per language. Each needs assets/stage/{id}.mp4, .webp (its first frame) and .lq.webp (tiny blur); with {id}.w.mp4 and {id}.w.webp too (16:9) it fills the whole screen on computers. With fewer than two, the opening falls back to the rail. dive: the opening journey. Each film holds a circle (circle: centre x, centre y, radius as a share of the height) that the scroll goes through into the next film, and the last one opens onto the wall of all films. file: assets/dive/{file}.mp4 and .webp; size: its pixels; focus: the view centre; {views} is filled from the live count. Remove dive to go back to the stage. letterbox: films with a wide picture between black bars, {id: [top, bottom]} as shares of the height; their cards enlarge the picture over a blurred fill instead of showing the bars. Add \"cover\" when the cover picture itself is full-frame: then only the moving clip is enlarged. spot: the one big film between the rows (after: the row key before it). labels: {id: {he, en}}, a small true line on a film's cards, such as a client and city, or \"Concept\". captions_he: {id: \"Hebrew title\"} for films whose Instagram caption is in English; shown on the Hebrew page only.",
   "rail": [
     "17901612813374816",
     "17996145848834714",
@@ -32,5 +32,254 @@
     "hide_views": [
       "realestate"
     ]
+  },
+  "stage": [
+    {
+      "id": "ext-DhIp8DiiqBp",
+      "seconds": 7,
+      "he": "מבצע ליזה",
+      "en": "Operation Lisa"
+    },
+    {
+      "id": "ext-bravo-bubble",
+      "seconds": 6,
+      "he": "הבועה",
+      "en": "The Bubble"
+    },
+    {
+      "id": "18118270045962443",
+      "seconds": 4.8,
+      "he": "139 שקל",
+      "en": "139 Shekels"
+    },
+    {
+      "id": "18112796969467846",
+      "seconds": 5.9,
+      "he": "אלי דסה",
+      "en": "Eli Dasa"
+    },
+    {
+      "id": "18139822711670030",
+      "seconds": 5.8,
+      "he": "מלאך המוות",
+      "en": "Angel of Death"
+    }
+  ],
+  "dive": [
+    {
+      "id": "ext-DhIp8DiiqBp",
+      "file": "lisa",
+      "size": [
+        1600,
+        900
+      ],
+      "circle": [
+        0.33,
+        0.509,
+        0.059
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "he": [
+        "מבצע ליזה",
+        "מונה ליזה מוברחת לחולון בשביל גבות"
+      ],
+      "en": [
+        "Operation Lisa",
+        "The Mona Lisa is smuggled out to get her brows done"
+      ]
+    },
+    {
+      "id": "ext-bravo-bubble",
+      "file": "bubble",
+      "size": [
+        880,
+        494
+      ],
+      "circle": [
+        0.5165,
+        0.547,
+        0.412
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "he": [
+        "הבועה",
+        "הבועה היחידה שלא תרצו לצאת ממנה · סרט קונספט"
+      ],
+      "en": [
+        "The Bubble",
+        "The one bubble you will never want to leave · Concept film"
+      ]
+    },
+    {
+      "id": "18112796969467846",
+      "file": "dasa",
+      "size": [
+        720,
+        1100
+      ],
+      "circle": [
+        0.5,
+        0.616,
+        0.0286
+      ],
+      "focus": [
+        0.5,
+        0.42
+      ],
+      "he": [
+        "אלי דסה",
+        "שיחה אחת מחיפה, {views} צפיות"
+      ],
+      "en": [
+        "Eli Dasa",
+        "One call from Haifa, {views} views"
+      ]
+    },
+    {
+      "id": "18118270045962443",
+      "file": "cake",
+      "size": [
+        720,
+        870
+      ],
+      "circle": [
+        0.245,
+        0.251,
+        0.0817
+      ],
+      "focus": [
+        0.5,
+        0.315
+      ],
+      "he": [
+        "139 שקל",
+        "עוגה אחת, {views} צפיות"
+      ],
+      "en": [
+        "139 Shekels",
+        "One cake, {views} views"
+      ]
+    },
+    {
+      "id": "18139822711670030",
+      "file": "skull",
+      "size": [
+        720,
+        1000
+      ],
+      "circle": [
+        0.578,
+        0.443,
+        0.054
+      ],
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "he": [
+        "מלאך המוות",
+        "גם הוא לא עובר כשהרצפה רטובה"
+      ],
+      "en": [
+        "Angel of Death",
+        "Even he waits when the floor is wet"
+      ]
+    }
+  ],
+  "letterbox": {
+    "17943051837086700": [
+      0.344,
+      0.656,
+      "cover"
+    ],
+    "18047919314837218": [
+      0.344,
+      0.656
+    ],
+    "18082311935743187": [
+      0.352,
+      0.617
+    ],
+    "18103186334437474": [
+      0.344,
+      0.656
+    ],
+    "18076447565727421": [
+      0.344,
+      0.656,
+      "cover"
+    ],
+    "17878162809639636": [
+      0.352,
+      0.648
+    ],
+    "18112502065923091": [
+      0.352,
+      0.648
+    ],
+    "17876595288645170": [
+      0.344,
+      0.656
+    ],
+    "18207624184380891": [
+      0.344,
+      0.656
+    ],
+    "18062613656529472": [
+      0.344,
+      0.656
+    ],
+    "18144793375622281": [
+      0.344,
+      0.656
+    ],
+    "18019119395986180": [
+      0.344,
+      0.656
+    ],
+    "18633783094026616": [
+      0.344,
+      0.656,
+      "cover"
+    ]
+  },
+  "spot": {
+    "id": "18347610376286028",
+    "after": "ads",
+    "he": [
+      "מקום שלישי ברייכמן.",
+      "בלי מצלמה. בלי שחקנים. בלי צוות."
+    ],
+    "en": [
+      "Third place at Reichman.",
+      "No camera. No actors. No crew."
+    ]
+  },
+  "labels": {
+    "ext-bravo-bubble": {
+      "he": "סרט קונספט",
+      "en": "Concept film"
+    }
+  },
+  "captions_he": {
+    "17933173746185915": "תשע שנים בתפקיד. ריינג׳ר עצר כל איום שעלה בשביל. ואז הגיע האחד שהוא לא יכול להריח.",
+    "18019119395986180": "ה־AI שינה את הדרך שבה אני רואה הכול. כמעט.",
+    "18129067615911314": "13 שנים של המתנה. עוד לילה אחד.",
+    "17945804646090318": "היא התעוררה עם ידיים של בת תשעים. למעלה מישהו ניגן את היצירה שלה.",
+    "17967372243078621": "מה אם הרכבת הבאה הייתה לוקחת אתכם ישר לתוך דרגון בול?",
+    "18100118168427984": "על הקופסה כתבו שצריך להרכיב. לא כתבו מה חסר.",
+    "18020288633948602": "מורין לא שולחת הודעות. יש לה צוות.",
+    "18074712920497404": "קבוצת הטיול שלנו ״מחליטה״ מאז 2024. אז ערכתי לה לוויה.",
+    "17952875310276962": "את הסרטון הזה לא צילמתי. אבל הפרומפט שבנה את האתר שלי אמיתי, והוא חינם.",
+    "18021259553731125": "הים התחיל להיסגר. ואתם עוד באמצע.",
+    "18190448545363511": "ספרתי. 47 פעמים ביום, אותן חמש שאלות.",
+    "18118207847060225": "היום שבו איבדנו את גן העדן.",
+    "18633783094026616": "ל־AI הלך מצוין. לי פחות."
   }
 }
