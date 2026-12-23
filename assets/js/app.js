@@ -222,6 +222,8 @@
         dlg.classList.add('is-morph');
         opening = true;
         const vt = document.startViewTransition(() => { opening = false; media.style.viewTransitionName = ''; vid.style.viewTransitionName = 'film'; if (opener === a && pushed) show(); });
+        // A slow device can hold the transition back: the player opens after 300 ms at the latest.
+        setTimeout(() => { if (opening && opener === a && pushed) { vt.skipTransition(); show(); } }, 300);
         vt.finished.finally(() => { vid.style.viewTransitionName = ''; dlg.classList.remove('is-morph'); });
       } else show();
       if (!embed) play();

@@ -10,7 +10,7 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches, rtl = html.dir === 'rtl';
   const FILMS = JSON.parse(root.dataset.dive), N = FILMS.length;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (x) => x * x * (3 - 2 * x);
-  const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); // null on a computer without a graphics card: drawing there would freeze the page
   if (!gl) { root.classList.add('no-gl'); tiles.forEach((li) => { const i = li.querySelector('img'); i.loading = 'lazy'; i.src = i.dataset.src; }); return; }
 
   const FS = `precision highp float;
@@ -85,8 +85,15 @@
     const f = [clamp(asp < 0.9 ? s.c[0] : s.f[0], hx, 1 - hx), clamp(s.f[1], hy, 1 - hy)];
     return { z: [tw, th], f, q: [(s.c[0] - f[0]) * tw, (s.c[1] - f[1]) * th], r: s.r * th };
   };
+  let sharp = 1, slow = 0, prev = 0; // a weak graphics chip draws fewer pixels: frames over 40 ms on average, twice at most
+  const pace = (now) => {
+    const dt = now - prev; prev = now;
+    if (dt > 400 || sharp < 0.5) return;
+    slow = slow * 0.95 + dt * 0.05;
+    if (slow > 40) { sharp *= 0.68; slow = 0; size(); }
+  };
   const size = () => {
-    const q = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.6);
+    const q = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 1.6) * sharp;
     W = view.clientWidth; H = view.clientHeight; asp = W / H; cv.width = Math.round(W * q); cv.height = Math.round(H * q); layWall();
     const a = fit(FILMS[0]), px = (d, z) => (z - d < 0.001 ? 50 : (a.f[d === 1 ? 1 : 0] * z - d / 2) / (z - d) * 100);
     still.style.objectPosition = `${px(asp, a.z[0])}% ${px(1, a.z[1])}%`;
@@ -101,7 +108,7 @@
   const frame = (now) => {
     const r = root.getBoundingClientRect(), max = r.height - H;
     if (r.bottom < 0 || document.hidden || held) { FILMS.forEach((s) => run(s, false)); idle = true; return; }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(frame); pace(now);
     // The last stretch (one view) belongs to the wall, at rest.
     const target = clamp(-r.top / Math.max(1, max) * (N + 0.35), 0, N);
     cur = cur === null || calm || Math.abs(target - cur) > 1.5 ? target : cur + (target - cur) * 0.18;
