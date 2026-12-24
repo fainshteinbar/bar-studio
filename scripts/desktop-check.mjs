@@ -78,8 +78,9 @@ for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }],
     const drawn = await page.evaluate(() => { const c = document.querySelector('.mk-main'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4000) n += d[i] + d[i + 1] + d[i + 2] > 60; return n > 100; });
     await sleep(4300); const stays = (await stepAt()) === '3';
     await page.locator('.motion').click(); await sleep(500);
-    const quiet = await page.evaluate(() => ![...document.querySelectorAll('video')].some((v) => !v.paused) && !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity));
-    r.make = moved && drawn && stays && quiet;
+    const loud = await page.evaluate(() => [...[...document.querySelectorAll('video')].filter((v) => !v.paused).map((v) => `video ${v.className} ${v.currentSrc.slice(-24)}`), ...document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).map((a) => `animation ${a.animationName}`)]);
+    r.make = moved && drawn && stays && !loud.length;
+    r.makeWhy = r.make ? '' : `moved:${moved} drawn:${drawn} stays:${stays} loud:${loud.join(', ')}`;
     const ok = r.make && r.fits && r.fullCards >= 2 && r.posters.split('/')[0] === r.posters.split('/')[1] && r.dragOk && r.clickOpens && !errors.length && (engine === 'webkit' || r.playing > 0);
     if (!ok) failures.push(`${key}: ${JSON.stringify(r)} ${errors.slice(0, 2).join(' | ')}`);
     console.log(`${key.padEnd(24)} card ${r.card} fits:${r.fits} full:${r.fullCards} peek:${r.peek}% posters:${r.posters} playing:${r.playing}/${r.videosInView} drag:${r.drag} ok:${r.dragOk} click:${r.clickOpens} process:${r.make} errors:${errors.length}`);

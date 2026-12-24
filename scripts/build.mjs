@@ -480,12 +480,6 @@ function context(lang, root, base, page = 'home') {
     guide_css: guidePage ? inlineCss(CSS.guide, root) : '',
     g: guidePage ? guideContext(t, lang, items, compact) : null,
     motion: `<button type="button" class="motion" hidden aria-label="${esc(t.stage.pause)}" data-play="${esc(t.stage.play)}" data-pause="${esc(t.stage.pause)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p2" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>`,
-    menu: `<button type="button" class="menu-btn" aria-haspopup="dialog" aria-label="${esc(t.a11y.menu)}" hidden><i></i><i></i></button>`,
-    // The phone's menu fills the screen: the four sections in the size of our titles, the fields of work, and one way to talk.
-    sheet: `<dialog class="sheet" aria-label="${esc(t.a11y.menu)}"><div class="sheet-top"><span class="logo">${LOGO}</span><button type="button" class="sheet-x" aria-label="${esc(t.d6.close)}"><i></i><i></i></button></div>` +
-      `<nav class="sheet-nav" aria-label="${esc(t.a11y.nav_label)}">${navLinks}</nav>` +
-      `<ul class="sheet-rows">${[...rows_html.matchAll(/<li><a href="(#row-[^"]+)">(.*?)<\/a><\/li>/g)].map(([, h, x]) => `<li><a href="${inner ? home : ''}${h}">${x}</a></li>`).join('')}</ul>` +
-      `<div class="sheet-talk"><a class="pill pill-cyan pill-xl" href="${esc(wa_url)}" target="_blank" rel="noopener"><span class="pill-in">${WA_ICON}${esc(t.nav.contact)}</span></a><a class="sheet-ig" href="${ig_url}" target="_blank" rel="noopener">Instagram</a></div></dialog>`,
     footer: `<footer class="foot"><nav class="foot-nav" aria-label="${esc(t.footer.nav)}">${navLinks}<a href="${guide_url}">${esc(t.footer.guide)}</a><a href="${esc(site.shop_url)}" target="_blank" rel="noopener">${esc(t.footer.shop)}<span class="sr-only"> (${esc(t.footer.new_tab)})</span></a></nav>` +
       `<div class="foot-talk"><a href="${esc(wa_url)}" target="_blank" rel="noopener">WhatsApp</a><a href="${esc(mail_url)}"><bdi dir="ltr">${esc(site.email)}</bdi></a><a href="${ig_url}" target="_blank" rel="noopener">Instagram</a></div>` +
       `<p class="foot-small"><span>${esc(t.footer.copy)}</span><a href="${home === './' ? '' : home}${t.info.privacy.slug}/">${esc(t.footer.privacy)}</a><a href="${home === './' ? '' : home}${t.info.accessibility.slug}/">${esc(t.footer.access)}</a></p></footer>`,

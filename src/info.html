@@ -11,11 +11,15 @@
 {{{logo_defs}}}
 <header class="nav">
   <a class="logo" href="{{home_url}}" aria-label="{{t.a11y.logo_home}}">{{{logo_live}}}</a>
+  <nav aria-label="{{t.a11y.nav_label}}">
+    <a class="ul" href="{{home_url}}#work">{{t.nav.work}}</a>
+    <a class="ul" href="{{home_url}}#process">{{t.nav.process}}</a>
+    <a class="ul" href="{{home_url}}#about">{{t.nav.about}}</a>
+    <a class="ul" href="{{home_url}}#faq">{{t.nav.faq}}</a>
+  </nav>
   {{{lang_toggle}}}
   <a class="pill pill-cyan nav-cta" href="{{wa_url}}" target="_blank" rel="noopener"><span class="pill-in">{{{wa_icon}}}{{t.nav.contact}}</span></a>
-  {{{menu}}}
 </header>
-{{{sheet}}}
 <main id="main" class="info">
   <h1 class="title">{{info.title}}</h1>
   {{#each info.parts}}<h2>{{it.h}}</h2><p>{{{it.p}}}</p>

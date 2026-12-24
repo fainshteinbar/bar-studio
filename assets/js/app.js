@@ -18,21 +18,11 @@
     let was = false; try { was = !!sessionStorage.getItem('still'); } catch {}
     if (was) addEventListener('DOMContentLoaded', () => setStill(true));
   }
-  // The phone's menu: a full screen, held by the browser's own dialog (focus stays inside, Esc closes).
-  const sheet = document.querySelector('.sheet'), menuBtn = document.querySelector('.menu-btn');
-  if (sheet?.showModal && menuBtn) {
-    menuBtn.hidden = false;
-    menuBtn.addEventListener('click', () => { sheet.showModal(); html.classList.add('sheet-open'); });
-    sheet.addEventListener('close', () => html.classList.remove('sheet-open'));
-    sheet.addEventListener('click', (e) => { if (e.target.closest('.sheet-x, nav a, .sheet-rows a')) sheet.close(); });
-    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches && sheet.open) sheet.close(); });
-  }
-
   // Visit counting: does nothing until a website id is set (i18n/site.json umami_website_id). No personal details are sent.
   const track = (name, data) => window.umami?.track(name, data);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="https://wa.me/"]');
-    if (a) track('whatsapp', { from: a.closest('.sheet') ? 'menu' : a.closest('dialog') ? 'player' : a.closest('section[id], .offer, header')?.id || (a.matches('.wa-float') ? 'float' : a.closest('header') ? 'menu' : a.closest('footer') ? 'footer' : 'intro') });
+    if (a) track('whatsapp', { from: a.closest('dialog') ? 'player' : a.closest('section[id], .offer, header')?.id || (a.matches('.wa-float') ? 'float' : a.closest('header') ? 'menu' : a.closest('footer') ? 'footer' : 'intro') });
   });
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); track('reached', { section: e.target.id }); } }), { rootMargin: '-40% 0px -40% 0px' });
