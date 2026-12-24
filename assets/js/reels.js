@@ -91,7 +91,12 @@
       .map(([v]) => v)
       .slice(0, cap());
     const want = new Set([...grid, ...[...visible].filter(isHero)]);
-    vids.forEach((v) => (want.has(v) ? play(v) : v.paused || v.pause()));
+    vids.forEach((v) => {
+      if (want.has(v)) return play(v);
+      if (!v.paused) v.pause();
+      // Off the screen before it had arrived: stop the download too. play() asks for it again (what came is cached).
+      if (!visible.has(v) && v.hasAttribute('src') && v.readyState < 4) { v.classList.remove('is-playing'); v.removeAttribute('src'); v.load(); }
+    });
   }
 
   vids.forEach((v) => {

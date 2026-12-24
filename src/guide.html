@@ -31,18 +31,24 @@
       <span class="hl">{{{g.title_a}}}</span>
       <span class="hl hl-cyan">{{{g.title_b}}}<span class="bang" aria-hidden="true">?</span></span>
     </h1>
-    <p class="g-lead">{{g.lead}}</p>
-    {{#if g.has_numbers}}<dl class="g-stats">
-      <div><dd class="num"><span class="ltr">{{g.icecream_fmt}}</span></dd><dt>{{g.t.hero.stat_icecream}}</dt></div>
-      <div><dd class="num"><span class="ltr">{{g.ratio}}×</span></dd><dt>{{g.t.hero.stat_ratio}}</dt></div>
-    </dl>{{/if}}
-    <p class="g-after">{{g.t.hero.after}}</p>
+    <div class="g-open">
+      {{#if g.film}}<a class="g-film" href="{{g.film.href}}" target="_blank" rel="noopener" data-reel data-full="{{g.film.full}}" data-poster="{{g.film.poster}}" data-pitch="{{g.film.pitch}}" data-lang="{{g.film.pitch_lang}}" data-views="{{g.film.views_fmt}}"><span class="sr-only">{{g.t.hero.watch}}</span>{{{g.film.media}}}</a>{{/if}}
+      <div class="g-open-copy">
+        <p class="g-lead">{{g.lead}}</p>
+        {{#if g.has_numbers}}<dl class="g-stats">
+          <div><dt>{{g.t.hero.stat_icecream}}</dt><dd class="num"><span class="ltr" data-count="{{g.icecream_views}}">{{g.icecream_fmt}}</span></dd></div>
+          <div><dt>{{g.t.hero.stat_ratio}}</dt><dd class="num"><span class="ltr"><span data-count="{{g.ratio}}">{{g.ratio}}</span>×</span></dd></div>
+        </dl>{{/if}}
+      </div>
+      <p class="g-after">{{g.t.hero.after}}</p>
+    </div>
   </section>
 
   <section class="g-rules" aria-labelledby="g-rules-title">
     <header class="sec-head">
       <p class="eyebrow">{{g.t.rules.eyebrow}}</p>
       <h2 id="g-rules-title" class="title">{{g.t.rules.title}}</h2>
+      {{#if g.t.rules.note}}<p class="g-note">{{g.t.rules.note}}</p>{{/if}}
     </header>
     <ol>
       {{#each g.rules}}
@@ -53,7 +59,7 @@
           <p>{{it.body}}</p>
         </div>
         <a class="g-ex" href="{{it.reel.href}}" target="_blank" rel="noopener" data-reel data-full="{{it.reel.full}}" data-poster="{{it.reel.poster}}" data-pitch="{{it.reel.pitch}}" data-lang="{{it.reel.pitch_lang}}" data-views="{{it.reel.views_fmt}}">
-          <span class="g-ex-media">{{{it.reel.media}}}<span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="g-ex-media">{{{it.reel.media}}}</span>
           <span class="g-ex-copy">
             <span class="g-ex-label">{{g.t.rules.example_label}}</span>
             <span class="g-ex-text">{{it.example}}</span>
@@ -65,7 +71,7 @@
     </ol>
   </section>
 
-  <section class="g-sectors" aria-labelledby="g-sectors-title">
+  <section class="g-sectors" id="sectors" aria-labelledby="g-sectors-title">
     <header class="sec-head">
       <p class="eyebrow">{{g.t.sectors.eyebrow}}</p>
       <h2 id="g-sectors-title" class="title">{{g.t.sectors.title}}</h2>
@@ -86,6 +92,7 @@
             <dt>{{g.t.sectors.what_label}}</dt><dd>{{it.what}}</dd>
             <dt>{{g.t.sectors.gets_label}}</dt><dd>{{it.gets}}</dd>
           </dl>
+          <a class="ul row-want g-want" href="{{it.wa}}" target="_blank" rel="noopener"><span>{{g.t.sectors.want}}</span>{{{wa_icon}}}</a>
         </div>
       </li>
       {{/each}}
@@ -102,15 +109,17 @@
         <p class="cta-promise"><span class="dot dot-dark" aria-hidden="true"></span>{{t.promise}}</p>
       </div>
     </div>
+  </section>
+
+  <section class="g-end">
+    <a class="ul more g-back" href="{{home_url}}#work">{{g.t.back_home}} <span class="arrow" aria-hidden="true">→</span></a>
     <aside class="g-tool" aria-labelledby="g-tool-title">
       <p class="eyebrow">{{g.t.tool.eyebrow}}</p>
       <h2 id="g-tool-title" class="g-tool-title">{{g.t.tool.title}}</h2>
       <p class="g-tool-sub">{{g.t.tool.sub}}</p>
       <p class="g-tool-ad">{{g.t.tool.ad}}</p>
-      <a class="pill pill-cyan" href="https://app.kolbo.ai/?via=barfainshtein" target="_blank" rel="noopener sponsored"><span class="pill-in">{{g.t.tool.link}}</span></a>
-      <p class="g-tool-note">{{g.t.tool.note}}</p>
+      <a class="pill pill-ghost" href="https://app.kolbo.ai/?via=barfainshtein" target="_blank" rel="noopener sponsored"><span class="pill-in">{{g.t.tool.link}}</span></a>
     </aside>
-    <a class="ul more g-back" href="{{home_url}}">{{g.t.back_home}} <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </main>
 

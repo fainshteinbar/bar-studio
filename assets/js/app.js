@@ -23,7 +23,10 @@
     if (was) addEventListener('DOMContentLoaded', () => setStill(true));
   }
   // Visit counting: does nothing until a website id is set (i18n/site.json umami_website_id). No personal details are sent.
-  const track = (name, data) => window.umami?.track(name, data);
+  // The counter loads after the page (it must never hold the films back); what happens before that waits in a queue.
+  let early = [];
+  const track = (name, data) => (window.umami ? window.umami.track(name, data) : early.length < 20 && early.push([name, data]));
+  addEventListener('umami', () => { const q = early; early = []; q.forEach(([n, d]) => window.umami?.track(n, d)); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="https://wa.me/"]');
     if (a) track('whatsapp', { from: a.closest('dialog') ? 'player' : a.closest('section[id], .offer, header')?.id || (a.matches('.wa-float') ? 'float' : a.closest('header') ? 'menu' : a.closest('footer') ? 'footer' : 'intro') });
@@ -395,7 +398,7 @@
     const own = new Set();
     const away = () => float.classList.toggle('is-away', own.size > 0);
     const io = new IntersectionObserver((es) => { es.forEach((e) => own[e.isIntersecting ? 'add' : 'delete'](e.target)); away(); });
-    document.querySelectorAll('.offer .pill, .brief, .cta .pill').forEach((e) => io.observe(e));
+    document.querySelectorAll('.offer .pill, .brief, .cta-card .pill, .g-want').forEach((e) => io.observe(e));
   }
 
   // Hovering a card gives its Reel priority under the playing cap.
