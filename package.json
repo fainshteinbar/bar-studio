@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:install-sql": "node scripts/build-install-sql.mjs",
-    "test:invoices": "node scripts/build-install-sql.mjs && node --test \"test/invoices/*.test.mjs\"",
+    "test:invoices": "node scripts/build-install-sql.mjs && node scripts/invoices-versions.mjs && node --test \"test/invoices/*.test.mjs\"",
     "test:invoices:live": "node --test \"test/invoices/live/*.test.mjs\""
   },
   "repository": {

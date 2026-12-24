@@ -11,7 +11,7 @@ export function mountPreview(container, { onPick } = {}) {
   const frame = scaleBox.firstElementChild;
   frame.srcdoc = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
     <link rel="stylesheet" href="https://use.typekit.net/gce3kmw.css">
-    <link rel="stylesheet" href="css/document.css">
+    <link rel="stylesheet" href="${document.querySelector('meta[name="document-css"]')?.content || 'css/document.css'}">
     <style>html,body{margin:0;background:#fff;overflow:hidden}${onPick ? '[data-line]{cursor:pointer}[data-line]:hover td{background:#E8F9FF}' : ''}</style></head>
     <body><div id="sheet"></div></body></html>`;
   let pending = null;

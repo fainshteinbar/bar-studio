@@ -179,7 +179,7 @@ async function route() {
   const show = () => { if (token === renderToken && !next.isConnected) { view.replaceWith(next); ready(); } };
   Object.defineProperty(next, 'innerHTML', { configurable: true, set(html) { delete next.innerHTML; show(); next.innerHTML = html; } });
   try {
-    const mod = await match[1]();
+    const mod = await match[1]().catch(reloadOnUpdate);
     if (token !== renderToken) return;
     const params = hash.match(match[0]).slice(1);
     const result = await mod.default(next, params, query);
@@ -198,6 +198,16 @@ async function route() {
     next.querySelector('#again').addEventListener('click', route);
     next.querySelector('#again').focus();
   }
+}
+
+// A tab left open across an update can ask for a page that no longer fits the modules it already holds.
+// Loading the app again fixes that; the time stamp keeps it to one attempt.
+function reloadOnUpdate(err) {
+  const last = Number(sessionStorage.getItem('bfain-reloaded')) || 0;
+  if (!(err instanceof SyntaxError) || Date.now() - last < 60000) throw err;
+  sessionStorage.setItem('bfain-reloaded', String(Date.now()));
+  location.reload();
+  return new Promise(() => {});
 }
 
 function startApp() {
