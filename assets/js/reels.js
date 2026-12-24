@@ -17,7 +17,12 @@
   };
 
   // Deferred posters (below the first screen): real poster replaces the inline LQIP after load, near the viewport.
-  const loadPoster = (img) => { if (img.dataset.poster) { img.src = img.dataset.poster; delete img.dataset.poster; } };
+  const loadPoster = (img) => {
+    const p = img.dataset.poster, soft = img.getAttribute('src'); if (!p) return;
+    // No line: the soft picture stays, and the real one is asked for again when the line is back.
+    img.addEventListener('error', () => { img.setAttribute('src', soft || ''); img.dataset.poster = p; addEventListener('online', () => loadPoster(img), { once: true }); }, { once: true });
+    img.src = p; delete img.dataset.poster;
+  };
   const strips = [...document.querySelectorAll('.row-strip')];
   const lazyPosters = [...document.querySelectorAll('img[data-poster]')].filter((img) => !img.closest('.row-strip'));
   const startPosters = () => {

@@ -395,7 +395,9 @@
     "want": "Want one like this?",
     "wa": "Hi Bar, I saw \"{title}\" on your site and I'd like to talk about a video like it.",
     "row_wa": "Hi Bar, I saw your work on your site ({niche}) and I'd like to talk about a video.",
-    "count": "{n} films"
+    "count": "{n} films",
+    "fail": "The film did not load. Check your internet connection.",
+    "again": "Try again"
   },
   "intro": {
     "title": "What you get",

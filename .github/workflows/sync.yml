@@ -85,6 +85,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg webp >/dev/null
 
       - name: Sync (full - Reels to the media repo, translation; stats - fresh view counts only)
+        id: sync
         if: steps.detect.outputs.mode != 'none'
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -109,12 +110,19 @@ jobs:
           git add -A data/instagram.json data/translations.json data/niche-cache.json index.html en/index.html guide/index.html en/guide/index.html privacy accessibility en/privacy en/accessibility 404.html sitemap.xml robots.txt assets/first
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git -c user.name="bfain-sync" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sync Instagram Reels, ${MODE} ($(date -u +'%F %H:%M') UTC)"
+          # The site itself was updated during this run: leave it, the next hourly run builds on the new version.
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then echo "::warning::the branch moved during the run; the next run publishes"; exit 0; fi
           git push
           # Pushes made with GITHUB_TOKEN may not start a Pages build on their own; request one.
           if [ "${GITHUB_REF_NAME}" = "main" ]; then gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || echo "::warning::Pages build request failed"; fi
 
+      - name: Fail when the media repo has been unreachable for over a day (everything else is already published)
+        if: steps.sync.outputs.media_down == '1'
+        run: exit 1
+
       - name: Open an issue on failure (at most one comment a day)
-        if: failure()
+        if: failure() || steps.detect.outputs.token_dead == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

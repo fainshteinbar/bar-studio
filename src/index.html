@@ -27,7 +27,7 @@
 </header>
 
 <main id="main">
-  {{#if dive}}<section class="dive" id="top" aria-labelledby="hero-title" data-dive="{{dive_json}}">
+  {{#if dive}}<noscript><style>.dive{block-size:100svh!important}</style></noscript><section class="dive" id="top" aria-labelledby="hero-title" data-dive="{{dive_json}}">
     {{#each dive}}<i class="dive-mark" id="film-{{it.k}}" style="--k:{{it.k}}"></i>{{/each}}<i class="dive-mark" id="all-films" style="--k:{{dive.length}}"></i>
     <div class="dive-view">
       <img class="dive-still" src="{{dive_first}}" width="1440" height="810" alt="" fetchpriority="high"><canvas class="dive-canvas" aria-hidden="true"></canvas><div class="dive-shade" aria-hidden="true"></div>
@@ -193,6 +193,7 @@
 <dialog class="player" aria-label="{{t.d6.player_label}}" data-wa="https://wa.me/{{site.whatsapp_number}}?text=" data-wa-text="{{t.feed.wa}}" data-made="{{t.d6.made}}">
   <div class="player-box" tabindex="-1">
     <video class="player-video" controls playsinline preload="none"></video>
+    <div class="player-fail" role="alert" hidden><p>{{t.feed.fail}}</p><button type="button" class="pill pill-cream"><span class="pill-in">{{t.feed.again}}</span></button></div>
     <div class="player-meta">
       <p class="player-pitch" aria-live="polite"></p>
       <p class="player-note" hidden></p>

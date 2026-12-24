@@ -35,6 +35,7 @@
 //      Hebrew, and new Reels are sorted by keywords).
 //      dry runs: IG_FIXTURE (a JSON file of API responses instead of the network), SYNC_MANIFEST, SYNC_MEDIA_DIR.
 // Secrets are never printed; any URL that appears in an error is redacted.
+import { net } from './lib/net.mjs';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync, appendFileSync, createWriteStream, rmSync, copyFileSync, chmodSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -84,21 +85,21 @@ async function api(path, params = {}) {
   const u = new URL(path.startsWith('http') ? path : `${API}${path}`);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   if (!u.searchParams.has('access_token')) u.searchParams.set('access_token', TOKEN);
-  const r = await fetch(u);
-  const j = await r.json().catch(() => ({}));
+  const { r, j } = await net(u, {}, { read: async (r) => ({ r, j: await r.json().catch((e) => { if (r.ok) throw e; return {}; }) }) });
   if (!r.ok || j.error) {
     const e = j.error || {};
     const hint = e.code === 190 ? ' The token is invalid or expired: generate a new one in the Meta app dashboard.'
       : e.code === 10 || e.code === 200 ? ' Missing permission: check the scopes granted when the token was generated.' : '';
-    throw new Error(redact(`Instagram API ${r.status} ${e.type || ''} code ${e.code ?? '?'}: ${e.message || 'request failed'}.${hint}`));
+    throw Object.assign(new Error(redact(`Instagram API ${r.status} ${e.type || ''} code ${e.code ?? '?'}: ${e.message || 'request failed'}.${hint}`)), { tokenDead: e.code === 190 });
   }
   return j;
 }
 
 async function download(url, file) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`download failed ${r.status}`);
-  await pipeline(Readable.fromWeb(r.body), createWriteStream(file));
+  await net(url, {}, { timeout: 180000, read: async (r) => {
+    if (!r.ok) throw new Error(`download failed ${r.status}`);
+    await pipeline(Readable.fromWeb(r.body), createWriteStream(file));
+  } });
 }
 
 // Media host: a public repo served by GitHub Pages. Files are staged in a shallow clone and pushed once per run.
@@ -144,7 +145,13 @@ function mediaPublish(message) {
   console.log('Media repo: pushed.');
 }
 
-const me = await api('/me', { fields: 'user_id,username,account_type,media_count' });
+// A dead token is reported once (an issue on GitHub), not by a failed run and an e-mail every hour.
+const me = await api('/me', { fields: 'user_id,username,account_type,media_count' }).catch((e) => {
+  if (!DETECT || !e.tokenDead || !process.env.GITHUB_OUTPUT) throw e;
+  console.log(`::error::${e.message}`);
+  appendFileSync(process.env.GITHUB_OUTPUT, 'mode=none\ntoken_dead=1\n');
+  process.exit(0);
+});
 console.log(`Account: @${me.username} · type ${me.account_type || 'unknown'} · ${me.media_count ?? '?'} posts`);
 if (has('--check')) {
   console.log('Token works. Media access OK:', !!(await api(`/${me.user_id || me.id}/media`, { fields: 'id', limit: '1' })).data);
@@ -174,6 +181,10 @@ if (trials.length) console.log(`Trial Reels (not on the profile grid, excluded):
 const overrides = existsSync('data/overrides.json') ? JSON.parse(readFileSync('data/overrides.json', 'utf8')) : {};
 const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { items: [] };
 const prevById = Object.fromEntries((previous.items || []).filter((i) => !i.placeholder).map((i) => [i.id, i]));
+
+// A wrong answer from Instagram (an empty or cut list) must never empty the site.
+const gone = Object.keys(prevById).filter((id) => !videos.some((m) => m.id === id));
+if (UPLOAD && !has('--force') && (!videos.length || gone.length > Math.max(2, Object.keys(prevById).length * 0.2))) throw new Error(`Instagram returned ${videos.length} Reels and ${gone.length} known ones are missing. Nothing was changed; if they were really deleted, run with force.`);
 
 // 2. Views (instagram_business_manage_insights) for every Reel, every run; skipped if not granted.
 let insightsOk = true;
@@ -422,5 +433,5 @@ if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMA
 // the failure issue is opened.
 if (manifest.media_pending && Date.now() - Date.parse(manifest.media_pending.since) > 24 * 3600e3) {
   console.error(`Media repo unreachable since ${manifest.media_pending.since}: check MEDIA_DEPLOY_KEY and the deploy key on ${MEDIA.repo} (PLAN.md section 5).`);
-  process.exitCode = 1;
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'media_down=1\n'); else process.exitCode = 1; // the workflow fails after it has published the rest
 }

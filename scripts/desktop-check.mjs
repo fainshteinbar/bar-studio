@@ -35,6 +35,8 @@ for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }],
     await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - document.querySelector('.chips').offsetHeight));
     await sleep(3000);
+    // The clips come over the network: up to 7 more seconds for the first one, on a slow line.
+    if (engine !== 'webkit') await page.waitForFunction((i) => [...document.querySelectorAll('section.row')[i].querySelectorAll('video')].some((v) => !v.paused && v.currentTime > 0), idx, { timeout: 7000 }).catch(() => {});
     const r = await row.evaluate((row) => {
       const s = row.querySelector('.row-strip'), sr = s.getBoundingClientRect(), nav = document.querySelector('.chips').getBoundingClientRect().bottom;
       const items = [...row.querySelectorAll('.row-item')].map((li) => {

@@ -4,6 +4,7 @@
 //
 // Env: GEMINI_API_KEY (required for translation), GEMINI_MODEL (optional; otherwise the newest available
 // "gemini-X-flash" model, falling back to "flash-lite" when the first one is out of free quota).
+import { net } from './net.mjs';
 import { captionHash, isHebrew, pitchOf } from './captions.mjs';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';
@@ -19,9 +20,9 @@ Input and output are JSON: "pitch" is the first line (the hook); "more" is the f
 const noCreds = (why) => Object.assign(new Error(`Gemini unavailable: ${why}`), { noCredentials: true });
 
 async function call(path, init = {}) {
-  const r = await fetch(`${API}${path}`, { ...init, headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json', ...(init.headers || {}) } });
-  const j = await r.json().catch(() => ({}));
-  return { status: r.status, j };
+  // No answer after three tries: this run goes on without Gemini, and the caption waits for the next one.
+  return net(`${API}${path}`, { ...init, headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json', ...(init.headers || {}) } }, { timeout: 60000, read: async (r) => ({ status: r.status, j: await r.json().catch(() => ({})) }) })
+    .catch((e) => { throw noCreds(`no answer (${e.name})`); });
 }
 
 // Newest stable flash models first (e.g. gemini-3.5-flash, then gemini-3.5-flash-lite); preview/exp/tts/image variants skipped.

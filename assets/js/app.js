@@ -156,6 +156,7 @@
     const name = (a) => a.dataset.name || a.dataset.pitch || a.getAttribute('aria-label') || '';
     const load = (a) => {
       const embed = a.dataset.embed;
+      dlg.querySelector('.player-fail').hidden = true;
       dlg.classList.toggle('is-embed', !!embed);
       dlg.classList.toggle('is-wide', 'wide' in a.dataset);
       vid.hidden = !!embed;
@@ -195,7 +196,12 @@
       if (dlg.open && here?.disabled) dlg.querySelector('.player-box').focus({ preventScroll: true });
       if (n) { up.querySelector('img').src = n.dataset.poster || ''; const b = up.querySelector('b'); b.textContent = name(n); b.dir = n.dataset.name ? '' : n.dataset.lang === 'he' ? 'rtl' : 'ltr'; }
     };
-    const play = () => { vid.muted = false; vid.play()?.catch(() => { vid.muted = true; vid.play().catch(() => {}); }); };
+    const play = () => { vid.muted = false; vid.play()?.catch((e) => { if (e.name !== 'NotAllowedError' || !dlg.open) return; /* closed before it began: stay closed */ vid.muted = true; vid.play().catch(() => {}); }); };
+    // A film that does not load says so, with a way on.
+    const fail = dlg.querySelector('.player-fail');
+    vid.addEventListener('error', () => { if (dlg.open && vid.getAttribute('src')) fail.hidden = false; });
+    const again = () => { if (fail.hidden || !dlg.open) return; const inside = fail.contains(document.activeElement); fail.hidden = true; if (inside) dlg.querySelector('.player-box').focus({ preventScroll: true }); vid.load(); play(); };
+    fail.querySelector('button').addEventListener('click', again); addEventListener('online', again);
     const step = (d) => {
       const a = list[at + d];
       if (!dlg.open || !a) return;

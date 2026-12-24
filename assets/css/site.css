@@ -969,3 +969,7 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 /* A phone's headline sits on the picture's brightest part: a soft shade behind the words only. */
 @media (max-width: 899px) { .dive-shade::before { content: ""; position: absolute; inset: 0 0 auto; block-size: 46%; background: linear-gradient(rgb(7 7 28 / 0.5) 45%, rgb(7 7 28 / 0)); } }
 @media (forced-colors: active) { .proof .num, .proof .num * { forced-color-adjust: none; background: none !important; color: CanvasText !important; } .dive-nav { background: Canvas; } }
+
+/* A film that did not load: a sentence and a button over the empty picture. */
+.player-video, .player-fail { grid-area: 1 / 1; }
+.player-fail { z-index: 1; place-self: center; display: grid; justify-items: center; gap: 16px; margin: 16px; padding: 24px; max-inline-size: 300px; border-radius: 16px; background: rgb(7 7 28 / 0.92); text-align: center; color: var(--cream); } .player-fail[hidden] { display: none; } .player-fail p { margin: 0; }
