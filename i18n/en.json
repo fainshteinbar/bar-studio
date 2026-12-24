@@ -3,7 +3,7 @@
   "dir": "ltr",
   "meta": {
     "title": "bfain.studio | AI videos that stop the scroll",
-    "description": "bfain.studio makes AI video for brands, agencies and sports clubs: comedy reels, ads, and sports and brand films by Bar Fainshtein. Same-day replies on WhatsApp.",
+    "description": "bfain.studio makes AI videos for real estate, restaurants and brands: ads, sports films and comedy reels by Bar Fainshtein. Same-day replies on WhatsApp.",
     "og_locale": "en_US",
     "og_alt": "bfain.studio: AI videos that stop the scroll"
   },
@@ -32,7 +32,7 @@
     "title_a": "AI videos",
     "title_b": "that stop the scroll",
     "sub": "I turn a brand's idea into an AI video. A real estate film, an ad or a comedy reel, ready for the feed.",
-    "cta": "Start a project",
+    "cta": "Let's talk about your video",
     "secondary": "See the work"
   },
   "promise": "Same-day replies",
@@ -76,7 +76,7 @@
     "titles": {
       "top": "Most watched",
       "realestate": "Homes that don't exist yet",
-      "sport": "On the pitch",
+      "sport": "On the field",
       "food": "On the table",
       "events": "Events & shows",
       "comedy": "Know someone like this?",
@@ -88,7 +88,7 @@
     "prev": "Previous",
     "next": "Next",
     "subs": {
-      "top": "What people watched and passed on",
+      "top": "What people watched and shared",
       "ads": "Ads, concept films and spec spots",
       "sport": "Signings, launches and match stories",
       "comedy": "Israeli humor people send to friends",
@@ -97,10 +97,10 @@
       "events": "Weddings, birthdays, shows and productions",
       "pov": "Bible scenes, anime, games and personal stories",
       "ai": "Tools, skills and behind the scenes",
-      "contests": "Films made for a real brief on a short deadline"
+      "contests": "Films I made for contests and challenges"
     },
-    "chips_label": "Jump to a field",
-    "unfold": "More fields",
+    "chips_label": "Jump to a category",
+    "unfold": "More categories",
     "chips": {
       "top": "Most watched",
       "ads": "Ads",
@@ -113,7 +113,7 @@
       "ai": "AI",
       "contests": "Contests"
     },
-    "medal": "Place"
+    "medal": "3rd place"
   },
   "proof": {
     "title": "By the numbers",
@@ -133,7 +133,7 @@
         "body": "AI is the tool. The work is the idea, the script and the timing of the punchline."
       },
       {
-        "title": "A brand eye",
+        "title": "An eye for branding",
         "body": "Years of building brand systems. Every frame stays in your brand's language."
       },
       {
@@ -155,7 +155,7 @@
       },
       {
         "title": "Generation",
-        "body": "Every shot is made with AI and checked one by one."
+        "body": "Every shot is made with AI and checked individually."
       },
       {
         "title": "Edit & sound",
@@ -170,15 +170,15 @@
       "script": [
         [
           "00:00",
-          "A clear slide. A boy slides out."
+          "A see-through slide. A boy shoots out."
         ],
         [
           "00:02",
-          "He laughs. Mom waits beside him."
+          "He laughs. Mom waits nearby."
         ],
         [
           "00:04",
-          "The building lights up behind them."
+          "The building glows behind them."
         ]
       ],
       "caption": "It all starts with one moment.",
@@ -198,7 +198,7 @@
   "footer": {
     "copy": "© 2026 bfain.studio · Bar Fainshtein",
     "line": "AI video for brands · Israel and worldwide",
-    "shop": "Prompt packs shop",
+    "shop": "Prompt shop",
     "new_tab": "opens in a new tab",
     "privacy": "Privacy",
     "access": "Accessibility",
@@ -272,7 +272,7 @@
       "eyebrow": "Free guide · 3-minute read",
       "title_a": "Which AI video",
       "title_b": "brings you customers",
-      "lead": "Most business AI videos open on a logo, and viewers scroll past before they know what they're watching. On my page, a video that opens on an ice cream tub from the freezer reached {icecream} views, {ratio} times the median Reel on this site. Films that open on a logo get, on average, a small fraction of that.",
+      "lead": "Many business AI videos open on a logo, and viewers scroll past before they know what they're watching. On my page, a video that opens on an ice cream tub from the freezer reached {icecream} views, {ratio} times the median Reel on this site.",
       "stat_icecream": "A video that opens on an ice cream tub from the freezer",
       "stat_ratio": "the median Reel on this site",
       "after": "The difference isn't budget or tools. It's what the viewer sees in the first second."
@@ -327,7 +327,7 @@
           "key": "sport",
           "name": "Brands and sport",
           "what": "The team's or the brand's news moment, on the day it happens: a signing, a launch, a win.",
-          "gets": "Fans sharing it, because it's theirs. In this example, {likes_pct} of viewers liked it{likes_top}.",
+          "gets": "Fans sharing it, because it's theirs. In this example, likes equal {likes_pct} of views{likes_top}.",
           "likes_top": ", the highest rate of any Reel on this site"
         }
       ]
@@ -386,7 +386,7 @@
     "wall": "{n} films.",
     "wall2": "Pick a world.",
     "wall_label": "All films",
-    "all": "All films by field"
+    "all": "All films by category"
   },
   "feed": {
     "next": "Next film",
@@ -410,7 +410,7 @@
       },
       {
         "title": "Ready to publish",
-        "body": "With music, voice-over and captions."
+        "body": "With music, voiceover and captions."
       }
     ]
   },
@@ -430,7 +430,7 @@
           "Real estate",
           "Ad",
           "Food",
-          "Sport",
+          "Sports",
           "Event",
           "Comedy reel",
           "Not sure yet"
@@ -452,7 +452,7 @@
         "options": [
           "As soon as possible",
           "Within a month",
-          "Just checking"
+          "Just exploring"
         ]
       }
     ],
@@ -480,7 +480,11 @@
         ],
         [
           "Counting visits",
-          "The site counts visits with Umami, without cookies: pages and films opened, WhatsApp clicks, device type, language and approximate location."
+          "The site counts visits with Umami, without cookies: pages and films opened, WhatsApp clicks, the site you came from, device type, screen size, language and approximate location. Umami receives your IP address to estimate the location, but does not keep it in the statistics."
+        ],
+        [
+          "What your browser keeps",
+          "Until you close the tab, your browser remembers that you saw the opening and whether you stopped the motion."
         ],
         [
           "Outside services",
@@ -488,9 +492,10 @@
         ],
         [
           "Your rights",
-          "You can ask to see or correct the information I hold about you, at the email above."
+          "You can ask to see, correct or delete the information I hold about you, at the email above."
         ]
-      ]
+      ],
+      "wa": "Hi Bar, I have a question about privacy."
     },
     "accessibility": {
       "slug": "accessibility",
@@ -509,7 +514,8 @@
           "Found a problem?",
           "Write to {mail} or on {wa}, and I will send you the information in a way that works for you."
         ]
-      ]
+      ],
+      "wa": "Hi Bar, I ran into an accessibility problem on the site:"
     }
   }
 }

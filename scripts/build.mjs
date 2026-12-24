@@ -183,7 +183,7 @@ function rowsHtml(t, items) {
   const hide = new Set(overridesAll.guide?.hide_views || []);
   const rows = buildRows(items, niches, nicheCache);
   // Medal for a Reel that placed in a contest (data/niches.json awards): hangs over the poster's top corner.
-  const medal = (place) => `<span class="medal medal-${place}" aria-hidden="true"><i></i><b><small>${esc(t.rows.medal)}</small>${place}</b></span>`;
+  const medal = (place) => `<span class="medal medal-${place}" aria-hidden="true"><i></i><b>${t.lang === 'en' ? `<small>place</small>${place}` : `<small>${esc(t.rows.medal)}</small>${place}`}</b></span>`;
   const card = (it, rank) => {
     const place = niches.awards?.[it.id]?.place;
     // Under a poster: the film's short name (overrides.names). The full sentence waits in the player; a new Reel shows its sentence until it is named.
@@ -192,7 +192,7 @@ function rowsHtml(t, items) {
     const play = it.embed ? `data-embed="${esc(it.embed)}"` : `data-full="${it.full}"${it.wide ? ' data-wide' : ''}`;
     return `<li class="row-item${place ? ' has-medal' : ''}">` +
       (rank ? `<span class="rank" aria-hidden="true">${rank}</span>` : '') +
-      `<button type="button" class="row-card" aria-label="${esc((name && name !== it.title ? `${name}: ` : '') + it.title + (place ? ` · ${t.rows.medal} ${place}` : '') + (overridesAll.labels?.[it.id]?.[t.lang] ? ` · ${overridesAll.labels[it.id][t.lang]}` : '') + (views ? ` · ${views} ${t.grid.views}` : ''))}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-name="${esc(name || '')}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
+      `<button type="button" class="row-card" aria-label="${esc((name && name !== it.title ? `${name}: ` : '') + it.title + (place ? (t.lang === 'en' ? ` · ${t.rows.medal}` : ` · ${t.rows.medal} ${place}`) : '') + (overridesAll.labels?.[it.id]?.[t.lang] ? ` · ${overridesAll.labels[it.id][t.lang]}` : '') + (views ? ` · ${views} ${t.grid.views}` : ''))}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-name="${esc(name || '')}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
       `<span class="row-media">${it.media}</span>` + (place ? medal(place) : '') +
       `<span class="row-meta" aria-hidden="true">` +
       (name || it.pitch ? `<span class="row-pitch" ${name ? `lang="${t.lang}"` : `lang="${it.pitch_lang}" dir="${it.pitch_dir}"`}>${esc(name || it.pitch)}</span>` : '') +
@@ -249,8 +249,8 @@ function context(lang, root, base, page = 'home') {
   const guide_url = guidePage ? './' : `${home === './' ? '' : home}${t.guide.slug}/`;
   const alt_page = inner ? (lang === 'he' ? `../en/${slug}/` : `../../${slug}/`) : (lang === 'he' ? 'en/' : '../');
   const navLinks = [['work', t.nav.work], ['process', t.nav.process], ['about', t.nav.about], ['faq', t.nav.faq]].map(([id, x]) => `<a href="${inner ? home : ''}#${id}">${esc(x)}</a>`).join('');
-  const wa_url = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(guidePage ? t.guide.wa_prefill : t.wa_prefill)}`;
-  const mail_url = `mailto:${site.email}?subject=${encodeURIComponent(t.cta.email_subject)}`;
+  const wa_url = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(guidePage ? t.guide.wa_prefill : info?.wa || t.wa_prefill)}`;
+  const mail_url = `mailto:${site.email}?subject=${encodeURIComponent(info?.title || t.cta.email_subject)}`;
   const ig_url = `https://www.instagram.com/${site.instagram}/`;
 
   const dateFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -300,7 +300,7 @@ function context(lang, root, base, page = 'home') {
       pitch_more: src.more,
       pitch_lang: pitchHe ? 'he' : 'en',
       pitch_dir: pitchHe ? 'rtl' : 'ltr',
-      full: esc(url(it.full_url || it.video_url || '')),
+      full: it.full_url || it.video_url ? esc(url(it.full_url || it.video_url)) : '', // none: the film plays from Instagram (embed)
       embed: it.playback === 'embed' && !it.has_video ? it.embed_url || '' : '',
       poster: esc(url(it.poster_url)),
       date_fmt: it.timestamp ? dateFmt.format(new Date(it.timestamp)) : '',

@@ -10,9 +10,24 @@
   ],
   "captions_en": {
     "18112502065923091": "Anyone who played neighborhood football knows: at 23:00 the city turns off the lights.",
-    "18138334996642102": "A full iced coffee, from Ramat Gan through Yarkon Park to the cliff at sunset.",
+    "18138334996642102": "A scooter, a full iced coffee, and a ride from Ramat Gan to the cliff at sunset. Will it spill?",
     "18076764263734396": "This is what AI Hebrew looks like. So I built a skill that makes a whole Hebrew font.",
-    "17917075767551252": "You are 12, and you just leveled up."
+    "17917075767551252": "You are 12, and you just leveled up.",
+    "18139383016635871": "El Al gave me a whole plane. Or did they?",
+    "18134376601773397": "Always take from the bottom. That's where the furthest expiry dates are.",
+    "18103186334437474": "Every Hanukkah, the same line. But only I have a mom like this.",
+    "18139822711670030": "The Grim Reaper showed up on Friday afternoon. Classic mistake.",
+    "18115863469771345": "A goal and an assist in the very first game.",
+    "18105146096190451": "Just me, the ice, the frying pan, the phone, work… and inner peace.",
+    "17933173746185915": "Nine years on the job. Ranger has stopped every threat. Then came the one he can't smell.",
+    "18110908592128454": "You're the waiter, the busser and the phone line at your own event? Something went wrong.",
+    "18018152579952632": "Planes used to land here. Soon, 24 cuisines from around the world.",
+    "18143140507615187": "One point. 40-40. No overtime.",
+    "18100903712697671": "Every Israeli who goes to Eilat knows the moment the “saving” starts.",
+    "18134103076690052": "If “Free Shuli Sun” played in 4DX, I would probably never leave.",
+    "18190448545363511": "I counted. Forty-seven times a day, the same five questions.",
+    "18074712920497404": "Our trip group has been “deciding” since 2024. So I gave it a funeral.",
+    "17876595288645170": "Every Israeli home has a box of tea that only gets opened when someone's sick."
   },
   "guide": {
     "_help": "Examples in /guide/, by Reel media ID. Views, posters and videos come from the manifest at build time. hide_views: sector keys whose card shows no view count. og: covers for og-guide-*.jpg.",
@@ -67,7 +82,7 @@
       "id": "18139822711670030",
       "seconds": 5.8,
       "he": "מלאך המוות",
-      "en": "Angel of Death"
+      "en": "The Grim Reaper"
     }
   ],
   "dive": [
@@ -93,7 +108,7 @@
       ],
       "en": [
         "Operation Lisa",
-        "The Mona Lisa is smuggled out to get her brows done"
+        "The Mona Lisa is smuggled to Holon to get her brows done"
       ]
     },
     {
@@ -192,7 +207,7 @@
         "גם הוא לא עובר כשהרצפה רטובה"
       ],
       "en": [
-        "Angel of Death",
+        "The Grim Reaper",
         "Even he waits when the floor is wet"
       ]
     }
@@ -259,21 +274,25 @@
     "after": "ads",
     "he": [
       "מקום שלישי ברייכמן.",
-      "בלי מצלמה. בלי שחקנים. בלי צוות."
+      "בלי יום צילום. בלי שחקנים. בלי צוות."
     ],
     "en": [
       "Third place at Reichman.",
-      "No camera. No actors. No crew."
+      "No shoot day. No actors. No crew."
     ]
   },
   "labels": {
     "ext-bravo-bubble": {
       "he": "סרט קונספט",
       "en": "Concept film"
+    },
+    "18019119395986180": {
+      "he": "הכול AI, חוץ מהשוט האחרון",
+      "en": "All AI, except the last shot"
     }
   },
   "captions_he": {
-    "17933173746185915": "תשע שנים בתפקיד. ריינג׳ר עצר כל איום שעלה בשביל. ואז הגיע האחד שהוא לא יכול להריח.",
+    "17933173746185915": "תשע שנים בתפקיד. ריינג׳ר עצר כל איום שהתקרב לבית. ואז הגיע האחד שהוא לא יכול להריח.",
     "18019119395986180": "ה־AI שינה את הדרך שבה אני רואה הכול. כמעט.",
     "18129067615911314": "13 שנים של המתנה. עוד לילה אחד.",
     "17945804646090318": "היא התעוררה עם ידיים של בת תשעים. למעלה מישהו ניגן את היצירה שלה.",
@@ -285,7 +304,16 @@
     "18021259553731125": "הים התחיל להיסגר. ואתם עוד באמצע.",
     "18190448545363511": "ספרתי. 47 פעמים ביום, אותן חמש שאלות.",
     "18118207847060225": "היום שבו איבדנו את גן העדן.",
-    "18633783094026616": "ל־AI הלך מצוין. לי פחות."
+    "18633783094026616": "ל־AI הלך מצוין. לי פחות.",
+    "18139383016635871": "אל על נתנו לי מטוס שלם. או שלא.",
+    "18139822711670030": "מלאך המוות הגיע ביום שישי בצהריים. טעות קלאסית.",
+    "18115863469771345": "שער ובישול כבר במשחק הראשון.",
+    "18105146096190451": "רק אני, הקרח, המחבת, הטלפון, העבודה… והשקט הנפשי.",
+    "18138334996642102": "קורקינט, אייס קפה מלא, ומרמת גן עד הצוק בשקיעה. הוא יישפך?",
+    "18110908592128454": "באירוע שלכם אתם גם המלצרים, גם מפנים שולחנות וגם עונים לטלפונים? משהו פה השתבש.",
+    "18018152579952632": "פה פעם נחתו מטוסים. בקרוב נוחתים 24 מטבחים מכל העולם.",
+    "17917075767551252": "גיל 12, שנייה אחרי שעולים לבל.",
+    "18076764263734396": "ככה נראית עברית מ־AI. אז בניתי סקיל שבונה פונט עברי שלם מאפס."
   },
   "names": {
     "ext-DhIp8DiiqBp": {
@@ -306,7 +334,7 @@
     },
     "18139822711670030": {
       "he": "מלאך המוות",
-      "en": "Angel of Death"
+      "en": "The Grim Reaper"
     },
     "17943051837086700": {
       "he": "קופסת הגלידה",
@@ -326,7 +354,7 @@
     },
     "18134376601773397": {
       "he": "התאריך הכי רחוק",
-      "en": "The Oldest Date"
+      "en": "The Furthest Date"
     },
     "18118207847060225": {
       "he": "גן העדן",
@@ -413,7 +441,7 @@
       "en": "Red Sea, Eilat"
     },
     "18071487035773521": {
-      "he": "סימס",
+      "he": "הסימס במציאות",
       "en": "The Sims"
     },
     "18113922386100931": {
@@ -518,18 +546,14 @@
     },
     "18110908592128454": {
       "he": "גם המלצרים",
-      "en": "Even the Waiters"
+      "en": "The Waiter Is You"
     },
     "18122753861165934": {
       "he": "דירה על הנייר",
       "en": "Home on Paper"
     },
-    "ext-DfFhE2Qy16n": {
-      "he": "הווילון",
-      "en": "The Curtain"
-    },
     "18627196816008046": {
-      "he": "הפקק",
+      "he": "פקק של בקבוק",
       "en": "The Bottle Cap"
     },
     "18119404693788158": {
@@ -545,8 +569,8 @@
       "en": "The House to Come"
     },
     "18138334996642102": {
-      "he": "אייס קפה",
-      "en": "Iced Coffee"
+      "he": "מבחן הקפה",
+      "en": "The Coffee Test"
     },
     "17992231761067519": {
       "he": "הדרך לחתונה",
@@ -559,6 +583,10 @@
     "18062613656529472": {
       "he": "הכספת",
       "en": "The Safe"
+    },
+    "18119885431989711": {
+      "he": "הווילון",
+      "en": "The Curtain"
     }
   }
 }
