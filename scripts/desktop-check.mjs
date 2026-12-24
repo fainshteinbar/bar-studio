@@ -68,9 +68,19 @@ for (const [engine, type, opts] of [['chrome', chromium, { channel: 'chrome' }],
     await row.evaluate((r) => scrollTo(0, r.getBoundingClientRect().top + scrollY - document.querySelector('.nav').offsetHeight - document.querySelector('.chips').offsetHeight));
     await page.mouse.move(box.x + box.width / 2, box.y + 100); await sleep(700);
     await page.screenshot({ path: `${OUT}/${key}.jpg`, type: 'jpeg', quality: 70 });
-    const ok = r.fits && r.fullCards >= 2 && r.posters.split('/')[0] === r.posters.split('/')[1] && r.dragOk && r.clickOpens && !errors.length && (engine === 'webkit' || r.playing > 0);
+    // "How it works": the stage moves on by itself, draws the film, and its button stops it.
+    await page.keyboard.press('Escape'); await sleep(500);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollBy(0, document.querySelector('.make').getBoundingClientRect().top - 90); });
+    await sleep(600);
+    const stepAt = () => page.evaluate(() => document.querySelector('.make').dataset.step);
+    const from = await stepAt(); await sleep(4200); const moved = (await stepAt()) !== from;
+    await page.locator('.mk-step').nth(3).click(); await sleep(700);
+    const drawn = await page.evaluate(() => { const c = document.querySelector('.mk-main'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4000) n += d[i] + d[i + 1] + d[i + 2] > 60; return n > 100; });
+    await page.locator('.mk-pause').click(); await sleep(4600);
+    r.make = moved && drawn && (await stepAt()) === '3';
+    const ok = r.make && r.fits && r.fullCards >= 2 && r.posters.split('/')[0] === r.posters.split('/')[1] && r.dragOk && r.clickOpens && !errors.length && (engine === 'webkit' || r.playing > 0);
     if (!ok) failures.push(`${key}: ${JSON.stringify(r)} ${errors.slice(0, 2).join(' | ')}`);
-    console.log(`${key.padEnd(24)} card ${r.card} fits:${r.fits} full:${r.fullCards} peek:${r.peek}% posters:${r.posters} playing:${r.playing}/${r.videosInView} drag:${r.drag} ok:${r.dragOk} click:${r.clickOpens} errors:${errors.length}`);
+    console.log(`${key.padEnd(24)} card ${r.card} fits:${r.fits} full:${r.fullCards} peek:${r.peek}% posters:${r.posters} playing:${r.playing}/${r.videosInView} drag:${r.drag} ok:${r.dragOk} click:${r.clickOpens} process:${r.make} errors:${errors.length}`);
     await ctx.close();
   }
   await browser.close();
