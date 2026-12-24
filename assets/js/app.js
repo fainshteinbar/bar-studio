@@ -379,7 +379,7 @@
     const own = new Set();
     const away = () => float.classList.toggle('is-away', own.size > 0);
     const io = new IntersectionObserver((es) => { es.forEach((e) => own[e.isIntersecting ? 'add' : 'delete'](e.target)); away(); });
-    document.querySelectorAll('.offer .pill, .brief-send .pill, .cta').forEach((e) => io.observe(e));
+    document.querySelectorAll('.offer .pill, .brief, .cta').forEach((e) => io.observe(e));
   }
 
   // Hovering a card gives its Reel priority under the playing cap.

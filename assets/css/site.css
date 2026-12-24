@@ -900,12 +900,11 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .motion { margin-inline-end: -16px; box-shadow: inset 0 0 0 1px var(--line); }
 .still .fi *, .still .dot, .still .mk-stage * { animation: none !important; } .still .mk-stage *, .still .mk-stage { transition: none !important; }
 
-/* THE MENU ON A PHONE — the same four words, always in sight; a tap scrolls there. */
+/* A PHONE'S HEADER — logo, stop, language. The site is one scroll: the fields stick while browsing films, the sections are at the end. */
 @media (max-width: 899px) {
-  .nav { gap: clamp(6px, 2vw, 14px); } .nav .logo-svg { block-size: 26px; }
-  .nav nav { display: flex; gap: clamp(9px, 3.1vw, 22px); } .nav nav a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: clamp(12.5px, 3.7vw, 16px); letter-spacing: 0; color: var(--cream); white-space: nowrap; }
-  .nav .logo { flex: none; } :lang(en) .nav nav a { text-transform: none; font-size: clamp(13px, 3.9vw, 16px); }
-  .motion { inline-size: 30px; block-size: 44px; margin: 0; box-shadow: none; } .nav .lang-toggle { min-inline-size: 30px; min-block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; box-shadow: none; }
+  .nav nav { display: none; } .nav { gap: 4px; }
+  .nav .motion, .nav .lang-toggle { inline-size: 44px; min-inline-size: 44px; block-size: 44px; flex: none; display: grid; place-items: center; margin: 0; padding: 0; box-shadow: none; } .nav .motion[hidden] { display: none; }
+  .nav .lang-toggle { margin-inline-end: -10px; }
 }
 
 /* THE END OF THE PAGE — every way to reach me stays here. */
@@ -950,4 +949,15 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
   .opts input:checked + span, .chips a.on { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .mk-step::after, .row-pages i.on, .faq-x::before, .faq-x::after { background: CanvasText; } .row-pages i { border: 1px solid CanvasText; }
   .fi { stroke: CanvasText; } .logo-svg path[fill="#F4F0E8"], .cta-logo path[fill="#F4F0E8"], #bfain-logo path[fill="#F4F0E8"] { fill: CanvasText; } .num video { display: none; } .proof .num { color: CanvasText !important; }
+}
+
+/* The same height for every button a finger meets (Apple HIG: 44 pt). */
+.pill:not(.pill-xl, .nav-cta) .pill-in { min-block-size: 44px; }
+@media (max-width: 899px) {
+  .foot-talk, .foot-nav, .foot-small { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; inline-size: 100%; } .foot-talk a, .foot-nav a, .foot-small a { justify-self: start; }
+  .foot-talk a[href^="mailto"] { grid-column: 1 / -1; order: 1; } .foot-small > span { grid-column: 1 / -1; }
+  .player:not(.is-embed) .player-pitch span { -webkit-line-clamp: 2; }
+  .player.is-wide .player-pitch { max-inline-size: none; inline-size: 100%; } .player.is-wide .player-video, .player.is-wide .player-meta { inline-size: calc(100vw - 32px); }
+  .guide-entry { margin-block-start: 24px; } .unfold .more-list { display: none; }
+  .make li:last-child .mk-t { padding-inline-end: 56px; }
 }
