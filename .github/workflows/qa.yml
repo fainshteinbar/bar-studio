@@ -39,7 +39,9 @@ jobs:
       - name: Install
         run: |
           npm ci --no-audit --no-fund
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg webp >/dev/null
+          # The package mirror hangs now and then: two minutes a try, three tries.
+          for n in 1 2 3; do sudo timeout 120 apt-get update -qq && sudo timeout 120 apt-get install -y -qq ffmpeg webp >/dev/null && break; echo "::warning::package mirror, try $n failed"; done
+          command -v ffmpeg && command -v cwebp
           google-chrome --version
 
       - name: Build (the committed build must be current)
