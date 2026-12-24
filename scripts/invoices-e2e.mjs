@@ -238,6 +238,23 @@ await step('an English document stops at a line without English', async () => {
   await savedState();
 });
 
+await step('phone preview: the way back is reachable and returns to the same place', async () => {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => scrollTo(0, 300));
+  // Playwright may scroll the button into view before it clicks: the place to come back to is where the click happened.
+  await page.evaluate(() => { document.querySelector('#toggle-preview').addEventListener('click', () => { window.clickY ??= scrollY; }, { capture: true }); });
+  await page.click('#toggle-preview');
+  const y = await page.evaluate(() => window.clickY);
+  await page.waitForTimeout(300);
+  assert.ok(await page.evaluate(() => { const b = document.querySelector('#toggle-preview'), r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'the button is covered');
+  await page.click('#toggle-preview');
+  await page.waitForTimeout(400);
+  const back = await page.evaluate(() => scrollY);
+  assert.ok(Math.abs(back - y) < 3, `was ${y}, back at ${back}`);
+  await page.setViewportSize(size);
+});
+
 await step('a note in the other language never reaches the paper', async () => {
   const html = await page.evaluate(async () => {
     const { renderDocument } = await import('./js/document.js');

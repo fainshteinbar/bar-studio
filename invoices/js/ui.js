@@ -97,6 +97,7 @@ export async function withBusy(button, busyLabel, fn) {
   if (!button || button.getAttribute('aria-disabled') === 'true') return undefined;
   const original = button.innerHTML;
   button.setAttribute('aria-disabled', 'true');
+  button.style.minInlineSize = `${button.offsetWidth}px`;   // the row does not jump while it works
   button.setAttribute('aria-busy', 'true');
   button.innerHTML = `<span class="spinner" aria-hidden="true"></span>${e(busyLabel)}`;
   try {
@@ -105,6 +106,7 @@ export async function withBusy(button, busyLabel, fn) {
     if (button.isConnected) {
       button.removeAttribute('aria-disabled');
       button.removeAttribute('aria-busy');
+      button.style.minInlineSize = '';
       button.innerHTML = original;
     }
   }
@@ -140,7 +142,7 @@ export function openDialog({ title, body, actions = [], wide = false }) {
         result = a.value ?? null;
       }
     });
-    dlg.addEventListener('close', () => { dlg.remove(); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
+    dlg.addEventListener('close', () => { dlg.querySelector('#dialog-title')?.removeAttribute('id'); setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
     dlg.showModal();
     dlg.querySelector('input, select, textarea')?.focus();
   });

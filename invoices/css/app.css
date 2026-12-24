@@ -324,3 +324,16 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
   .page-head .pill[href="#/new"] { display: none; }   /* the top bar already has it */
 }
 .bar-fill.is-zero { background: var(--line); }
+
+/* ---------- Motion: short answers, never in the way of the work ---------- */
+:root { --d1: 0.18s; }
+.pill { transition-duration: 0.18s, 0.18s, 0.18s, 0.1s; }
+.segmented label:active span, .seg label:active span, .more > summary:active, .draft-delete:active { opacity: 0.6; }
+.dialog { opacity: 0; scale: 0.97; transition: opacity 0.14s ease, scale 0.14s var(--ease-ui), overlay 0.14s allow-discrete, display 0.14s allow-discrete; }
+.dialog[open] { opacity: 1; scale: 1; transition-duration: 0.18s; }
+@starting-style { .dialog[open] { opacity: 0; scale: 0.97; } }
+@media (max-width: 1099px) {
+  .doc-layout.show-preview { padding-block-end: 80px; }
+  .doc-layout.show-preview .actionbar { position: fixed; inset-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .spinner, .loading { animation: none !important; } }

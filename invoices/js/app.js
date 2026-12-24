@@ -151,13 +151,19 @@ async function route() {
   if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
   markNav(hash);
   const token = ++renderToken;
-  if (!match) { view.innerHTML = '<div class="page"><p class="muted">הדף לא נמצא.</p><a class="linklike" href="#/">לדף הראשי</a></div>'; return; }
-  view.innerHTML = '<div class="page"><div class="loading" aria-label="טוען"></div></div>';
+  if (!match) { view.inert = false; view.innerHTML = '<div class="page"><p class="muted">הדף לא נמצא.</p><a class="linklike" href="#/">לדף הראשי</a></div>'; return; }
+  // The old page stays (untouchable) until the new one is ready; the loader shows only when that takes a while.
+  const old = view.firstElementChild;
+  const waiting = () => { view.innerHTML = '<div class="page"><div class="loading" aria-label="טוען"></div></div>'; };
+  view.inert = true;
+  const slow = old ? setTimeout(() => { if (token === renderToken && view.firstElementChild === old) waiting(); }, 200) : waiting();
+  const ready = () => { clearTimeout(slow); if (token === renderToken) view.inert = false; };
   try {
     const mod = await match[1]();
     if (token !== renderToken) return;
     const params = hash.match(match[0]).slice(1);
     const result = await mod.default(view, params, query);
+    ready();
     if (token !== renderToken) { if (typeof result === 'function') result(); return; }
     cleanup = typeof result === 'function' ? result : null;
     const h1 = view.querySelector('h1');
@@ -166,6 +172,7 @@ async function route() {
     if (!view.contains(document.activeElement) || document.activeElement === view) (h1 || view).focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } catch (err) {
+    ready();
     if (token !== renderToken) return;
     console.error(err);
     view.innerHTML = `<div class="page"><div class="notice is-error" role="alert"><strong>משהו השתבש בטעינה.</strong> בדוק את החיבור ונסה שוב. <button class="linklike" type="button" id="again">טעינה מחדש</button></div></div>`;

@@ -323,14 +323,16 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     $(`#d-${he() ? 'he' : 'en'}-${Math.min(i, state.items.length - 1)}`)?.focus();
   });
 
+  let editY = 0;
   function showPreview(on) {
     const layout = $('.doc-layout');
     if (layout.classList.contains('show-preview') === on) return;
+    if (on) editY = scrollY;
     layout.classList.toggle('show-preview', on);
     const b = $('#toggle-preview');
     b.setAttribute('aria-expanded', String(on));
     b.textContent = on ? 'חזרה לעריכה' : 'תצוגה מקדימה';
-    window.scrollTo(0, on ? $('#preview').getBoundingClientRect().top + scrollY - 80 : 0);
+    window.scrollTo(0, on ? $('#preview').getBoundingClientRect().top + scrollY - 80 : editY);
   }
   $('#toggle-preview').addEventListener('click', () => showPreview(!$('.doc-layout').classList.contains('show-preview')));
 
