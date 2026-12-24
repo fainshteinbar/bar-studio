@@ -253,7 +253,7 @@ function context(lang, root, base, page = 'home') {
   const mail_url = `mailto:${site.email}?subject=${encodeURIComponent(info?.title || t.cta.email_subject)}`;
   const ig_url = `https://www.instagram.com/${site.instagram}/`;
 
-  const dateFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+  const dateFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jerusalem' });
   // A wide film between black bars (overrides letterbox) gets its picture enlarged over a blurred fill (.lb in site.css).
   const mediaOpen = (it) => {
     const b = overridesAll.letterbox?.[it.id], pc = (x) => `${+(x * 100).toFixed(1)}%`;
