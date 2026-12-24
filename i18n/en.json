@@ -155,7 +155,7 @@
       },
       {
         "title": "Generation",
-        "body": "Produced in Seedance and other tools, with every shot checked."
+        "body": "Every shot is made with AI and checked one by one."
       },
       {
         "title": "Edit & sound",
@@ -165,7 +165,26 @@
         "title": "Delivery",
         "body": "Files ready for every platform, vertical and horizontal."
       }
-    ]
+    ],
+    "make": {
+      "script": [
+        [
+          "00:00",
+          "A clear slide. A boy slides out."
+        ],
+        [
+          "00:02",
+          "He laughs. Mom waits beside him."
+        ],
+        [
+          "00:04",
+          "The building lights up behind them."
+        ]
+      ],
+      "caption": "It all starts with one moment.",
+      "tall": "Vertical",
+      "wide": "Wide"
+    }
   },
   "cta": {
     "title": "Got an idea? Let's turn it into a video.",
@@ -343,10 +362,6 @@
       {
         "q": "Can I approve the idea before production starts?",
         "a": "Yes. You get the idea and a second-by-second script first, and production starts only once you approve them."
-      },
-      {
-        "q": "Which formats do I get?",
-        "a": "Files ready for every platform, vertical and horizontal, with edit, music, voiceover and captions."
       }
     ]
   },
@@ -378,15 +393,15 @@
     "facts": [
       {
         "title": "No shoot day",
-        "body": "Everything is made with AI: no crew, no location."
+        "body": "Everything is made with AI."
       },
       {
         "title": "You approve first",
-        "body": "Idea and script come first. Production starts after your OK."
+        "body": "Idea and script come first."
       },
       {
         "title": "Ready to publish",
-        "body": "Edited, with music, voice-over and captions, vertical and horizontal."
+        "body": "With music, voice-over and captions."
       }
     ]
   },

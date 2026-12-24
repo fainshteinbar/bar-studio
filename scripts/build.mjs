@@ -182,14 +182,16 @@ function rowsHtml(t, items) {
   const medal = (place) => `<span class="medal medal-${place}" aria-hidden="true"><i></i><b><small>${esc(t.rows.medal)}</small>${place}</b></span>`;
   const card = (it, rank) => {
     const place = niches.awards?.[it.id]?.place;
+    // Under a poster: the film's short name (overrides.names). The full sentence waits in the player; a new Reel shows its sentence until it is named.
+    const name = overridesAll.names?.[it.id]?.[t.lang];
     const views = hide.has(nicheOf(it, niches, nicheCache)) || (it.views ?? 0) < 1000 ? '' : it.views_fmt; // a count under 1K says nothing good
     const play = it.embed ? `data-embed="${esc(it.embed)}"` : `data-full="${it.full}"${it.wide ? ' data-wide' : ''}`;
     return `<li class="row-item${place ? ' has-medal' : ''}">` +
       (rank ? `<span class="rank" aria-hidden="true">${rank}</span>` : '') +
-      `<button type="button" class="row-card" aria-label="${esc(place ? `${it.title} · ${t.rows.medal} ${place}` : it.title)}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
+      `<button type="button" class="row-card" aria-label="${esc((name && name !== it.title ? `${name}: ` : '') + it.title + (place ? ` · ${t.rows.medal} ${place}` : ''))}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
       `<span class="row-media">${it.media}</span>` + (place ? medal(place) : '') +
       `<span class="row-meta" aria-hidden="true">` +
-      (it.pitch ? `<span class="row-pitch" lang="${it.pitch_lang}" dir="${it.pitch_dir}">${esc(it.pitch)}</span>` : '') +
+      (name || it.pitch ? `<span class="row-pitch" ${name ? `lang="${t.lang}"` : `lang="${it.pitch_lang}" dir="${it.pitch_dir}"`}>${esc(name || it.pitch)}</span>` : '') +
       (overridesAll.labels?.[it.id]?.[t.lang] ? `<span class="row-label">${esc(overridesAll.labels[it.id][t.lang])}</span>` : '') +
       (views ? `<span class="row-stat"><span class="ltr row-num">${views}</span> ${esc(t.grid.views)}</span>` : '') +
       `</span></button></li>`;
@@ -328,12 +330,23 @@ function context(lang, root, base, page = 'home') {
   t.brief.q.forEach((x, i) => { x.html = x.options.map((o) => `<label><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join(''); });
   t.lang = lang;
   // The five steps share one picture from a film: lines, blocks, then the film itself (assets/process).
-  const art = (name) => `<img src="${root}assets/process/${name}.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">`;
-  t.process.steps.forEach((x, i) => {
-    x.art = `<span class="step-art" style="--i:${i}" aria-hidden="true">${art('sketch')}` + (i < 2 ? '' : `<span class="step-dev">${art(i === 2 ? 'blocks' : 'film')}<canvas width="${i === 2 ? 64 : 960}" height="${i === 2 ? 36 : 540}"></canvas></span>`) +
-      (i === 4 ? `<video class="step-src" data-alive="${root}assets/process/film.mp4" muted loop playsinline preload="none" tabindex="-1"></video>` : '') + '</span>';
-  });
-  t.intro.facts.forEach((x, i) => { const f = ['skull', 'bubble', 'dasa'][i]; x.clip = f ? `<video data-alive="${root}assets/dive/${f}.mp4" data-still="${root}assets/dive/${f}.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''; });
+  // "How it works": one stage where a film is made in front of the visitor, step by step (assets/js/alive.js).
+  // Without scripts it shows the finished film.
+  const mk = t.process.make, q = t.brief.q;
+  t.process.stage = `<img class="mk-film" src="${root}assets/process/film.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><canvas class="mk-main" width="960" height="540"></canvas><canvas class="mk-tall" width="304" height="540"></canvas>` +
+    `<div class="mk-brief">${[q[0].options[0], q[1].options[1], q[2].options[1]].map((x, i) => `<span style="--n:${i}"><small>${esc(q[i].label)}</small>${esc(x)}</span>`).join('')}</div>` +
+    `<div class="mk-script"><img src="${root}assets/process/sketch.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><p>${mk.script.map(([a, b], i) => `<span style="--n:${i}"><b class="ltr">${a}</b><i>${esc(b)}</i></span>`).join('')}</p></div>` +
+    `<div class="mk-edit"><em>${esc(mk.caption)}</em><div class="mk-wave">${Array.from({ length: 56 }, (_, i) => `<i style="--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))).toFixed(2)}"></i>`).join('')}<u></u></div></div>` +
+    `<div class="mk-out"><small>${esc(mk.wide)} 16:9</small><small>${esc(mk.tall)} 9:16</small></div>` +
+    `<video class="mk-src" data-alive="${root}assets/process/film.mp4" muted loop playsinline preload="none" tabindex="-1"></video>`;
+  // Three small drawings that move in a slow loop: a camera that is not needed, a page that gets its approval, a frame that turns.
+  const icon = (n, body) => `<svg class="fi fi-${n}" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">${body}</svg>`;
+  const ICONS = [
+    icon('cam', '<rect x="6" y="19" width="36" height="27" rx="5"/><path d="M42 29l14-8v23l-14-8"/><circle class="rec" cx="15" cy="28" r="3"/><path class="cut" pathLength="1" d="M8 57L56 9"/>'),
+    icon('ok', '<path d="M40 55H16a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v18"/><path class="ln" style="--n:0" pathLength="1" d="M37 19H19"/><path class="ln" style="--n:1" pathLength="1" d="M37 28H19"/><path class="ln" style="--n:2" pathLength="1" d="M31 37H19"/><g class="stamp"><circle cx="46" cy="46" r="11"/><path class="tick" pathLength="1" d="M41 46.500l3.600 3.600 7-7.600"/></g>'),
+    icon('out', '<rect class="turn" x="19" y="8" width="26" height="48" rx="5"/><path class="tri" d="M28.500 24.500v15l12-7.500z"/>'),
+  ];
+  t.intro.facts.forEach((x, i) => { x.clip = ICONS[i] || ''; });
   const rows_html = ROWS ? rowsHtml(t, items) : '';
 
   const h = manifest.hero || { landscape: { poster_url: '', video_url: '', width: 16, height: 9 }, portrait: { poster_url: '', video_url: '', width: 9, height: 16 } };
