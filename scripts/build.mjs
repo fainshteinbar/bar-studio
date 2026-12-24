@@ -34,6 +34,10 @@ const LOGO_VIEWBOX = LOGO_SRC.match(/viewBox="([^"]+)"/)[1];
 const LOGO_PATHS = LOGO_SRC.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
 const LOGO_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="bfain-logo" viewBox="${LOGO_VIEWBOX}">${LOGO_PATHS}</symbol></svg>`;
 const LOGO = `<svg class="logo-svg" viewBox="${LOGO_VIEWBOX}" aria-hidden="true" focusable="false"><use href="#bfain-logo"/></svg>`;
+// The header's logo carries its own shapes, so its mark (arch, square, dot) can turn over into the winking face of the e-mail signature.
+const LOGO_SHAPES = LOGO_PATHS.match(/<path[^>]*?(?:\/>|><\/path>)/g);
+if (LOGO_SHAPES?.length !== 5) throw new Error('logo: expected 5 shapes (B, f, arch, square, dot)');
+const LOGO_LIVE = `<svg class="logo-svg logo-live" viewBox="${LOGO_VIEWBOX}" aria-hidden="true" focusable="false">${LOGO_SHAPES.slice(0, 2).join('')}<g class="lg-mark">${LOGO_SHAPES.slice(2, 4).join('')}<g class="lg-eye">${LOGO_SHAPES[4]}</g></g></svg>`;
 const translations = readTranslations();
 const overridesAll = existsSync('data/overrides.json') ? read('data/overrides.json') : {};
 console.log(`manifest: ${MANIFEST}`);
@@ -466,7 +470,7 @@ function context(lang, root, base, page = 'home') {
     site_css: inlineCss(CSS.site, root),
     skip: `<a class="skip-link" href="#main">${esc(t.a11y.skip)}</a>`,
     logo: LOGO, logo_big: `<svg viewBox="${LOGO_VIEWBOX}" role="img" aria-label="bfain.studio">${LOGO_PATHS}</svg>`,
-    logo_defs: LOGO_DEFS,
+    logo_defs: LOGO_DEFS, logo_live: LOGO_LIVE,
     home_url: lang === 'he' ? he_home : en_home,
     guide_url,
     guide_css: guidePage ? inlineCss(CSS.guide, root) : '',

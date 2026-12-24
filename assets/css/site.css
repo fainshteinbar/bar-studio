@@ -53,9 +53,6 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .pill-xl .pill-in { padding: 20px 34px; font-size: 1.2rem; }
 :lang(en) :is(.pill-lg, .pill-xl) .pill-in { font-size: 0.9rem; }
 @media (hover: hover) and (pointer: fine) {
-  .pill-cyan:hover { background: var(--cream); }
-  .pill-dark:hover { background: var(--navy); }
-  .pill-ghost:hover { background: var(--cream); color: var(--void); }
 }
 .dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--cyan); display: inline-block; flex: none; animation: ring 2s var(--ease-ui) infinite; }
 .dot-dark { background: var(--void); animation: none; }
@@ -65,7 +62,6 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .nav { position: sticky; inset-block-start: 0; z-index: 40; block-size: var(--nav-h); display: flex; align-items: center; gap: 28px; padding-inline: var(--pad); background: rgb(7 7 28 / 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-block-end: 1px solid var(--line); }
 .logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--cream); margin-inline-end: auto; padding-block: 6px; border-radius: 6px; }
 .logo-svg { display: block; block-size: 34px; inline-size: auto; }
-@media (hover: hover) and (pointer: fine) { .logo .logo-svg { transition: transform var(--d1) var(--ease-ui); } .logo:hover .logo-svg { transform: scale(1.04); } }
 .nav nav { display: flex; gap: 28px; font-size: 0.95rem; color: var(--dim); }
 :lang(en) .nav nav { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
 .nav nav a:hover { color: var(--cream); }
@@ -328,7 +324,7 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 :lang(en) .cursor-label { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
 .cursor-label.is-on { scale: 1; }
 .cursor-label svg { inline-size: 14px; block-size: 14px; }
-.has-cursor-label [data-reel] { cursor: none; }
+.has-cursor-label [data-reel]:not(.pill) { cursor: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .w > span { animation: none; }
@@ -882,3 +878,24 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .mk-pause { position: relative; justify-self: left; align-self: start; margin: 10px; background: rgb(7 7 28 / 0.55); }
 .mk-brief span { font-size: clamp(22px, 3.1vw, 54px); }
 @media (max-width: 899px) { .mk-stage, .mk-pause { grid-area: 1 / 1; } .make ol { grid-area: 2 / 1; } .mk-pause { margin-left: calc(10px - var(--pad)); } }
+
+/* BUTTONS UNDER THE POINTER — one rule for all: the fill changes to a colour that stands out from what is behind it, and the icon leans in. */
+.pill .pill-in > svg { transition: transform var(--d1) var(--ease-ui); }
+.dive-skip, .lang-toggle, .dive-pause { transition: background-color var(--d1) ease, color var(--d1) ease, box-shadow var(--d1) ease; }
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover .pill-in > svg { transform: scale(1.18); }
+  .pill-cyan:hover { background: #7ADFFF; } .brief .pill-cyan:hover { background: var(--void); color: var(--cream); }
+  .pill-cream:hover { background: var(--cyan); } .pill-dark:hover { background: var(--cream); color: var(--void); }
+  .pill-ghost:hover, .dive-skip:hover, .lang-toggle:hover { background: var(--cream); color: var(--void); } .lang-toggle:hover { box-shadow: inset 0 0 0 1px var(--cream); }
+  .dive-pause:hover { background: rgb(244 240 232 / 0.2); } .dive-nav a:not(.dive-skip):not(.on):hover::before { background: var(--cream); scale: 1.25; }
+  .mk-step:hover .step-n { color: var(--cream); } .mk-step[aria-current="step"]:hover .step-n { color: var(--cyan); }
+}
+
+/* Under 1100 px the way to ask for a film stands under the row's words, on the same edge as all of them. */
+@media (max-width: 1099px) { .row-head { display: grid; justify-items: start; justify-content: stretch; gap: 2px; } }
+
+/* LOGO — the mark turns over into a winking face and back, 2.4 s in all. */
+.logo-live { overflow: visible; } .lg-mark { transform-origin: 32.8px 11.3px; } .lg-eye { transform-origin: 37.3px 16.4px; }
+.is-wink .lg-mark { animation: lgTurn 2.4s both; } .is-wink .lg-eye { animation: lgWink 2.4s both; }
+@keyframes lgTurn { 0% { transform: none; animation-timing-function: var(--ease-move); } 25%, 72% { transform: rotate(180deg); animation-timing-function: var(--ease-move); } 97%, 100% { transform: rotate(360deg); } }
+@keyframes lgWink { 0%, 42% { transform: none; } 48%, 52% { transform: scaleY(0.12); } 58%, 100% { transform: none; } }

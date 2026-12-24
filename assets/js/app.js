@@ -345,7 +345,7 @@
     addEventListener('pointermove', (e) => {
       x = e.clientX; y = e.clientY;
       const reel = e.target.closest?.('[data-reel]');
-      const on = !!reel && (!reel.matches('.row-card') || !!e.target.closest('.row-media')) && !document.querySelector('dialog.player[open]') && !document.documentElement.classList.contains('is-dragging');
+      const on = !!reel && !e.target.closest('.pill') && (!reel.matches('.row-card') || !!e.target.closest('.row-media')) && !document.querySelector('dialog.player[open]') && !document.documentElement.classList.contains('is-dragging');
       if (on && !label.classList.contains('is-on')) { lx = x; ly = y; }
       label.classList.toggle('is-on', on);
       if (!raf) raf = requestAnimationFrame(tick);
@@ -501,4 +501,17 @@
       new IntersectionObserver(([e]) => { if (!e.isIntersecting) glow(''); }, { rootMargin: '-35% 0px -35% 0px' }).observe(rowsEl);
     }
   }
+})();
+
+// The header's logo turns into the winking face of the e-mail signature: once after the page opens, on every return to the
+// top, and under the pointer. It never loops beside the text people are reading.
+(() => {
+  const logo = document.querySelector('.nav .logo'), face = logo?.querySelector('.logo-live');
+  if (!face || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wink = () => face.classList.add('is-wink');
+  face.addEventListener('animationend', (e) => { if (e.animationName === 'lgTurn') face.classList.remove('is-wink'); });
+  logo.addEventListener('pointerenter', wink); logo.addEventListener('focus', wink);
+  setTimeout(wink, 1800);
+  let away = false;
+  addEventListener('scroll', () => { if (scrollY > innerHeight) away = true; else if (away && scrollY < 40) { away = false; wink(); } }, { passive: true });
 })();
