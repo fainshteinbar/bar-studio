@@ -55,17 +55,31 @@ as $$
 $$;
 
 -- The invoices a quote really has: issued, and not cancelled by a full credit note.
-create or replace function app.active_invoices(p_quote_id uuid) returns setof public.documents
+-- A copy of a cancelled invoice, for the same client, stands in its place, whenever it was made.
+create or replace function app.active_invoices(p_quote_id uuid)
+returns table (id uuid, number text, part smallint, amount numeric)
 language sql stable set search_path = ''
 as $$
-  select x.* from public.documents x
-   where x.source_id = p_quote_id and x.kind = 'invoice' and x.status = 'issued'
-     and (select t.credited from app.invoice_totals(x.id) t) < x.amount
+  with recursive t as (
+    select x.id, x.number, x.part, x.amount, x.client_id, x.currency,
+           (select c.credited from app.invoice_totals(x.id) c) >= x.amount as cancelled
+      from public.documents x
+     where x.source_id = p_quote_id and x.kind = 'invoice' and x.status = 'issued'
+    union all
+    select y.id, y.number, coalesce(y.part, t.part), y.amount, y.client_id, y.currency,
+           (select c.credited from app.invoice_totals(y.id) c) >= y.amount
+      from t join public.documents y on y.source_id = t.id
+     where t.cancelled and y.kind = 'invoice' and y.status = 'issued'
+       and y.client_id = t.client_id and y.currency = t.currency
+  )
+  select t.id, t.number, t.part, t.amount from t where not t.cancelled
 $$;
 
 revoke all on all functions in schema app from public, anon, authenticated;
 grant execute on function app.is_owner() to authenticated;
 grant execute on function app.today() to authenticated;   -- views use it; it only reads the clock
+grant execute on function app.active_invoices(uuid) to authenticated;   -- views use both; rows stay under the caller's RLS
+grant execute on function app.invoice_totals(uuid) to authenticated;
 grant execute on function app.split_ok(text) to authenticated;   -- a check on documents uses it
 grant execute on function app.after_discount(numeric, text, numeric) to authenticated;   -- views use it; plain arithmetic
 
@@ -78,6 +92,8 @@ declare
   inv public.documents;
   src public.documents;
   old public.documents;
+  root public.documents;
+  v_part int;
   s public.settings;
   c public.clients;
   p public.projects;
@@ -175,16 +191,28 @@ begin
   if d.source_id is not null then
     select * into src from public.documents where id = d.source_id and status = 'issued' for update;
     -- One quote, one invoice; a quote paid in stages, one invoice per stage.
-    if d.kind = 'invoice' and src.kind = 'quote' and exists (
-      select 1 from public.documents x where x.replaces_id = src.id and x.status = 'issued') then
-      raise exception 'Quote % has a newer version.', src.number using errcode = 'P0001', hint = 'quote_replaced';
+    -- The quote behind this invoice, also through copies of cancelled invoices.
+    root := src;
+    v_part := d.part;
+    while d.kind = 'invoice' and root.kind = 'invoice' loop
+      if root.client_id <> d.client_id or root.currency <> d.currency
+         or (select t.credited from app.invoice_totals(root.id) t) < root.amount then
+        root := null;
+      else
+        v_part := coalesce(v_part, root.part);
+        select * into root from public.documents where id = root.source_id for update;
+      end if;
+    end loop;
+    if d.kind = 'invoice' and root.kind = 'quote' and exists (
+      select 1 from public.documents x where x.replaces_id = root.id and x.status = 'issued') then
+      raise exception 'Quote % has a newer version.', root.number using errcode = 'P0001', hint = 'quote_replaced';
     end if;
     if d.kind = 'invoice' and src.kind = 'quote' and src.currency <> d.currency then
       raise exception 'Currency % does not match quote % (%).', d.currency, src.number, src.currency using errcode = 'P0001', hint = 'quote_currency';
     end if;
-    if d.kind = 'invoice' and src.kind = 'quote' and exists (
-      select 1 from app.active_invoices(src.id) x where coalesce(x.part, 0) = coalesce(d.part, 0)) then
-      raise exception 'Quote % already became an invoice.', src.number using errcode = 'P0001', hint = 'quote_accepted';
+    if d.kind = 'invoice' and root.kind = 'quote' and exists (
+      select 1 from app.active_invoices(root.id) x where coalesce(x.part, 0) = coalesce(v_part, 0)) then
+      raise exception 'Quote % already became an invoice.', root.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
 

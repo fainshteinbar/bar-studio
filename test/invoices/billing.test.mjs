@@ -154,6 +154,42 @@ test('an invoice draft of a replaced quote, or in another currency, is refused',
   await db.close();
 });
 
+test('a copy made before the invoice was cancelled still counts for its quote', async () => {
+  const db = await freshDb();
+  const c = await db.client(); const other = await db.client('Other');
+  const copyOf = (id) => db.one('select * from public.duplicate_document($1)', [id]);
+  const cancel = async (inv) => issue(db, await db.draft({ kind: 'credit_note', client: c, parent: inv.id, lines: [[1, Number(inv.amount)]] }));
+  for (const split of [null, '50/50']) {
+    const quote = async () => { const q = await db.draft({ client: c, kind: 'quote', lines: [[1, 1000]] }); if (split) await set(db, q, `payment_split = '${split}'`); await issue(db, q); return q; };
+    const billed = async (q) => Number((await db.one('select billed from public.v_quote_status where id = $1', [q])).billed);
+    const each = split ? 500 : 1000;
+    // the copy is issued and stands in place of the cancelled one
+    const q = await quote();
+    const a = await issue(db, (await convert(db, q)).id);
+    const copy = await copyOf(a.id);
+    const template = await copyOf(a.id);
+    await cancel(a);
+    await issue(db, copy.id);
+    assert.equal(await billed(q), each);
+    if (split) assert.equal((await convert(db, q)).part, 2); else await rejects(convert(db, q), { hint: 'quote_accepted' });
+    // a copy for another client is another deal
+    await set(db, template.id, `client_id = '${other}', project_id = null`);
+    await issue(db, template.id);
+    assert.equal(await billed(q), each);
+    // the quote was billed again first: the old copy is refused
+    const q2 = await quote();
+    const b = await issue(db, (await convert(db, q2)).id);
+    const late = await copyOf(b.id);
+    await cancel(b);
+    await issue(db, (await convert(db, q2)).id);
+    await rejects(issue(db, late.id), { hint: 'quote_accepted' });
+    assert.equal(await billed(q2), each);
+    assert.equal((await db.rows('select * from public.v_quote_invoices where quote_id = $1', [q2])).length, 1);
+  }
+  await db.with(STRANGER, async () => assert.equal((await db.rows('select * from public.v_quote_invoices')).length, 0));
+  await db.close();
+});
+
 test('messages say only what is true', async () => {
   const { messageText, waNumber } = await import('../../invoices/js/message.js');
   const inv = { kind: 'invoice', number: 'INV-1', currency: 'ILS', amount: 5200, lang: 'he', snapshot: { client: { contact: 'דנה לוי' } } };
@@ -164,5 +200,9 @@ test('messages say only what is true', async () => {
   assert.match(messageText(inv, { purpose: 'send', balance: 0 }), /שולם במלואו/);
   const q = { ...inv, kind: 'quote' };
   assert.match(messageText(q, { purpose: 'send', status: 'open' }), /לאשר/); assert.doesNotMatch(messageText(q, { purpose: 'send', status: 'accepted' }), /לאשר/);
+  for (const lang of ['he', 'en']) {
+    assert.doesNotMatch(messageText({ ...inv, lang }, { purpose: 'send', balance: 0, status: 'cancelled' }), /שולם במלואו|paid in full/);
+    assert.doesNotMatch(messageText({ ...q, lang, valid_until: '2020-01-01' }, { purpose: 'send', status: 'expired' }), /בתוקף|valid until/);
+  }
   for (const p of ['050-123-4567', '+972 50 123 4567', '+972 (0)50-123-4567', '00972501234567']) assert.equal(waNumber(p), '972501234567');
 });

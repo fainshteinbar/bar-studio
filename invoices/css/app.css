@@ -368,7 +368,7 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
 #log:empty { display: none; }
 #msg { unicode-bidi: plaintext; text-align: start; }
 .toasts[popover] { inset-block-start: auto; inline-size: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
-.side-actions .is-wide, .side-actions .pill-ink:only-child { grid-column: 1 / -1; }
+.side-actions .is-wide, .side-actions .pill-ink:first-child { grid-column: 1 / -1; }
 .side-actions .pill-cyan.is-wide + .pill-ink { grid-column: auto; }
 @media (max-width: 480px) {
   .discount { grid-template-columns: minmax(0, 1fr) 44px; }

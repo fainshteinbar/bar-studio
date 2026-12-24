@@ -50,7 +50,7 @@ drop function if exists public.create_receipt_from_invoice(uuid, numeric, public
 drop function if exists public.convert_quote_to_invoice(uuid) cascade;
 drop function if exists public.mark_backup() cascade;
 drop view if exists public.v_backup_status, public.v_received_yearly, public.v_received_monthly,
-  public.v_client_open_balance, public.v_documents_recent, public.v_quote_status, public.v_invoice_balances cascade;
+  public.v_client_open_balance, public.v_documents_recent, public.v_quote_invoices, public.v_quote_status, public.v_invoice_balances cascade;
 drop table if exists public.document_messages, public.services, public.document_items, public.documents, public.projects, public.clients,
   public.settings, public.audit_log cascade;
 drop type if exists public.payment_method, public.document_status, public.document_kind, public.currency cascade;

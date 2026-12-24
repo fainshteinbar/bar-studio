@@ -26,8 +26,8 @@ function he(doc, { purpose, tone, balance, status }) {
   }
   const what = `${NAMES.he[doc.kind]} ${doc.number}${doc.revision > 1 ? `, גרסה ${doc.revision}` : ''}`;
   const more = {
-    quote: `סה״כ: ${sum(doc.amount, doc.currency)}.${doc.valid_until ? `\nההצעה בתוקף עד ${date(doc.valid_until)}.` : ''}${status === 'open' ? '\nאם הכול מתאים, אפשר לאשר בתשובה להודעה הזאת.' : ''}`,
-    invoice: owed <= 0 ? 'החשבון שולם במלואו.' : `${owed < Number(doc.amount) ? 'נשאר לתשלום' : 'לתשלום'}: ${sum(owed, doc.currency)}${doc.due_date ? `, עד ${date(doc.due_date)}` : ''}.${bank}`,
+    quote: `סה״כ: ${sum(doc.amount, doc.currency)}.${status === 'open' && doc.valid_until ? `\nההצעה בתוקף עד ${date(doc.valid_until)}.` : ''}${status === 'open' ? '\nאם הכול מתאים, אפשר לאשר בתשובה להודעה הזאת.' : ''}`,
+    invoice: status === 'cancelled' ? 'החשבון בוטל, ואין צורך לשלם אותו.' : owed <= 0 ? 'החשבון שולם במלואו.' : `${owed < Number(doc.amount) ? 'נשאר לתשלום' : 'לתשלום'}: ${sum(owed, doc.currency)}${doc.due_date ? `, עד ${date(doc.due_date)}` : ''}.${bank}`,
     receipt: `התקבל: ${sum(doc.amount, doc.currency)}.`,
     credit_note: `סכום הזיכוי: ${sum(doc.amount, doc.currency)}.`,
   }[doc.kind];
@@ -48,8 +48,8 @@ function en(doc, { purpose, tone, balance, status }) {
   }
   const what = `${NAMES.en[doc.kind]} ${doc.number}${doc.revision > 1 ? `, version ${doc.revision}` : ''}`;
   const more = {
-    quote: `Total: ${sum(doc.amount, doc.currency)}.${doc.valid_until ? `\nThe quote is valid until ${dateEn(doc.valid_until)}.` : ''}${status === 'open' ? '\nIf everything looks right, you can approve it by replying to this message.' : ''}`,
-    invoice: owed <= 0 ? 'The invoice is paid in full.' : `${owed < Number(doc.amount) ? 'Balance due' : 'Total due'}: ${sum(owed, doc.currency)}${doc.due_date ? `, by ${dateEn(doc.due_date)}` : ''}.${bank}`,
+    quote: `Total: ${sum(doc.amount, doc.currency)}.${status === 'open' && doc.valid_until ? `\nThe quote is valid until ${dateEn(doc.valid_until)}.` : ''}${status === 'open' ? '\nIf everything looks right, you can approve it by replying to this message.' : ''}`,
+    invoice: status === 'cancelled' ? 'This invoice has been cancelled. No payment is needed.' : owed <= 0 ? 'The invoice is paid in full.' : `${owed < Number(doc.amount) ? 'Balance due' : 'Total due'}: ${sum(owed, doc.currency)}${doc.due_date ? `, by ${dateEn(doc.due_date)}` : ''}.${bank}`,
     receipt: `Received: ${sum(doc.amount, doc.currency)}.`,
     credit_note: `Credited: ${sum(doc.amount, doc.currency)}.`,
   }[doc.kind];

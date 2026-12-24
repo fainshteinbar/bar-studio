@@ -28,19 +28,18 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
   const isQuote = doc.kind === 'quote';
   const isInvoice = doc.kind === 'invoice';
   const [log, invoices, bal, children, quote, next] = await Promise.all([
-    api.listMessages(doc.id), isQuote ? api.quoteInvoices(doc.id) : [], isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null, isQuote ? api.nextVersion(doc.id) : null]);
+    api.listMessages(doc.id), isQuote ? api.quoteInvoices(doc.id) : { active: [], drafts: [] }, isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null, isQuote ? api.nextVersion(doc.id) : null]);
   const status = bal?.invoice_status || quote?.quote_status || 'issued';
   const open = bal ? Number(bal.balance) : 0;
   const editable = isQuote && status !== 'accepted' && status !== 'replaced';
   // A quote paid in stages: which invoice comes next. A cancelled invoice does not count.
-  const active = invoices.filter((x) => x.status === 'issued' && x.balance?.invoice_status !== 'cancelled');
+  const { active, drafts } = invoices;
   const plan = isQuote && doc.payment_split ? billingPlan(doc.amount, doc.payment_split, active) : { rows: [], next: null };
   const staged = plan.rows.length > 0;
   const stage = status === 'replaced' ? null : plan.next;
   const convertText = stage ? `${active.length ? '' : 'הלקוח אישר: '}${stage.part === 1 ? 'חשבון מקדמה' : stage.part === plan.rows.length ? 'חשבון על היתרה' : `חשבון לתשלום ${stage.part}`}, ${m(stage.amount, doc.currency)}` : 'הלקוח אישר: להפוך לחשבון';
   const canConvert = staged ? Boolean(stage) : editable;
   const nextFirst = staged && active.length > 0 && canConvert;   // the deal is on: the next invoice is the main thing
-  const drafts = invoices.filter((x) => x.status === 'draft');
   const off = totals({ ...doc, items }).discount;
   const btn = (id2, cls, text) => `<button class="${cls}" type="button" id="${id2}">${text}</button>`;
   const text = (it) => (doc.lang === 'en' ? it.description_en || it.description_he : it.description_he || it.description_en);

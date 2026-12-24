@@ -37,22 +37,24 @@ select q.id,
        q.issue_date,
        q.valid_until,
        q.amount,
-       (select min(inv.number) from public.documents inv, public.v_invoice_balances b
-         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') as invoice_number,
-       case when exists (select 1 from public.documents inv, public.v_invoice_balances b
-                          where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') then 'accepted'
+       (select min(inv.number) from app.active_invoices(q.id) inv) as invoice_number,
+       case when exists (select 1 from app.active_invoices(q.id) inv) then 'accepted'
             when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
        nv.number as replaced_by_number,
        q.payment_split,
-       (select count(*) from public.documents inv, public.v_invoice_balances b
-         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::int as invoices_issued,
-       (select coalesce(sum(inv.amount), 0) from public.documents inv, public.v_invoice_balances b
-         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::numeric(14,2) as billed
+       (select count(*) from app.active_invoices(q.id) inv)::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from app.active_invoices(q.id) inv)::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
+ where q.kind = 'quote' and q.status = 'issued';
+
+-- Which invoices a quote has, stage by stage.
+create or replace view public.v_quote_invoices with (security_invoker = true) as
+select q.id as quote_id, inv.id, inv.number, inv.part, inv.amount
+  from public.documents q cross join lateral app.active_invoices(q.id) inv
  where q.kind = 'quote' and q.status = 'issued';
 
 -- Every document with what a list needs: client name, a display amount for drafts, derived status.
@@ -139,10 +141,10 @@ select s.last_backup_at,
   from public.settings s
  where s.id;
 
-grant select on public.v_invoice_balances, public.v_quote_status, public.v_documents_recent,
+grant select on public.v_invoice_balances, public.v_quote_status, public.v_quote_invoices, public.v_documents_recent,
   public.v_client_open_balance, public.v_received_monthly, public.v_received_yearly,
   public.v_backup_status to authenticated;
-revoke all on public.v_invoice_balances, public.v_quote_status, public.v_documents_recent,
+revoke all on public.v_invoice_balances, public.v_quote_status, public.v_quote_invoices, public.v_documents_recent,
   public.v_client_open_balance, public.v_received_monthly, public.v_received_yearly,
   public.v_backup_status from anon;
 

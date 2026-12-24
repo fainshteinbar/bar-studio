@@ -70,11 +70,12 @@ export const childDocuments = async (invoiceId) =>
 export const invoiceBalance = async (id) => ok(await sb.from('v_invoice_balances').select('*').eq('id', id).maybeSingle());
 export const quoteStatus = async (id) => ok(await sb.from('v_quote_status').select('*').eq('id', id).maybeSingle());
 
-// The invoices of a quote, in order, each with what is still open.
+// The invoices of a quote: those that count (issued, not cancelled), each with its balance, and the drafts that wait.
 export async function quoteInvoices(id) {
-  const rows = ok(await sb.from('documents').select('id, number, part, amount, status').eq('source_id', id).eq('kind', 'invoice').order('created_at'));
-  // With its balance: a cancelled one does not count.
-  return Promise.all(rows.map(async (r) => ({ ...r, balance: r.status === 'issued' ? await invoiceBalance(r.id) : null })));
+  const [active, drafts] = await Promise.all([
+    sb.from('v_quote_invoices').select('*').eq('quote_id', id).then(ok),
+    sb.from('documents').select('id, number, part, amount, status').eq('source_id', id).eq('kind', 'invoice').eq('status', 'draft').then(ok)]);
+  return { active: await Promise.all(active.map(async (r) => ({ ...r, balance: await invoiceBalance(r.id) }))), drafts };
 }
 
 export const nextVersion = async (id) => ok(await sb.from('documents').select('id, revision, status').eq('replaces_id', id).maybeSingle());
