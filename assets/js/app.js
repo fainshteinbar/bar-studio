@@ -256,6 +256,7 @@
       if (!embed) play();
       // Closing goes one step back in the browser. An old #link left in the address would pull the page to its target.
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      history.scrollRestoration = 'manual'; // the step back on closing must not bring back an older position
       history.pushState({ player: true }, '');
       pushed = true;
       return true;
@@ -285,7 +286,7 @@
     dlg.querySelector('.player-close').addEventListener('click', () => close());
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-    addEventListener('popstate', () => close(true));
+    addEventListener('popstate', () => { close(true); setTimeout(() => { history.scrollRestoration = 'auto'; }); });
   }
 
   // Magnetic CTAs (rule 12): fine pointers only, 0.2x pull, label at half, one overshoot on release.
