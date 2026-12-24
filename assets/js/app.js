@@ -4,11 +4,35 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const EASE_UI = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
+  // One button in the header stops everything that moves by itself, on every page of this visit (WCAG 2.2.2).
+  const html = document.documentElement, motion = document.querySelector('.motion');
+  const still = () => html.classList.contains('still');
+  const setStill = (on) => {
+    html.classList.toggle('still', on); motion.setAttribute('aria-label', on ? motion.dataset.play : motion.dataset.pause);
+    window.reels?.suspend(on); window.alive?.hold(on); dispatchEvent(new CustomEvent('motion', { detail: on }));
+    try { on ? sessionStorage.setItem('still', '1') : sessionStorage.removeItem('still'); } catch {}
+  };
+  if (motion && !reduce && !navigator.connection?.saveData) {
+    motion.hidden = false;
+    motion.addEventListener('click', () => setStill(!still()));
+    let was = false; try { was = !!sessionStorage.getItem('still'); } catch {}
+    if (was) addEventListener('DOMContentLoaded', () => setStill(true));
+  }
+  // The phone's menu: a full screen, held by the browser's own dialog (focus stays inside, Esc closes).
+  const sheet = document.querySelector('.sheet'), menuBtn = document.querySelector('.menu-btn');
+  if (sheet?.showModal && menuBtn) {
+    menuBtn.hidden = false;
+    menuBtn.addEventListener('click', () => { sheet.showModal(); html.classList.add('sheet-open'); });
+    sheet.addEventListener('close', () => html.classList.remove('sheet-open'));
+    sheet.addEventListener('click', (e) => { if (e.target.closest('.sheet-x, nav a, .sheet-rows a')) sheet.close(); });
+    matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches && sheet.open) sheet.close(); });
+  }
+
   // Visit counting: does nothing until a website id is set (i18n/site.json umami_website_id). No personal details are sent.
   const track = (name, data) => window.umami?.track(name, data);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="https://wa.me/"]');
-    if (a) track('whatsapp', { from: a.closest('dialog') ? 'player' : a.closest('section[id], .offer, header')?.id || (a.matches('.wa-float') ? 'float' : a.closest('header') ? 'menu' : 'intro') });
+    if (a) track('whatsapp', { from: a.closest('.sheet') ? 'menu' : a.closest('dialog') ? 'player' : a.closest('section[id], .offer, header')?.id || (a.matches('.wa-float') ? 'float' : a.closest('header') ? 'menu' : a.closest('footer') ? 'footer' : 'intro') });
   });
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); track('reached', { section: e.target.id }); } }), { rootMargin: '-40% 0px -40% 0px' });
@@ -138,8 +162,8 @@
     };
     // After a few films, one quiet offer inside the player: it leads to the three-tap brief.
     const idea = dlg.querySelector('.player-idea'), watched = new Set();
-    idea?.addEventListener('click', () => { track('player_idea'); close(); setTimeout(() => document.getElementById('brief')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 250); });
-    const name = (a) => a.dataset.pitch || a.getAttribute('aria-label') || '';
+    idea?.addEventListener('click', () => { track('player_idea'); close(); setTimeout(() => { const b = document.getElementById('brief'); b?.querySelector('input')?.focus({ preventScroll: true }); b?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 250); });
+    const name = (a) => a.dataset.name || a.dataset.pitch || a.getAttribute('aria-label') || '';
     const load = (a) => {
       const embed = a.dataset.embed;
       dlg.classList.toggle('is-embed', !!embed);
@@ -160,9 +184,11 @@
         vid.poster = a.dataset.poster || '';
         vid.src = a.dataset.full;
       }
-      pitch.textContent = name(a);
-      pitch.lang = a.dataset.lang || '';
-      pitch.dir = a.dataset.lang === 'he' ? 'rtl' : 'ltr';
+      // The film's name, its sentence, and that it was made with AI.
+      const line = (tag, text, lang) => { const x = document.createElement(tag); x.textContent = text; if (lang) { x.lang = lang; x.dir = lang === 'he' ? 'rtl' : 'ltr'; } return x; };
+      const short = a.dataset.name, long = a.dataset.pitch;
+      pitch.replaceChildren(...[short ? line('b', short) : line('b', name(a), a.dataset.lang), short && long && long !== short ? line('span', long, a.dataset.lang) : null, line('small', dlg.dataset.made)].filter(Boolean));
+      dlg.setAttribute('aria-label', name(a)); vid.setAttribute('aria-label', name(a));
       const note = dlg.querySelector('.player-note'); note.textContent = a.dataset.note || ''; note.hidden = !a.dataset.note;
       views.hidden = !a.dataset.views;
       views.querySelector('.ltr').textContent = a.dataset.views || '';
@@ -174,7 +200,7 @@
       if (idea) idea.hidden = !(fresh && [3, 8].includes(watched.size));
       const n = list[at + 1];
       prevB.disabled = at === 0; nextB.disabled = up.hidden = !n;
-      if (n) { up.querySelector('img').src = n.dataset.poster || ''; const b = up.querySelector('b'); b.textContent = name(n); b.dir = n.dataset.lang === 'he' ? 'rtl' : 'ltr'; }
+      if (n) { up.querySelector('img').src = n.dataset.poster || ''; const b = up.querySelector('b'); b.textContent = name(n); b.dir = n.dataset.name ? '' : n.dataset.lang === 'he' ? 'rtl' : 'ltr'; }
     };
     const play = () => { vid.muted = false; vid.play()?.catch(() => { vid.muted = true; vid.play().catch(() => {}); }); };
     const step = (d) => {
@@ -187,7 +213,7 @@
     prevB.addEventListener('click', () => step(-1)); nextB.addEventListener('click', () => step(1)); up.addEventListener('click', () => step(1));
     vid.addEventListener('ended', () => { if (!reduce && !document.fullscreenElement) step(1); });
     vid.addEventListener('playing', () => { const n = list[at + 1]; if (n?.dataset.full && !saveData) { ahead.preload = 'metadata'; ahead.src = n.dataset.full; } });
-    document.addEventListener('keydown', (e) => { if (dlg.open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); } });
+    document.addEventListener('keydown', (e) => { if (dlg.open && e.target !== vid && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); } });
     // One wheel gesture is one film: a trackpad's long tail does not skip further.
     let wheelAt = 0, wheelSum = 0, wheelStep = -1e4;
     dlg.addEventListener('wheel', (e) => {
@@ -218,6 +244,7 @@
       const from = !embed && !reduce && a.querySelector('.row-media, .film img, img')?.getBoundingClientRect();
       if (from?.width) dlg.classList.add('is-morph');
       if (!dlg.open) dlg.showModal();
+      dlg.querySelector('.player-box').focus({ preventScroll: true }); // up and down change the film; on the film itself they are its volume
       if (from?.width) {
         const to = vid.getBoundingClientRect(), mid = (r) => [r.left + r.width / 2, r.top + r.height / 2], [x0, y0] = mid(from), [x1, y1] = mid(to);
         const grow = vid.animate([{ transform: `translate(${x0 - x1}px, ${y0 - y1}px) scale(${from.width / to.width})` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
@@ -237,8 +264,8 @@
       frame?.remove();
       frame = null;
       if (dlg.open) dlg.close();
-      window.reels?.suspend(false);
-      stage?.hold(false); window.dive?.hold(false); window.alive?.hold(false);
+      window.reels?.suspend(still());
+      stage?.hold(false); window.dive?.hold(false); window.alive?.hold(still());
       if (pushed && !fromHistory) history.back();
       pushed = false;
       opener?.focus({ preventScroll: true });
@@ -342,14 +369,16 @@
       label.style.transform = `translate(${lx + 18}px, ${ly + 18}px)`;
       raf = Math.abs(x - lx) + Math.abs(y - ly) > 0.5 ? requestAnimationFrame(tick) : 0;
     };
-    addEventListener('pointermove', (e) => {
-      x = e.clientX; y = e.clientY;
-      const reel = e.target.closest?.('[data-reel]');
-      const on = !!reel && !e.target.closest('.pill') && (!reel.matches('.row-card') || !!e.target.closest('.row-media')) && !document.querySelector('dialog.player[open]') && !document.documentElement.classList.contains('is-dragging');
+    const over = (el) => {
+      const reel = el?.closest?.('[data-reel]');
+      const on = !!reel && !el.closest('.pill') && (!reel.matches('.row-card') || !!el.closest('.row-media')) && !document.querySelector('dialog.player[open]') && !document.documentElement.classList.contains('is-dragging');
       if (on && !label.classList.contains('is-on')) { lx = x; ly = y; }
       label.classList.toggle('is-on', on);
       if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
+    };
+    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; over(e.target); }, { passive: true });
+    // The page can move under a still pointer: the label goes when its film does.
+    addEventListener('scroll', () => { if (label.classList.contains('is-on')) over(document.elementFromPoint(x, y)); }, { passive: true });
     document.addEventListener('pointerleave', () => label.classList.remove('is-on'));
   }
 

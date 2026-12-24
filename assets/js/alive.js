@@ -26,31 +26,42 @@
   const box = document.querySelector('.make');
   if (!box || !('IntersectionObserver' in window)) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-  const steps = [...box.querySelectorAll('.mk-step')], stage = box.querySelector('.mk-stage'), film = box.querySelector('.mk-film'), src = box.querySelector('.mk-src'), pause = box.querySelector('.mk-pause');
+  const steps = [...box.querySelectorAll('.mk-step')], stage = box.querySelector('.mk-stage'), film = box.querySelector('.mk-film'), src = box.querySelector('.mk-src');
   const main = box.querySelector('.mk-main'), tall = box.querySelector('.mk-tall'), g = main.getContext('2d'), gt = tall.getContext('2d');
   const small = document.createElement('canvas'), gs = small.getContext('2d');
-  const LONG = [3000, 3600, 3800, 4000, 3800], GRID = [10, 16, 28, 48, 96, 200];
-  let at = 4, t0 = 0, last = 0, on = false, stopped = calm, raf = 0;
+  // About three seconds a step: the words stay on the page beside the stage, and a chosen step stays for whoever wants longer.
+  const LONG = [2600, 3200, 3000, 3200, 3600], GRID = [10, 16, 28, 48, 96, 200];
+  let at = 4, t0 = 0, last = 0, on = false, stopped = calm, picked = false, begun = false, raf = 0;
   const pic = () => (src.readyState > 1 ? src : film.complete && film.naturalWidth ? film : null);
   const paint = (spent) => {
     const p = pic(); if (!p) return;
     const W = main.width, H = main.height;
-    // The picture sharpens from coarse blocks to the finished shot.
-    const n = at === 2 && !calm ? GRID[Math.floor(spent / 2600 * GRID.length)] : 0;
-    if (n) { small.width = n; small.height = Math.round(n * 9 / 16); gs.drawImage(p, 0, 0, small.width, small.height); g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, W, H); } else { g.imageSmoothingEnabled = true; g.drawImage(p, 0, 0, W, H); }
+    g.globalCompositeOperation = 'source-over';
+    // Brief: coarse moving colour, an idea before it has a shape. Picture: the blocks sharpen into the finished shot.
+    const n = calm ? 0 : at === 0 ? 14 : at === 2 ? GRID[Math.floor(spent / 1500 * GRID.length)] : 0;
+    if (n) { small.width = n; small.height = Math.round(n * 9 / 16); gs.drawImage(p, 0, 0, small.width, small.height); g.imageSmoothingEnabled = at === 0; g.drawImage(small, 0, 0, W, H); } else { g.imageSmoothingEnabled = true; g.drawImage(p, 0, 0, W, H); }
+    // Script: the same running film as a line drawing (the frame minus itself, a hair to the side), drawn from the reading side.
+    if (at === 1 && !calm) {
+      g.globalCompositeOperation = 'difference'; g.drawImage(main, 2, 2); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, 3); g.fillRect(0, 0, 3, H);
+      const k = Math.min(1, spent / 1100), e = 1 - (1 - k) ** 3, rtl = document.dir === 'rtl';
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#07071C'; g.fillRect(rtl ? 0 : W * e, 0, W * (1 - e), H);
+    }
     if (at === 4) { const w = p.videoWidth || p.naturalWidth, h = p.videoHeight || p.naturalHeight, c = h * 9 / 16; gt.drawImage(p, w * 0.36 - c / 2, 0, c, h, 0, 0, tall.width, tall.height); }
   };
-  const go = (i) => { at = i; t0 = performance.now(); box.dataset.step = i; steps.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false')); box.style.setProperty('--long', LONG[i] + 'ms'); paint(0); };
+  const go = (i) => { at = i; t0 = performance.now(); box.dataset.step = i; steps.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false')); box.style.setProperty('--long', LONG[i] + 'ms'); paint(stopped ? 1e4 : 0); };
   const frame = (now) => {
     raf = 0; if (!on) return;
     raf = requestAnimationFrame(frame);
-    if (!stopped && now - t0 > LONG[at]) go((at + 1) % 5);
-    if (now - last > 40 && (at > 1 || !stopped)) { last = now; paint(now - t0); }
+    if (!stopped && !picked && now - t0 > LONG[at]) go((at + 1) % 5);
+    if (now - last > 38 && !stopped) { last = now; paint(now - t0); }
   };
-  const label = () => { box.classList.toggle('is-stopped', stopped); box.classList.toggle('is-paused', stopped); pause.setAttribute('aria-label', stopped ? pause.dataset.play : pause.dataset.pause); };
-  steps.forEach((b, i) => b.addEventListener('click', () => { go(i); if (calm) setTimeout(() => paint(1e4), 50); }));
-  pause.addEventListener('click', () => { stopped = !stopped; t0 = performance.now(); label(); if (!stopped) go(at); });
+  const label = () => { box.classList.toggle('is-stopped', stopped); box.classList.toggle('is-picked', picked); };
+  steps.forEach((b, i) => b.addEventListener('click', () => { picked = true; label(); go(i); // a chosen step stays until the stage is seen again
+    if (calm) setTimeout(() => paint(1e4), 50); }));
+  addEventListener('motion', (e) => { stopped = calm || e.detail; picked = false; label(); go(at); });
   film.addEventListener('load', () => paint(1e4));
-  box.classList.add('is-live'); pause.hidden = !!calm; label(); go(calm ? 4 : 0); if (calm) paint(1e4);
-  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !calm; if (on && !was) { go(stopped ? at : 0); if (!raf) raf = requestAnimationFrame(frame); } }, { threshold: 0.35 }).observe(stage);
+  box.classList.add('is-live'); label(); go(calm ? 4 : 0); if (calm) paint(1e4);
+  // The film is fetched a screen ahead, and the stage is already moving as it enters. Coming back continues where it stopped.
+  if (!calm) new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); if (!src.src) { src.preload = 'auto'; src.src = src.dataset.alive; } }, { rootMargin: '120% 0px' }).observe(stage);
+  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !calm; if (on && !was) { picked = false; label(); go(at === 4 && !begun ? 0 : at); begun = true; if (!raf) raf = requestAnimationFrame(frame); } }, { threshold: 0.05 }).observe(stage);
 })();

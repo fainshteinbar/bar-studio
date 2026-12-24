@@ -8,7 +8,12 @@
     "17958556212232372",
     "18115863469771345"
   ],
-  "captions_en": {},
+  "captions_en": {
+    "18112502065923091": "Anyone who played neighborhood football knows: at 23:00 the city turns off the lights.",
+    "18138334996642102": "A full iced coffee, from Ramat Gan through Yarkon Park to the cliff at sunset.",
+    "18076764263734396": "This is what AI Hebrew looks like. So I built a skill that makes a whole Hebrew font.",
+    "17917075767551252": "You are 12, and you just leveled up."
+  },
   "guide": {
     "_help": "Examples in /guide/, by Reel media ID. Views, posters and videos come from the manifest at build time. hide_views: sector keys whose card shows no view count. og: covers for og-guide-*.jpg.",
     "icecream": "17943051837086700",
@@ -513,7 +518,7 @@
     },
     "18110908592128454": {
       "he": "גם המלצרים",
-      "en": "Also the Waiters"
+      "en": "Even the Waiters"
     },
     "18122753861165934": {
       "he": "דירה על הנייר",

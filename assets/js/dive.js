@@ -36,13 +36,14 @@
     col+=(fract(sin(dot(gl_FragCoord.xy+time,vec2(12.9898,78.233)))*43758.5453)-.5)*.035;
     gl_FragColor=vec4(col,1.); }`;
   const U = {};
-  {
+  const program = () => {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'v'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'v'), 2, gl.FLOAT, false, 0, 0);
     for (const n of ['A', 'B', 'res', 'aSize', 'aC', 'aQ', 'bSize', 'bF', 'm', 'aR', 'aS', 'bS', 't', 'cyan', 'lens', 'time', 'blur']) U[n] = gl.getUniformLocation(pr, n);
     gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
-  }
+  };
+  program();
   const texture = () => {
     const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([7, 7, 28]));
@@ -143,8 +144,8 @@
     gl.uniform2f(U.bSize, ...fb.z); gl.uniform2f(U.bF, ...fb.f);
     gl.uniform1f(U.bS, Math.pow(fa.r * S / Math.max(end, fa.r), 0.55)); gl.uniform1f(U.t, t); gl.uniform1f(U.cyan, 0); gl.uniform1f(U.lens, lens); gl.uniform2f(U.m, mx, my); gl.uniform1f(U.time, calm || paused ? 0 : now / 1000 % 100); gl.uniform1f(U.blur, 0.22 * Math.sin(Math.PI * t));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (a.live || a.warmed) root.classList.add('is-live');
-    const at = t < 0.06 ? i : t > 0.985 ? i + 1 : -1;
+    if (!gl.isContextLost() && (a.live || a.warmed)) root.classList.add('is-live');
+    const at = t < 0.16 ? i : t > 0.93 ? i + 1 : -1;
     if (at !== last) {
       last = at; root.classList.toggle('moving', at < 0); root.classList.toggle('at-wall', at === N); wall.inert = at !== N;
       caps.forEach((c) => { const on = +c.dataset.i === at; c.classList.toggle('on', on); c.inert = !on; });
@@ -152,9 +153,7 @@
     life(at === N && !paused);
     const near = Math.round(cur); dots.forEach((d, j) => d.classList.toggle('on', j === near));
   };
-  const pause = $('.dive-pause');
-  if (save) pause.hidden = true;
-  pause.addEventListener('click', () => { paused = !paused; root.classList.toggle('is-paused', paused); pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); });
+  addEventListener('motion', (e) => { paused = e.detail; }); // the header's button (assets/js/app.js)
   const start = () => { if (!awake || idle) { awake = true; idle = false; requestAnimationFrame(frame); } };
   wall.inert = true; caps.forEach((c) => { c.inert = !c.classList.contains('on'); }); dots[0]?.classList.add('on');
   // The first film is a plain still until the page has settled or the visitor moves: the drawing never delays the load.
@@ -163,6 +162,9 @@
   addEventListener('load', () => setTimeout(wake, 2500));
   new IntersectionObserver(([e]) => { if (e.isIntersecting && awake) start(); }, { rootMargin: '0px 0px -30% 0px' }).observe(root);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && awake) start(); });
+  // A phone short of memory can take the drawing away: the still stands in until it is given back, then everything is rebuilt.
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('is-live'); });
+  cv.addEventListener('webglcontextrestored', () => { program(); FILMS.forEach((s) => { s.tex = texture(); s.live = s.warm = s.warmed = false; }); pic.tex = texture(); if (wallOn) drawWall(); start(); });
   window.dive = { hold(on) { held = on; if (!on && awake) start(); } };
 })();
 
@@ -174,12 +176,12 @@
   if (!dot) return;
   sec.classList.add('closes');
   const close = () => {
-    const r = sec.getBoundingClientRect(), o = pool.parentElement.getBoundingClientRect(), H = o.height, W = o.width;
+    const r = sec.getBoundingClientRect(), held = pool.contains(document.activeElement) && document.activeElement.matches(':focus-visible'), o = pool.parentElement.getBoundingClientRect(), H = o.height, W = o.width;
     if (r.top > H || r.bottom < 0) return;
-    const p = clamp01((-r.top / Math.max(1, r.height - H) - 0.35) / 0.55), b = dot.getBoundingClientRect();
+    const p = held ? 0 : clamp01((-r.top / Math.max(1, r.height - H) - 0.35) / 0.55), b = dot.getBoundingClientRect();
     const x = b.left - o.left + b.width / 2, y = b.top - o.top + b.height / 2, big = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4, e = 1 - Math.pow(1 - p, 3);
-    pool.style.clipPath = p ? `circle(${big + (b.width / 2 - big) * e}px at ${x}px ${y}px)` : ''; pool.classList.toggle('shut', p > 0.06); document.documentElement.classList.toggle('cta-shut', p > 0.06); pool.inert = p > 0.06; mark.parentElement.inert = p <= 0.06;
+    pool.style.clipPath = p ? `circle(${big + (b.width / 2 - big) * e}px at ${x}px ${y}px)` : ''; pool.classList.toggle('shut', p > 0.06); document.documentElement.classList.toggle('cta-shut', p > 0.06); /* never inert: someone on a keyboard still reaches the links, and the pool opens for them */ mark.parentElement.inert = p <= 0.06;
   };
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
-  addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); close();
+  addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); pool.addEventListener('focusin', close); pool.addEventListener('focusout', () => setTimeout(close)); close();
 })();

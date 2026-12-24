@@ -192,7 +192,7 @@ function rowsHtml(t, items) {
     const play = it.embed ? `data-embed="${esc(it.embed)}"` : `data-full="${it.full}"${it.wide ? ' data-wide' : ''}`;
     return `<li class="row-item${place ? ' has-medal' : ''}">` +
       (rank ? `<span class="rank" aria-hidden="true">${rank}</span>` : '') +
-      `<button type="button" class="row-card" aria-label="${esc((name && name !== it.title ? `${name}: ` : '') + it.title + (place ? ` · ${t.rows.medal} ${place}` : ''))}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
+      `<button type="button" class="row-card" aria-label="${esc((name && name !== it.title ? `${name}: ` : '') + it.title + (place ? ` · ${t.rows.medal} ${place}` : '') + (overridesAll.labels?.[it.id]?.[t.lang] ? ` · ${overridesAll.labels[it.id][t.lang]}` : '') + (views ? ` · ${views} ${t.grid.views}` : ''))}" data-reel data-href="${esc(it.href)}" ${play} data-poster="${it.poster}" data-name="${esc(name || '')}" data-pitch="${esc(it.pitch)}" data-lang="${it.pitch_lang}" data-views="${esc(views)}" data-note="${esc(it.note)}">` +
       `<span class="row-media">${it.media}</span>` + (place ? medal(place) : '') +
       `<span class="row-meta" aria-hidden="true">` +
       (name || it.pitch ? `<span class="row-pitch" ${name ? `lang="${t.lang}"` : `lang="${it.pitch_lang}" dir="${it.pitch_dir}"`}>${esc(name || it.pitch)}</span>` : '') +
@@ -205,8 +205,8 @@ function rowsHtml(t, items) {
     rows.map((r) => `<li><a href="#row-${r.key}">${esc(t.rows.chips?.[r.key] || t.rows.titles[r.key] || r.key)}</a></li>`).join('') + '</ul></nav>';
   const unfold = rows.some((r) => r.fold) ? `<button type="button" class="pill pill-ghost unfold" hidden><span class="pill-in">${esc(`${t.rows.unfold}: ${rows.filter((r) => r.fold).map((r) => t.rows.chips?.[r.key] || r.key).join(', ')}`)}</span></button>` : '';
   const sp = overridesAll.spot, film = sp && items.find((x) => x.id === sp.id && x.full);
-  const spot = film ? `<div class="spot" style="--bg:url(${film.lqip})"><div class="spot-film"><button type="button" aria-label="${esc(film.title)}" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}">${film.media}</button></div>` +
-    `<div class="spot-copy"><h2>${esc(sp[t.lang][0])}</h2><p>${esc(sp[t.lang][1])}</p><button type="button" class="pill pill-cream" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}"><span class="pill-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(t.dive.watch)}</span></button></div></div>` : '';
+  const spot = film ? `<div class="spot" style="--bg:url(${film.lqip})"><div class="spot-film"><button type="button" aria-label="${esc(film.title)}" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-name="${esc(film.short)}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}">${film.media}</button></div>` +
+    `<div class="spot-copy"><h2>${esc(sp[t.lang][0])}</h2><p>${esc(sp[t.lang][1])}</p><button type="button" class="pill pill-cream" data-reel data-href="${esc(film.href)}" data-full="${film.full}" data-poster="${film.poster}" data-name="${esc(film.short)}" data-pitch="${esc(film.pitch)}" data-lang="${film.pitch_lang}"><span class="pill-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>${esc(t.dive.watch)}</span></button></div></div>` : '';
   const inTop = new Set((rows.find((r) => r.top)?.items || []).map((x) => x.id));
   // A field opens with a film the visitor has not just seen in the top row; pinned films keep their place, the rest follow by views.
   const order = (r) => {
@@ -222,7 +222,7 @@ function rowsHtml(t, items) {
     const name = t.rows.chips?.[r.key] || title; // the plain name of the field leads; the creative line sits under it
     const tag = r.top ? 'ol' : 'ul';
     return `<section class="row${r.top ? ' row-top' : ''}${r.fold ? ' row-fold' : ''}" id="${id}" data-glow="${esc(r.items[0]?.lqip || '')}" aria-labelledby="${id}-title">` +
-      `<div class="row-head"><div><h2 id="${id}-title" class="row-title">${esc(name)}</h2>${!title.toLowerCase().startsWith(name.toLowerCase()) ? `<p class="row-line">${esc(title)}</p>` : ''}${sub ? `<p class="row-sub">${esc(sub)}</p>` : ''}</div><a class="ul row-want" href="https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(r.top ? t.wa_prefill : t.feed.row_wa.replace('{niche}', name))}" target="_blank" rel="noopener">${esc(t.feed.want)}</a><span class="row-pages" aria-hidden="true"></span></div>` +
+      `<div class="row-head"><div><h2 id="${id}-title" class="row-title">${esc(name)}</h2>${!title.toLowerCase().startsWith(name.toLowerCase()) ? `<p class="row-line">${esc(title)}</p>` : ''}${sub ? `<p class="row-sub">${esc(sub)}</p>` : ''}</div><a class="ul row-want" href="https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(r.top ? t.wa_prefill : t.feed.row_wa.replace('{niche}', name))}" target="_blank" rel="noopener"><span>${esc(t.feed.want)}</span>${WA_ICON}</a><span class="row-pages" aria-hidden="true"></span></div>` +
       `<div class="row-wrap">` +
       `<${tag} class="row-strip" tabindex="0" aria-labelledby="${id}-title"${i === 0 ? ' data-eager' : ''}>${(r.top ? r.items : order(r)).map((it, k) => card(it, r.top ? k + 1 : 0)).join('')}</${tag}>` +
       `<button type="button" class="row-arrow row-prev" aria-label="${esc(`${t.rows.prev}: ${title}`)}" aria-disabled="true">${CHEVRON}</button>` +
@@ -234,18 +234,21 @@ function rowsHtml(t, items) {
 // page: 'home' (/, /en/) or 'guide' (/guide/, /en/guide/). root is the path back to the site root.
 function context(lang, root, base, page = 'home') {
   const t = langs[lang];
-  const guidePage = page === 'guide';
-  const pagePath = guidePage ? `${t.guide.slug}/` : '';
+  const guidePage = page === 'guide', info = t.info[page], inner = guidePage || !!info; // info: the privacy and accessibility pages
+  const slug = guidePage ? t.guide.slug : info?.slug;
+  const pagePath = inner ? `${slug}/` : '';
   const other = lang === 'he' ? 'en' : 'he';
   const loc = lang === 'he' ? 'he-IL' : 'en-US';
   const compact = { format: compactFor(loc) };   // the same formatter the sync uses to decide whether to commit
   const url = (p) => (/^https?:/.test(p) ? p : root + p);
-  const he_home = lang === 'he' ? (guidePage ? '../' : './') : (guidePage ? '../../' : '../');
-  const en_home = lang === 'he' ? (guidePage ? '../en/' : 'en/') : (guidePage ? '../' : './');
+  const he_home = lang === 'he' ? (inner ? '../' : './') : (inner ? '../../' : '../');
+  const en_home = lang === 'he' ? (inner ? '../en/' : 'en/') : (inner ? '../' : './');
   const he_url = he_home;
   const en_url = en_home;
-  const guide_url = guidePage ? './' : `${t.guide.slug}/`;
-  const alt_page = guidePage ? (lang === 'he' ? `../en/${t.guide.slug}/` : `../../${t.guide.slug}/`) : (lang === 'he' ? 'en/' : '../');
+  const home = lang === 'he' ? he_home : en_home;
+  const guide_url = guidePage ? './' : `${home === './' ? '' : home}${t.guide.slug}/`;
+  const alt_page = inner ? (lang === 'he' ? `../en/${slug}/` : `../../${slug}/`) : (lang === 'he' ? 'en/' : '../');
+  const navLinks = [['work', t.nav.work], ['process', t.nav.process], ['about', t.nav.about], ['faq', t.nav.faq]].map(([id, x]) => `<a href="${inner ? home : ''}#${id}">${esc(x)}</a>`).join('');
   const wa_url = `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(guidePage ? t.guide.wa_prefill : t.wa_prefill)}`;
   const mail_url = `mailto:${site.email}?subject=${encodeURIComponent(t.cta.email_subject)}`;
   const ig_url = `https://www.instagram.com/${site.instagram}/`;
@@ -289,6 +292,7 @@ function context(lang, root, base, page = 'home') {
       media,
       lane_name: t.lane_names[it.lane] || it.lane,
       note: overridesAll.labels?.[it.id]?.[lang] || '',
+      short: overridesAll.names?.[it.id]?.[lang] || '', // the film's name; the player shows it above the sentence
       views_fmt: it.views == null ? '' : compact.format(it.views),
       views_html: it.views == null ? '' : `<span class="ltr">${compact.format(it.views)}</span> ${esc(t.grid.views)}`,
       href: it.permalink,
@@ -319,7 +323,7 @@ function context(lang, root, base, page = 'home') {
   });
   // Opening journey (data/overrides.json dive): the scroll goes through a circle in each film into the next (assets/js/dive.js).
   const divePicked = (overridesAll.dive || []).filter((s) => existsSync(`assets/dive/${s.file}.mp4`) && existsSync(`assets/dive/${s.file}.webp`)).map((s) => ({ ...items.find((x) => x.id === s.id), s })).filter((x) => x.id);
-  const dive = (divePicked.length >= 2 ? divePicked : []).map((x, i) => ({ ...x, k: i, on: i === 0, name: x.s[lang][0], line: x.s[lang][1].replace('{views}', x.views_fmt.replace(/\u200f/g, '')) }));
+  const dive = (divePicked.length >= 2 ? divePicked : []).map((x, i) => ({ ...x, k: i, on: i === 0, name: x.s[lang][0], short: x.s[lang][0], line: x.s[lang][1].replace('{views}', x.views_fmt.replace(/\u200f/g, '')) }));
   const dive_json = JSON.stringify(dive.map(({ s }) => ({ v: url(`assets/dive/${s.file}.mp4`), p: url(`assets/dive/${s.file}.webp`), w: s.size[0], h: s.size[1], c: s.circle.slice(0, 2), r: s.circle[2], f: s.focus })));
   // The wall: every film, the most watched first; the films of the journey lead.
   const wall = dive.length ? [...dive, ...[...items].sort((a, b) => (b.views || 0) - (a.views || 0)).filter((x) => !dive.some((d) => d.id === x.id))] : [];
@@ -339,7 +343,7 @@ function context(lang, root, base, page = 'home') {
   const mk = t.process.make, q = t.brief.q;
   t.process.stage = `<img class="mk-film" src="${root}assets/process/film.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><canvas class="mk-main" width="960" height="540"></canvas><canvas class="mk-tall" width="304" height="540"></canvas>` +
     `<div class="mk-brief">${[q[0].options[0], q[1].options[1], q[2].options[1]].map((x, i) => `<span style="--n:${i}"><small>${esc(q[i].label)}</small>${esc(x)}</span>`).join('')}</div>` +
-    `<div class="mk-script"><img src="${root}assets/process/sketch.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"><p>${mk.script.map(([a, b], i) => `<span style="--n:${i}"><b class="ltr">${a}</b><i>${esc(b)}</i></span>`).join('')}</p></div>` +
+    `<div class="mk-script"><p>${mk.script.map(([a, b], i) => `<span style="--n:${i}"><b class="ltr">${a}</b><i>${esc(b)}</i></span>`).join('')}</p></div>` +
     `<div class="mk-edit"><em>${esc(mk.caption)}</em><div class="mk-wave">${Array.from({ length: 56 }, (_, i) => `<i style="--h:${(0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43))).toFixed(2)}"></i>`).join('')}<u></u></div></div>` +
     `<div class="mk-out"><small>${esc(mk.wide)} 16:9</small><small>${esc(mk.tall)} 9:16</small></div>` +
     `<video class="mk-src" data-alive="${root}assets/process/film.mp4" muted loop playsinline preload="none" tabindex="-1"></video>`;
@@ -375,7 +379,7 @@ function context(lang, root, base, page = 'home') {
   const SITE = site.site_url;
   const pageUrl = `${SITE}${lang === 'he' ? '' : 'en/'}${pagePath}`;
   const ogImage = `${SITE}assets/img/og-${guidePage ? 'guide-' : ''}${lang}.jpg`;
-  const meta = guidePage ? t.guide.meta : t.meta;
+  const meta = guidePage ? t.guide.meta : info ? { title: `${info.title} | ${site.brand}`, description: info.description, og_alt: t.meta.og_alt } : t.meta;
   const mediaOrigin = (() => { try { return new URL(manifest.media_base_url || '').origin; } catch { return ''; } })();
   const jsonld = {
     '@context': 'https://schema.org',
@@ -475,6 +479,18 @@ function context(lang, root, base, page = 'home') {
     guide_url,
     guide_css: guidePage ? inlineCss(CSS.guide, root) : '',
     g: guidePage ? guideContext(t, lang, items, compact) : null,
+    motion: `<button type="button" class="motion" hidden aria-label="${esc(t.stage.pause)}" data-play="${esc(t.stage.play)}" data-pause="${esc(t.stage.pause)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p2" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>`,
+    menu: `<button type="button" class="menu-btn" aria-haspopup="dialog" aria-label="${esc(t.a11y.menu)}" hidden><i></i><i></i></button>`,
+    // The phone's menu fills the screen: the four sections in the size of our titles, the fields of work, and one way to talk.
+    sheet: `<dialog class="sheet" aria-label="${esc(t.a11y.menu)}"><div class="sheet-top"><span class="logo">${LOGO}</span><button type="button" class="sheet-x" aria-label="${esc(t.d6.close)}"><i></i><i></i></button></div>` +
+      `<nav class="sheet-nav" aria-label="${esc(t.a11y.nav_label)}">${navLinks}</nav>` +
+      `<ul class="sheet-rows">${[...rows_html.matchAll(/<li><a href="(#row-[^"]+)">(.*?)<\/a><\/li>/g)].map(([, h, x]) => `<li><a href="${inner ? home : ''}${h}">${x}</a></li>`).join('')}</ul>` +
+      `<div class="sheet-talk"><a class="pill pill-cyan pill-xl" href="${esc(wa_url)}" target="_blank" rel="noopener"><span class="pill-in">${WA_ICON}${esc(t.nav.contact)}</span></a><a class="sheet-ig" href="${ig_url}" target="_blank" rel="noopener">Instagram</a></div></dialog>`,
+    footer: `<footer class="foot"><nav class="foot-nav" aria-label="${esc(t.footer.nav)}">${navLinks}<a href="${guide_url}">${esc(t.footer.guide)}</a><a href="${esc(site.shop_url)}" target="_blank" rel="noopener">${esc(t.footer.shop)}<span class="sr-only"> (${esc(t.footer.new_tab)})</span></a></nav>` +
+      `<div class="foot-talk"><a href="${esc(wa_url)}" target="_blank" rel="noopener">WhatsApp</a><a href="${esc(mail_url)}"><bdi dir="ltr">${esc(site.email)}</bdi></a><a href="${ig_url}" target="_blank" rel="noopener">Instagram</a></div>` +
+      `<p class="foot-small"><span>${esc(t.footer.copy)}</span><a href="${home === './' ? '' : home}${t.info.privacy.slug}/">${esc(t.footer.privacy)}</a><a href="${home === './' ? '' : home}${t.info.accessibility.slug}/">${esc(t.footer.access)}</a></p></footer>`,
+    privacy_url: `${home === './' ? '' : home}${t.info.privacy.slug}/`,
+    info: info && { title: info.title, updated: t.info.updated, parts: info.parts.map(([h, p]) => ({ h, p: esc(p).replace('{mail}', `<a href="${esc(mail_url)}"><bdi dir="ltr">${esc(site.email)}</bdi></a>`).replace('{wa}', `<a href="${esc(wa_url)}" target="_blank" rel="noopener">WhatsApp</a>`) })) },
     lang_toggle: `<a class="lang-toggle" href="${alt_page}" hreflang="${other}" lang="${other}">${esc(t.nav.lang_switch)}<span class="sr-only"> · ${esc(t.a11y.lang_switch_label)}</span></a>`,
     wa_float: `<a class="wa-float" href="${esc(wa_url)}" target="_blank" rel="noopener" aria-label="${esc(t.a11y.wa_float)}">${WA_ICON}<span class="wa-float-label">${esc(t.promise)}</span></a>`,
     email_ltr: `<bdi dir="ltr">${esc(site.email)}</bdi>`,
@@ -520,7 +536,17 @@ for (const lang of ['he', 'en']) {
   writeFileSync(join(dir, 'index.html'), quoteMarks(render(guideTpl, context(lang, root, root, 'guide'))));
 }
 
+// Privacy and accessibility, he and en.
+const infoTpl = readFileSync('src/info.html', 'utf8'), INFO = ['privacy', 'accessibility'];
+for (const lang of ['he', 'en']) for (const page of INFO) {
+  const dir = lang === 'he' ? page : join('en', page), root = lang === 'he' ? '../' : '../../';
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), quoteMarks(render(infoTpl, context(lang, root, root, page))));
+}
+
 const SITE = site.site_url;
+// A wrong address: GitHub Pages serves this page from any depth, so its links are absolute.
+writeFileSync('404.html', quoteMarks(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404 | ${site.brand}</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;background:#07071C;color:#F4F0E8;font:600 20px/1.5 system-ui,sans-serif}p{margin:0}a{display:inline-block;padding:14px 26px;border-radius:99px;background:#00C2FF;color:#07071C;text-decoration:none}a:hover{background:#F4F0E8}a:focus-visible{outline:3px solid #F4F0E8;outline-offset:3px}svg{width:180px}</style></head><body><svg viewBox="${LOGO_VIEWBOX}" role="img" aria-label="${site.brand}">${LOGO_PATHS}</svg><p>${langs.he.footer.missing}</p><a href="${SITE}">${langs.he.footer.back}</a><p lang="en" dir="ltr">${langs.en.footer.missing}</p><a lang="en" href="${SITE}en/">${langs.en.footer.back}</a></body></html>\n`));
 const today = new Date().toISOString().slice(0, 10);
 const alt = `<xhtml:link rel="alternate" hreflang="he" href="${SITE}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}en/"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>`;
 const altGuide = `<xhtml:link rel="alternate" hreflang="he" href="${SITE}${langs.he.guide.slug}/"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}en/${langs.en.guide.slug}/"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${langs.he.guide.slug}/"/>`;
@@ -530,6 +556,7 @@ writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${SITE}en/</loc><lastmod>${today}</lastmod>${alt}</url>
   <url><loc>${SITE}${langs.he.guide.slug}/</loc><lastmod>${today}</lastmod>${altGuide}</url>
   <url><loc>${SITE}en/${langs.en.guide.slug}/</loc><lastmod>${today}</lastmod>${altGuide}</url>
+${INFO.flatMap((p) => [`${SITE}${p}/`, `${SITE}en/${p}/`]).map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);

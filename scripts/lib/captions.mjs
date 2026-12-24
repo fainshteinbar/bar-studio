@@ -13,9 +13,12 @@ export function captionLines(caption) {
     .filter(Boolean);
 }
 
+// Cut between words, never inside one.
+const cut = (s, n) => (s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '').replace(/[,;:–-]+$/, '') + '…');
+
 export const pitchOf = (caption) => {
   const lines = captionLines(caption);
-  return { pitch: (lines[0] || '').slice(0, 90), more: lines.slice(1, 3).join(' ').slice(0, 160) };
+  return { pitch: cut(lines[0] || '', 90), more: cut(lines.slice(1, 3).join(' '), 160) };
 };
 
 export const isHebrew = (s) => /[֐-׿]/.test(s || '');

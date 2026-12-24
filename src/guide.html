@@ -19,9 +19,11 @@
     <a class="ul" href="{{home_url}}#process">{{t.nav.process}}</a>
     <a class="ul" href="{{home_url}}#about">{{t.nav.about}}</a>
   </nav>
-  {{{lang_toggle}}}
+  {{{motion}}}{{{lang_toggle}}}
   <a class="pill pill-cyan nav-cta" href="{{wa_url}}" target="_blank" rel="noopener" data-magnetic><span class="pill-in">{{{wa_icon}}}{{t.nav.contact}}</span></a>
+  {{{menu}}}
 </header>
+{{{sheet}}}
 
 <main id="main" class="guide">
   <section class="g-hero" aria-labelledby="g-title">
@@ -105,6 +107,7 @@
       <p class="eyebrow">{{g.t.tool.eyebrow}}</p>
       <h2 id="g-tool-title" class="g-tool-title">{{g.t.tool.title}}</h2>
       <p class="g-tool-sub">{{g.t.tool.sub}}</p>
+      <p class="g-tool-ad">{{g.t.tool.ad}}</p>
       <a class="pill pill-cyan" href="https://app.kolbo.ai/?via=barfainshtein" target="_blank" rel="noopener sponsored"><span class="pill-in">{{g.t.tool.link}}</span></a>
       <p class="g-tool-note">{{g.t.tool.note}}</p>
     </aside>
@@ -112,14 +115,10 @@
   </section>
 </main>
 
-<footer class="foot">
-  <a class="logo logo-foot" href="{{home_url}}" aria-label="{{t.a11y.logo_home}}">{{{logo}}}</a>
-  <span>{{t.footer.line}}</span>
-  <span>{{t.footer.copy}}</span>
-</footer>
+{{{footer}}}
 
-<dialog class="player" aria-label="{{t.d6.player_label}}" data-wa="https://wa.me/{{site.whatsapp_number}}?text=" data-wa-text="{{t.feed.wa}}">
-  <div class="player-box">
+<dialog class="player" aria-label="{{t.d6.player_label}}" data-wa="https://wa.me/{{site.whatsapp_number}}?text=" data-wa-text="{{t.feed.wa}}" data-made="{{t.d6.made}}">
+  <div class="player-box" tabindex="-1">
     <video class="player-video" controls playsinline preload="none"></video>
     <div class="player-meta">
       <p class="player-pitch" aria-live="polite"></p>

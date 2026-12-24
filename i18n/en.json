@@ -14,7 +14,8 @@
     "nav_label": "Main navigation",
     "hero_video": "Clips from Bar's AI videos",
     "play": "Play video",
-    "logo_home": "bfain.studio, home"
+    "logo_home": "bfain.studio, home",
+    "menu": "Menu"
   },
   "nav": {
     "work": "Work",
@@ -97,14 +98,14 @@
       "events": "Weddings, birthdays, shows and productions",
       "pov": "Bible scenes, anime, games and personal stories",
       "ai": "Tools, skills and behind the scenes",
-      "contests": "Films made for a real brief and a short deadline"
+      "contests": "Films made for a real brief on a short deadline"
     },
     "chips_label": "Jump to a field",
     "unfold": "More fields",
     "chips": {
       "top": "Most watched",
       "ads": "Ads",
-      "sport": "Sport",
+      "sport": "Sports",
       "comedy": "Comedy",
       "food": "Food",
       "realestate": "Real estate",
@@ -199,7 +200,13 @@
     "copy": "© 2026 bfain.studio · Bar Fainshtein",
     "line": "AI video for brands · Israel and worldwide",
     "shop": "Prompt packs shop",
-    "new_tab": "opens in a new tab"
+    "new_tab": "opens in a new tab",
+    "privacy": "Privacy",
+    "access": "Accessibility",
+    "nav": "Links",
+    "guide": "The free guide",
+    "missing": "This page does not exist.",
+    "back": "To the films"
   },
   "d1": {
     "live": "On air",
@@ -227,12 +234,12 @@
     "studio": "AI video studio"
   },
   "d6": {
-    "credit": "Bar Fainshtein · Creative director · AI video",
+    "credit": "Bar Fainshtein · AI videos for real estate, restaurants and brands",
     "live": "Live from Instagram",
     "reels_word": "Reels",
     "views_word": "views",
     "proof_views": "total views",
-    "proof_reels": "Reels live",
+    "proof_reels": "Reels on Instagram",
     "proof_top": "views on one Reel",
     "proof_note": "Numbers update automatically from Instagram",
     "featured_eyebrow": "Most watched",
@@ -251,7 +258,8 @@
     "process_eyebrow": "Process",
     "cta_eyebrow": "Let's talk",
     "updated": "Updated",
-    "player_label": "Reel player"
+    "player_label": "Reel player",
+    "made": "Made with AI"
   },
   "guide": {
     "slug": "guide",
@@ -334,11 +342,12 @@
     "wa_prefill": "Hi Bar, I read the guide and I'd like to hear which AI video would fit my business.",
     "back_home": "All the work",
     "tool": {
-      "eyebrow": "The tool I work with",
-      "title": "I make the videos here in Kolbo AI",
+      "eyebrow": "A tool I work with",
+      "title": "Kolbo AI, one of the tools I create with",
       "sub": "Sign up through the link and get 30% off your first three months. The code BARFAIN30 is applied automatically, or enter it on the payment page.",
       "link": "Open Kolbo",
-      "note": "First purchase only, not on annual plans."
+      "note": "First purchase only, not on annual plans.",
+      "ad": "Ad · Affiliate link: if you sign up through it, I may be paid."
     }
   },
   "faq": {
@@ -367,8 +376,8 @@
   },
   "stage": {
     "label": "Opening films",
-    "pause": "Pause the films",
-    "play": "Play the films"
+    "pause": "Stop motion on this site",
+    "play": "Play motion on this site"
   },
   "dive": {
     "label": "A journey through the films",
@@ -377,7 +386,8 @@
     "scroll": "Scroll in",
     "wall": "{n} films.",
     "wall2": "Pick a world.",
-    "wall_label": "All films"
+    "wall_label": "All films",
+    "all": "All films by field"
   },
   "feed": {
     "next": "Next film",
@@ -447,6 +457,60 @@
         ]
       }
     ],
-    "row": "An idea for your project? Three taps"
+    "row": "An idea for your project? Three taps",
+    "privacy": "Your details reach me only if you send them."
+  },
+  "info": {
+    "updated": "Updated: December 24, 2026",
+    "privacy": {
+      "slug": "privacy",
+      "title": "Privacy",
+      "description": "What information reaches me through this site and what I do with it.",
+      "parts": [
+        [
+          "Who runs this site",
+          "Bar Fainshtein. For any privacy question: {mail}."
+        ],
+        [
+          "When you write to me",
+          "I receive your phone number or email and what you wrote. I use it to reply, prepare a quote and do the work. You have no legal duty to give details, but without them I cannot get back to you. Messages pass through WhatsApp or Gmail."
+        ],
+        [
+          "The three questions",
+          "Your choices only write the message. Nothing is sent or stored by the site until you send it yourself."
+        ],
+        [
+          "Counting visits",
+          "The site counts visits with Umami, without cookies: pages and films opened, WhatsApp clicks, device type, language and approximate location."
+        ],
+        [
+          "Outside services",
+          "Fonts come from Adobe Fonts and the site is hosted on GitHub, so both receive your IP address. One film is shown through Instagram, and only if you open it Instagram may store cookies."
+        ],
+        [
+          "Your rights",
+          "You can ask to see or correct the information I hold about you, at the email above."
+        ]
+      ]
+    },
+    "accessibility": {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "description": "What was done so everyone can use this site, and how to reach me if something does not work.",
+      "parts": [
+        [
+          "What was done",
+          "You can move through the site and play the films with a keyboard. One button at the top stops the motion on the site, and visitors whose device asks for less motion get still pictures. Buttons and films have names for screen readers."
+        ],
+        [
+          "What is not perfect yet",
+          "Not every film has full captions, and there is no audio description yet. The site was tested with automatic tools and a keyboard, not by a certified accessibility expert."
+        ],
+        [
+          "Found a problem?",
+          "Write to {mail} or on {wa}, and I will send you the information in a way that works for you."
+        ]
+      ]
+    }
   }
 }

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Privacy and accessibility. Built by scripts/build.mjs; the words are in i18n (info). -->
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+{{{head}}}
+{{{typekit}}}
+{{{site_css}}}
+</head>
+<body>
+{{{skip}}}
+{{{logo_defs}}}
+<header class="nav">
+  <a class="logo" href="{{home_url}}" aria-label="{{t.a11y.logo_home}}">{{{logo_live}}}</a>
+  {{{lang_toggle}}}
+  <a class="pill pill-cyan nav-cta" href="{{wa_url}}" target="_blank" rel="noopener"><span class="pill-in">{{{wa_icon}}}{{t.nav.contact}}</span></a>
+  {{{menu}}}
+</header>
+{{{sheet}}}
+<main id="main" class="info">
+  <h1 class="title">{{info.title}}</h1>
+  {{#each info.parts}}<h2>{{it.h}}</h2><p>{{{it.p}}}</p>
+  {{/each}}
+  <p class="info-date">{{info.updated}}</p>
+</main>
+{{{footer}}}
+{{{analytics}}}<script src="{{root}}assets/js/app.js" defer></script>
+</body>
+</html>
