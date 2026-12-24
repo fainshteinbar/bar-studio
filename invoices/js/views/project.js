@@ -1,6 +1,6 @@
 // One project: client, description, total, currency, payment terms; its documents.
 import { getProject, saveProject, deleteProject, listClients, listDocuments } from '../api.js';
-import { e, options, CURRENCIES, toast, explainError, withBusy, confirmDialog, guard, parseAmount, empty } from '../ui.js';
+import { fieldError, e, options, CURRENCIES, toast, explainError, withBusy, confirmDialog, guard, parseAmount, empty } from '../ui.js';
 import { docRows } from './documents.js';
 
 export default async function (el, [id], query) {
@@ -49,8 +49,8 @@ export default async function (el, [id], query) {
     ev.preventDefault();
     const description = form.description.value.trim();
     const total = parseAmount(form.total.value);
-    if (!description) { toast('חסר תיאור.', { error: true }); return; }
-    if (Number.isNaN(total) || (total !== null && total < 0)) { toast('הסכום לא תקין.', { error: true }); return; }
+    if (!description) { fieldError(form.description, 'חסר תיאור.'); return; }
+    if (Number.isNaN(total) || (total !== null && total < 0)) { fieldError(form.total, 'הסכום לא תקין.'); return; }
     withBusy(el.querySelector('#save'), 'שומר', async () => {
       try {
         const saved = await saveProject({ id: isNew ? undefined : id, client_id: form.client_id.value, description, total,

@@ -54,8 +54,10 @@ export function toast(message, { error = false } = {}) {
     toastRoot.className = 'toasts';
     toastRoot.setAttribute('aria-live', 'polite');
     toastRoot.popover = 'manual';
-    document.body.append(toastRoot);
   }
+  // An open dialog hides the rest of the page from screen readers, so the message lives inside it.
+  const home = [...document.querySelectorAll('dialog[open]')].at(-1) || document.body;
+  if (toastRoot.parentNode !== home) home.append(toastRoot);
   // The top layer again, so a message is never hidden behind an open dialog.
   try { if (toastRoot.matches(':popover-open')) toastRoot.hidePopover(); toastRoot.showPopover(); } catch { /* older browser: it stays on the page */ }
   const t = document.createElement('div');
@@ -66,6 +68,28 @@ export function toast(message, { error = false } = {}) {
   while (toastRoot.children.length > 2) toastRoot.firstElementChild.remove();   // at most two at a time
   setTimeout(() => t.classList.add('is-out'), error ? 6000 : 3200);
   setTimeout(() => t.remove(), error ? 6600 : 3800);
+}
+
+// What is wrong, next to the field, read with the field, until it is changed. In a dialog the text has its own line (box).
+let fieldNo = 0;
+export function fieldError(field, text, box) {
+  let p = box || field.closest('.field')?.querySelector('.field-err');
+  if (!p) {
+    p = document.createElement('p');
+    p.className = 'field-err';
+    p.setAttribute('role', 'alert');
+    (field.closest('.field') || field.parentNode).append(p);
+  }
+  p.id ||= `field-err-${fieldNo += 1}`;
+  p.hidden = false;
+  p.textContent = text;
+  const ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+  if (!ids.includes(p.id)) field.setAttribute('aria-describedby', [...ids, p.id].join(' '));
+  field.setAttribute('aria-invalid', 'true');
+  field.focus();
+  const clear = () => { p.hidden = true; field.removeAttribute('aria-invalid'); field.removeEventListener('input', clear); field.removeEventListener('change', clear); };
+  field.addEventListener('input', clear);
+  field.addEventListener('change', clear);
 }
 
 // ---- Errors from Supabase / Postgres, explained in Hebrew ----
@@ -155,7 +179,9 @@ export function openDialog({ title, body, actions = [], wide = false, focus = tr
       ev.preventDefault();
       dlg.querySelector('.dialog-actions .pill-cyan')?.click();
     });
-    dlg.addEventListener('close', () => { setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
+    dlg.addEventListener('close', () => {
+      if (toastRoot && dlg.contains(toastRoot)) { document.body.append(toastRoot); try { toastRoot.showPopover(); } catch { /* stays on the page */ } }
+      setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
     dlg.showModal();
     if (focus) dlg.querySelector('input, select, textarea')?.focus();
   });

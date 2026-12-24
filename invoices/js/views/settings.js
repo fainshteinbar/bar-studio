@@ -1,7 +1,7 @@
 // Settings: supplier details, the optional identifier, every legal text, defaults. No code changes needed.
 import { getSettings, saveSettings } from '../api.js';
 import { logout } from '../app.js';
-import { e, d, options, CURRENCIES, toast, explainError, withBusy, guard } from '../ui.js';
+import { fieldError, e, d, options, CURRENCIES, toast, explainError, withBusy, guard } from '../ui.js';
 
 const HE = { dir: 'rtl', lang: 'he' };
 
@@ -76,10 +76,10 @@ export default async function (el) {
     const f = new FormData(form);
     const due = Number(f.get('default_due_days'));
     const valid = Number(f.get('default_quote_valid_days'));
-    if (!Number.isInteger(due) || due < 0 || due > 365 || !Number.isInteger(valid) || valid < 0 || valid > 365) {
-      toast('מספר הימים חייב להיות מספר שלם בין 0 ל-365.', { error: true }); return;
+    if (!String(f.get('supplier_name')).trim()) { fieldError(form.supplier_name, 'חסר השם שלך באנגלית.'); return; }
+    for (const [days, at] of [[due, form.default_due_days], [valid, form.default_quote_valid_days]]) {
+      if (!at.value.trim() || !Number.isInteger(days) || days < 0 || days > 365) { fieldError(at, 'צריך מספר שלם בין 0 ל־365.'); return; }
     }
-    if (!String(f.get('supplier_name')).trim()) { toast('חסר שם הספק.', { error: true }); return; }
     const patch = { show_identifier: form.show_identifier.checked, default_currency: f.get('default_currency'), default_due_days: due, default_quote_valid_days: valid };
     for (const k of ['supplier_name_he', 'supplier_address_he', 'footer_text_he', 'payment_terms_text_he', 'quote_terms_text_he', 'supplier_name', 'trading_as', 'supplier_address', 'supplier_email', 'supplier_phone', 'identifier_label', 'identifier_value',
       'footer_text', 'payment_terms_text', 'quote_terms_text', 'notes_default_he', 'notes_default_en', 'payment_details_he', 'payment_details_en']) {

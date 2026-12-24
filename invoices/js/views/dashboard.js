@@ -32,6 +32,7 @@ export default async function (el) {
     months.push(`${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-01`);
   }
   const currencies = [...new Set(data.monthly.map((r) => r.currency))];
+  const short = (v) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(v);
   const max = Math.max(1, ...data.monthly.map((r) => Number(r.received)));
   const chart = currencies.length ? currencies.map((cur) => `
     <div class="bars" role="list" aria-label="התקבל לפי חודש, ${e(cur)}">
@@ -39,7 +40,7 @@ export default async function (el) {
         const r = data.monthly.find((x) => x.month === mo && x.currency === cur);
         const v = r ? Number(r.received) : 0;
         const label = `${MONTHS[Number(mo.slice(5, 7)) - 1]} ${mo.slice(0, 4)}`;
-        return `<div class="bar" role="listitem" title="${e(label)}"><span class="bar-fill${v ? '' : ' is-zero'}" style="--h:${(v / max) * 100}%"></span>
+        return `<div class="bar" role="listitem" title="${e(label)}">${v ? `<span class="bar-value" aria-hidden="true">${short(v)}</span>` : ''}<span class="bar-fill${v ? '' : ' is-zero'}" style="--p:${(v / max).toFixed(3)}"></span>
           <span class="bar-label">${e(MONTHS[Number(mo.slice(5, 7)) - 1].slice(0, 3))}</span>
           <span class="sr-only">${e(label)}: ${v}</span></div>`;
       }).join('')}
@@ -90,6 +91,7 @@ export default async function (el) {
       await downloadFullBackup();
       toast('הגיבוי ירד למחשב. שמור אותו בדרייב.');
       el.querySelector('.banner')?.remove();
+      el.querySelector('h1').focus({ preventScroll: true });
     } catch (err) { toast(explainError(err), { error: true }); }
   }));
 }

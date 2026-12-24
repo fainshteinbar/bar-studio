@@ -11,7 +11,7 @@ export async function sendDialog(doc, { purpose = 'send', balance, status, clien
   const text = () => (texts[tone] ??= messageText(doc, { purpose, tone, balance, status }));
   const email = client?.email || doc.snapshot?.client?.email || '';
   const phone = waNumber(client?.phone);
-  const edit = `<a href="#/clients/${e(doc.client_id)}" data-close>להוסיף</a>`;
+  const edit = `<a href="#/clients/${e(doc.client_id)}?field=${phone ? 'email' : 'phone'}&then=${e(doc.id)}" data-close>להוסיף</a>`;
   const missing = [!phone && 'טלפון', !email && 'אימייל'].filter(Boolean).join(' ו');
   const dir = doc.lang === 'en' ? 'ltr' : 'rtl';
 

@@ -1,6 +1,6 @@
 // Saved services and prices, and the picker the editor opens.
 import * as api from '../api.js';
-import { e, m, n, options, CURRENCIES, openDialog, confirmDialog, parseAmount, toast, explainError, withBusy, empty } from '../ui.js';
+import { e, m, n, options, CURRENCIES, openDialog, confirmDialog, parseAmount, toast, fieldError, explainError, withBusy, empty } from '../ui.js';
 
 export const serviceName = (s, lang = 'he') => (lang === 'en' ? s.name_en || s.name_he : s.name_he || s.name_en) || '';
 
@@ -21,7 +21,7 @@ export function serviceDialog(s = {}, currency = 'ILS') {
       } } : { label: 'ביטול', kind: 'ghost', value: '' },
       { label: 'שמירה', kind: 'primary', onClick: (dlg, btn) => withBusy(btn, 'שומר', async () => {
         const box = dlg.querySelector('.dialog-error');
-        const fail = (t, at) => { box.hidden = false; box.textContent = t; dlg.querySelector(at)?.focus(); return undefined; };
+        const fail = (t, at) => { if (at) fieldError(dlg.querySelector(at), t, box); else { box.hidden = false; box.textContent = t; } return undefined; };
         const row = { id: s.id, name_he: dlg.querySelector('#sv-he').value.trim(), name_en: dlg.querySelector('#sv-en').value.trim(),
           unit_price: parseAmount(dlg.querySelector('#sv-price').value), currency: dlg.querySelector('#sv-cur').value };
         if (!row.name_he && !row.name_en) return fail('חסר שם לשירות.', '#sv-he');
@@ -52,13 +52,14 @@ export async function pickService({ services, lang, currency, lines }) {
     const p = ev.target.closest('[data-pick]');
     if (p) { picked = services.find((s) => s.id === p.dataset.pick); dlg.close(); return; }
     const k = ev.target.closest('[data-keep]');
-    if (!k || k.disabled) return;
+    if (!k || k.getAttribute('aria-disabled') === 'true') return;
     const l = fresh[Number(k.dataset.keep)];
-    k.disabled = true;
+    k.setAttribute('aria-disabled', 'true');
     try {
       services.push(await api.saveService({ name_he: l.description_he.trim(), name_en: l.description_en.trim(), unit_price: l.unit_price, currency }));
       k.textContent = 'נשמר';
-    } catch (err) { k.disabled = false; toast(explainError(err), { error: true }); }
+      toast('השירות נשמר.');
+    } catch (err) { k.removeAttribute('aria-disabled'); toast(explainError(err), { error: true }); }
   });
   await done;
   return picked;
@@ -71,8 +72,8 @@ export default async function (el) {
       <header class="page-head"><p class="eyebrow"><a href="#/settings">הגדרות</a></p><h1 class="display page-title">שירותים ומחירים</h1>
         <p class="page-sub">בוחרים שירות בזמן כתיבת הצעה או חשבון, והתיאור והמחיר מתמלאים לבד.</p>
         <div class="page-actions"><button class="pill pill-cyan" type="button" id="add">שירות חדש</button></div></header>
-      ${services.length ? `<ul class="rows picks">${services.map((s) => `<li><button type="button" class="row" data-id="${e(s.id)}" aria-label="עריכת ${e(serviceName(s))}">
-        <span class="row-main"><span class="row-title" dir="auto">${e(serviceName(s))}</span>${s.name_he && !s.name_en ? '<span class="row-sub">בלי שם באנגלית</span>' : ''}</span><span class="row-end">${m(s.unit_price, s.currency)}</span></button></li>`).join('')}</ul>
+      ${services.length ? `<ul class="rows picks">${services.map((s) => `<li><button type="button" class="row" data-id="${e(s.id)}">
+        <span class="row-main"><span class="sr-only">עריכת </span><span class="row-title" dir="auto">${e(serviceName(s))}</span>${s.name_he && !s.name_en ? '<span class="row-sub">בלי שם באנגלית</span>' : ''}</span><span class="row-end">${m(s.unit_price, s.currency)}</span></button></li>`).join('')}</ul>
         <p class="hint">שינוי מחיר כאן לא משנה מסמכים שכבר נכתבו.</p>`
       : empty('עוד אין שירותים שמורים', 'אפשר להוסיף כאן, או לשמור שורה מתוך מסמך.')}
     </div>`;

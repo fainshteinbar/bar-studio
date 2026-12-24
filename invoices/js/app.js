@@ -11,8 +11,9 @@ const logos = (cls = 'login-logo') => `
   <img class="${cls} logo-on-dark" src="assets/img/bfain-logo-dark-bg.svg" alt="" width="70" height="34">`;
 
 // ---------------- Sign-in ----------------
-function loginView({ error = '', sentTo = '' } = {}) {
-  root.innerHTML = `<section class="login" aria-labelledby="login-title">
+function loginView({ error = '', sentTo = '', email = OWNER_EMAIL, moved = false } = {}) {
+  document.title = 'כניסה · bfain.studio';
+  root.innerHTML = `<main class="login" aria-labelledby="login-title">
     <div class="login-card">
       ${logos()}
       <p class="eyebrow">מסמכים · bfain.studio</p>
@@ -25,18 +26,21 @@ function loginView({ error = '', sentTo = '' } = {}) {
           <button class="linklike" type="button" id="resend" disabled>שליחה חוזרת בעוד <bdi id="countdown">${RESEND_SECONDS}</bdi> שניות</button>
         </div>` : `
         <p class="lead">נשלח לינק כניסה לכתובת שלך. פתח אותו באותו דפדפן.</p>
-        ${error ? `<div class="notice is-error" role="alert">${e(error)}</div>` : ''}
+        ${error ? `<div class="notice is-error" role="alert" id="login-err">${e(error)}</div>` : ''}
         <form id="login-form" novalidate>
           <div class="field">
             <label for="email">אימייל</label>
-            <input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required value="${e(OWNER_EMAIL)}">
+            <input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required${moved && error ? ' aria-invalid="true" aria-describedby="login-err"' : ''} value="${e(email)}">
           </div>
           <button class="pill pill-cyan" type="submit" id="send">שליחת לינק כניסה</button>
         </form>`}
     </div>
-  </section>`;
+  </main>`;
 
   if (sentTo) {
+    const sent = root.querySelector('.sent .notice');
+    sent.tabIndex = -1;
+    sent.focus();
     const btn = document.getElementById('resend');
     const count = document.getElementById('countdown');
     let left = RESEND_SECONDS;
@@ -47,11 +51,12 @@ function loginView({ error = '', sentTo = '' } = {}) {
       btn.disabled = false;
       btn.textContent = 'לא הגיע? שליחה חוזרת';
     }, 1000);
-    btn.addEventListener('click', () => { clearInterval(timer); loginView(); });
+    btn.addEventListener('click', () => { clearInterval(timer); loginView({ moved: true, email: sentTo }); });
     return;
   }
 
   const form = document.getElementById('login-form');
+  if (moved) form.email.focus();
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const btn = document.getElementById('send');
@@ -61,7 +66,7 @@ function loginView({ error = '', sentTo = '' } = {}) {
     const email = form.email.value;
     const res = await sendLink(email);
     if (res.ok) loginView({ sentTo: email.trim().toLowerCase() });
-    else loginView({ error: res.message });
+    else loginView({ error: res.message, email, moved: true });
   });
 }
 
@@ -111,15 +116,19 @@ const ROUTES = [
 let cleanup = null;
 let currentHash = '';
 let renderToken = 0;
+const places = new Map();   // how far each visited page was scrolled, by its entry in the browser's history
+let entry = 0;
+let entries = 0;
 
 function shell() {
   root.innerHTML = `<div class="layout">
     <header class="topbar">
-      <a class="brand" href="#/" aria-label="ראשי · bfain.studio">${logos('brand-logo')}<span class="brand-name">מסמכים</span></a>
+      <a class="brand" href="#/" aria-label="bfain.studio מסמכים, ראשי">${logos('brand-logo')}<span class="brand-name">מסמכים</span></a>
       ${devChip()}
       <nav class="mainnav" aria-label="ניווט ראשי">${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav>
       <a class="pill pill-cyan pill-sm topbar-new" href="#/new"><span aria-hidden="true">+</span> מסמך חדש</a>
     </header>
+    <div class="waiting" role="status" aria-label="טוען"></div>
     <main id="view" class="view" tabindex="-1"></main>
     <nav class="tabbar" aria-label="ניווט">${NAV.map(([href, label, ic]) => `<a href="${href}">${icon(ic)}<span>${label}</span></a>`).join('')}</nav>
   </div>`;
@@ -134,16 +143,22 @@ function markNav(hash) {
 
 async function route() {
   const full = location.hash || '#/';
+  if (entry) places.set(entry, scrollY);
   if (guard.dirty && full !== currentHash) {
     if (guard.flush && await guard.flush()) guard.dirty = false;   // the draft editor saves by itself
     else if (guard.kept) { guard.dirty = false; toast('השינויים נשמרו במכשיר הזה ויחכו בטיוטה.'); }
     else if (!window.confirm('יש שינויים שלא נשמרו. לעזוב בלי לשמור?')) {
-      history.replaceState(null, '', currentHash);
+      history.replaceState({ entry }, '', currentHash);
       return;
     }
     guard.dirty = false;
   }
+  const again = full === currentHash;
   currentHash = full;
+  const visited = history.state?.entry;            // set: "back" or "forward" to a page that was open before
+  const place = visited && !again ? places.get(visited) || 0 : 0;
+  entry = visited || (entries += 1);
+  if (!visited) history.replaceState({ entry }, '');
   document.querySelectorAll('dialog[open]').forEach((x) => x.close());   // "back" on a phone leaves no window behind
   const [hash, qs] = full.split('?');
   const query = new URLSearchParams(qs || '');
@@ -152,38 +167,45 @@ async function route() {
   if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
   markNav(hash);
   const token = ++renderToken;
-  if (!match) { view.inert = false; view.innerHTML = '<div class="page"><p class="muted">הדף לא נמצא.</p><a class="linklike" href="#/">לדף הראשי</a></div>'; return; }
-  // The old page stays (untouchable) until the new one is ready; the loader shows only when that takes a while.
-  const old = view.firstElementChild;
-  const waiting = () => { view.innerHTML = '<div class="page"><div class="loading" aria-label="טוען"></div></div>'; };
+  if (!match) { view.inert = false; view.innerHTML = '<div class="page"><h1 class="display page-title" tabindex="-1">הדף לא נמצא</h1><a class="linklike" href="#/">לדף הראשי</a></div>'; document.title = 'הדף לא נמצא · bfain.studio'; view.querySelector('h1').focus(); return; }
+  // The old page stays (untouchable) until the new one is ready. A thin bar shows only when that takes a while.
   view.inert = true;
-  const slow = old ? setTimeout(() => { if (token === renderToken && view.firstElementChild === old) waiting(); }, 200) : waiting();
-  const ready = () => { clearTimeout(slow); if (token === renderToken) view.inert = false; };
+  const slow = setTimeout(() => root.querySelector('.layout')?.classList.add('is-waiting'), view.firstElementChild ? 400 : 0);
+  const ready = () => { clearTimeout(slow); if (token === renderToken) root.querySelector('.layout')?.classList.remove('is-waiting'); };
+  // Each page writes into its own element, which takes the old one's place with its first write.
+  // A page that arrives after the person moved on writes into an element nobody sees.
+  const next = view.cloneNode(false);
+  next.inert = false;
+  const show = () => { if (token === renderToken && !next.isConnected) { view.replaceWith(next); ready(); } };
+  Object.defineProperty(next, 'innerHTML', { configurable: true, set(html) { delete next.innerHTML; show(); next.innerHTML = html; } });
   try {
     const mod = await match[1]();
     if (token !== renderToken) return;
     const params = hash.match(match[0]).slice(1);
-    const result = await mod.default(view, params, query);
-    ready();
+    const result = await mod.default(next, params, query);
     if (token !== renderToken) { if (typeof result === 'function') result(); return; }
+    show();
     cleanup = typeof result === 'function' ? result : null;
-    const h1 = view.querySelector('h1');
+    const h1 = next.querySelector('h1');
     document.title = `${h1 ? h1.textContent.trim() : 'מסמכים'} · bfain.studio`;
     if (h1) h1.tabIndex = -1;
-    if (!view.contains(document.activeElement) || document.activeElement === view) (h1 || view).focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    if (!next.contains(document.activeElement) || document.activeElement === next) (h1 || next).focus({ preventScroll: true });
+    window.scrollTo(0, place);
   } catch (err) {
-    ready();
     if (token !== renderToken) return;
     console.error(err);
-    view.innerHTML = `<div class="page"><div class="notice is-error" role="alert"><strong>משהו השתבש בטעינה.</strong> בדוק את החיבור ונסה שוב. <button class="linklike" type="button" id="again">טעינה מחדש</button></div></div>`;
-    view.querySelector('#again').addEventListener('click', route);
+    next.innerHTML = `<div class="page"><div class="notice is-error" role="alert"><strong>משהו השתבש בטעינה.</strong> בדוק את החיבור ונסה שוב. <button class="linklike" type="button" id="again">טעינה מחדש</button></div></div>`;
+    next.querySelector('#again').addEventListener('click', route);
+    next.querySelector('#again').focus();
   }
 }
 
 function startApp() {
+  history.scrollRestoration = 'manual';
   shell();
   addEventListener('hashchange', route);
+  // A tap on the tab that is already open clears the entry's state: put it back, so "back" still finds the place.
+  addEventListener('popstate', () => { if (!history.state?.entry && (location.hash || '#/') === currentHash) history.replaceState({ entry }, ''); });
   addEventListener('beforeunload', (ev) => { if (guard.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
   route();
 }

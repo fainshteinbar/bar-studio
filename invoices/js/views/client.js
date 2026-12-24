@@ -1,6 +1,6 @@
 // One client: details form, their projects and documents.
 import { getClient, saveClient, deleteClient, listProjects, listDocuments } from '../api.js';
-import { e, m, toast, explainError, withBusy, confirmDialog, guard, empty, options } from '../ui.js';
+import { fieldError, e, m, toast, explainError, withBusy, confirmDialog, guard, empty, options } from '../ui.js';
 import { docRows } from './documents.js';
 
 export default async function (el, [id], query) {
@@ -42,18 +42,21 @@ export default async function (el, [id], query) {
   </div>`;
 
   const form = el.querySelector('#client-form');
+  if (['phone', 'email'].includes(query.get('field'))) form[query.get('field')].focus();
+  const back = /^[0-9a-f-]{36}$/.test(query.get('then') || '') ? `#/doc/${query.get('then')}` : '';   // came from "send" for a missing detail
   form.addEventListener('input', () => { guard.dirty = true; });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(form));
-    if (!data.display_name.trim()) { toast('חסר שם תצוגה.', { error: true }); form.display_name.focus(); return; }
+    if (!data.display_name.trim()) { fieldError(form.display_name, 'חסר שם תצוגה.'); return; }
     for (const k of Object.keys(data)) data[k] = data[k].trim();
     withBusy(el.querySelector('#save'), 'שומר', async () => {
       try {
         const saved = await saveClient({ ...data, id: isNew ? undefined : id });
         guard.dirty = false;
         toast(isNew ? 'הלקוח נוסף.' : 'נשמר.');
-        if (isNew) location.hash = query.get('then') === 'new' ? `#/new?client=${saved.id}` : `#/clients/${saved.id}`;
+        if (back) location.hash = back;
+        else if (isNew) location.hash = query.get('then') === 'new' ? `#/new?client=${saved.id}&kind=${query.get('kind') === 'invoice' ? 'invoice' : 'quote'}` : `#/clients/${saved.id}`;
       } catch (err) { toast(explainError(err), { error: true }); }
     });
   });

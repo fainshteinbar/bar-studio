@@ -9,7 +9,7 @@ export default async function (el, _params, query) {
   const active = clients.filter((c) => !c.archived_at);
   if (!active.length) {
     el.innerHTML = `<div class="page"><header class="page-head"><p class="eyebrow">מסמך חדש</p><h1 class="display page-title">קודם לקוח</h1></header>
-      ${empty('עוד אין לקוחות', 'כל מסמך שייך ללקוח. הוסף לקוח וחזור לכאן.', '<a class="pill pill-cyan" href="#/clients/new?then=new">לקוח חדש</a>')}</div>`;
+      ${empty('עוד אין לקוחות', 'כל מסמך שייך ללקוח. הוסף לקוח וחזור לכאן.', `<a class="pill pill-cyan" href="#/clients/new?then=new&kind=${query.get('kind') === 'invoice' ? 'invoice' : 'quote'}">לקוח חדש</a>`)}</div>`;
     return;
   }
   const pre = projects.find((p) => p.id === query.get('project'));
@@ -27,13 +27,14 @@ export default async function (el, _params, query) {
         <select id="client" name="client" required aria-describedby="client-err"><option value="">בחירת לקוח</option>${options(active.map((c) => [c.id, c.display_name]), clientId)}</select>
         <p class="field-err" id="client-err" role="alert" hidden>בחר לקוח כדי להמשיך.</p></div>
       ${pre ? `<p class="hint">הפירוט יתמלא מהפרויקט: ${e(pre.description)}</p>` : ''}
-      <div class="form-actions"><button class="pill pill-cyan" type="submit" id="create">המשך</button><a class="linklike" href="#/clients/new?then=new">לקוח חדש</a></div>
+      <div class="form-actions"><button class="pill pill-cyan" type="submit" id="create">המשך</button><a class="linklike" id="new-client" href="#/clients/new?then=new&kind=${kind}">לקוח חדש</a></div>
       <p class="hint">קבלה והודעת זיכוי יוצרים מתוך חשבון שהונפק.</p>
     </form>
   </div>`;
 
   const form = el.querySelector('#new-form');
   const err = el.querySelector('#client-err');
+  form.querySelector('.segmented').addEventListener('change', () => { el.querySelector('#new-client').href = `#/clients/new?then=new&kind=${form.kind.value}`; });
   form.client.addEventListener('change', () => { err.hidden = true; form.client.removeAttribute('aria-invalid'); });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();

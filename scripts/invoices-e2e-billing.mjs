@@ -154,11 +154,93 @@ await step('send and remind: the right words, the right number, and a log that s
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
   await dialog().getByRole('button', { name: 'העתקה' }).click();
   await toast('ההודעה הועתקה');
+  assert.ok(await page.locator('dialog[open] .toast', { hasText: 'ההודעה הועתקה' }).count(), 'a screen reader hears the message too');
   assert.ok(await page.evaluate(() => { const r = document.querySelector('.toast').getBoundingClientRect(); return document.querySelector('.toasts').matches(':popover-open') && r.bottom <= innerHeight && r.top > 0; }), 'the message is above the dialog');
   await dialog().getByRole('button', { name: 'סגירה' }).click();
   await page.click('#send');
   assert.match(await dialog().locator('#msg').inputValue(), /מצורף החשבון INV-/);
   await page.keyboard.press('Escape');
+});
+
+await step('the way back: from an invoice to its quote, and lists that say what is still to bill', async () => {
+  await page.goto(`${APP}#/doc/${ids.stage1}`);
+  await page.locator('#from a').click();
+  await page.locator('#plan').waitFor();
+  assert.equal(idFromUrl(), ids.staged);
+  await page.click('#duplicate');
+  await page.locator('#issue').waitFor();
+  await page.locator('#issue').click();
+  await dialog().getByRole('button', { name: 'הנפקה' }).click();
+  await page.locator('#convert').click();
+  await page.locator('#issue').click();
+  await dialog().getByRole('button', { name: 'הנפקה' }).click();
+  await page.locator('#from').waitFor();
+  await page.goto(`${APP}#/docs/quote`);
+  await page.locator('.row .chip', { hasText: 'חויבו 1 מתוך 2' }).waitFor();
+});
+
+await step('a new client keeps the kind that was chosen', async () => {
+  await page.goto(`${APP}#/new`);
+  await page.locator('.segmented label', { hasText: 'חשבון לתשלום' }).click();
+  await page.click('#new-client');
+  await page.fill('#c-display_name', 'לקוח נוסף');
+  await page.click('#save');
+  await page.locator('#new-form').waitFor();
+  assert.equal(await page.locator('input[name=kind]:checked').inputValue(), 'invoice');
+  assert.match(await page.locator('#client option:checked').innerText(), /לקוח נוסף/);
+});
+
+await step('what is wrong is written next to the field and read with it', async () => {
+  const wrong = async (sel, text) => {
+    const f = page.locator(sel);
+    assert.equal(await f.getAttribute('aria-invalid'), 'true');
+    assert.ok(await f.evaluate((x) => x === document.activeElement));
+    assert.match(await f.evaluate((x) => x.getAttribute('aria-describedby').split(' ').map((i) => document.getElementById(i).textContent).join(' ')), text);
+  };
+  await page.goto(`${APP}#/settings`);
+  await page.fill('#settings-form [name=default_due_days]', 'x');
+  await page.click('#save');
+  await wrong('[name=default_due_days]', /בין 0 ל־365/);
+  await page.fill('#settings-form [name=default_due_days]', '14');
+  assert.equal(await page.locator('[name=default_due_days]').getAttribute('aria-invalid'), null);
+  await page.click('#save');
+  await toast('ההגדרות נשמרו');
+  await page.goto(`${APP}#/projects/new`);
+  await page.locator('#p-desc').waitFor();
+  await page.click('#save');
+  await wrong('#p-desc', /חסר תיאור/);
+  await page.goto(`${APP}#/docs`);
+  await page.fill('.search', 'אין כזה');
+  await page.locator('#found', { hasText: 'לא נמצא מסמך' }).waitFor({ state: 'attached' });
+  await page.fill('.search', '');
+});
+
+await step('a slow page never replaces the one he moved to, and "back" returns to the same place', async () => {
+  await page.goto(`${APP}#/docs`);
+  await page.locator('.row').first().waitFor();
+  await page.setViewportSize({ width: 390, height: 420 });
+  await page.evaluate(() => scrollTo(0, 220));
+  const y = await page.evaluate(() => scrollY);
+  assert.ok(y > 100);
+  await page.evaluate((id) => { location.hash = `#/doc/${id}`; }, ids.stage1);
+  await page.locator('#from').waitFor();
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await page.goBack();
+  await page.locator('.row').first().waitFor();
+  await page.waitForFunction((want) => Math.abs(scrollY - want) < 3, y, { timeout: 3000 });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const late = async (r) => { await new Promise((ok) => setTimeout(ok, 700)); await r.continue().catch(() => {}); };
+  await page.route('**/rest/v1/document_items**', late);
+  await page.evaluate((id) => { location.hash = `#/doc/${id}`; }, ids.stage1);
+  await page.waitForTimeout(150);
+  assert.ok(await page.locator('.row').first().isVisible(), 'the open page stays while the next one loads');
+  await page.evaluate(() => { location.hash = '#/settings'; });
+  await page.locator('#settings-form').waitFor();
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator('#settings-form').count(), 1);
+  assert.equal(await page.locator('.doc-layout').count(), 0);
+  assert.equal(await page.locator('#view').count(), 1);
+  await page.unroute('**/rest/v1/document_items**', late);
 });
 
 await step('no script errors along the way', async () => { assert.deepEqual(errors, []); });

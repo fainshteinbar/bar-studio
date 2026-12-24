@@ -233,7 +233,7 @@ await step('a failed save keeps the text, a retry never doubles a line, typing d
 await step('an English document stops at a line without English', async () => {
   await page.locator('.seg label', { hasText: 'English' }).click();
   await page.locator('#issue').click();
-  await toast('חסר תיאור באנגלית בשורה 1');
+  await page.locator('.field-err', { hasText: 'חסר תיאור באנגלית בשורה 1' }).waitFor();
   await page.locator('.seg label', { hasText: 'עברית' }).click();
   await savedState();
 });

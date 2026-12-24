@@ -571,8 +571,9 @@ as $$
 $$;
 
 -- The invoices a quote really has: issued, and not cancelled by a full credit note.
+-- (An earlier build had app.active_invoices with another return type; it may stay, nothing calls it.)
 -- A copy of a cancelled invoice, for the same client, stands in its place, whenever it was made.
-create or replace function app.active_invoices(p_quote_id uuid)
+create or replace function app.quote_invoices(p_quote_id uuid)
 returns table (id uuid, number text, part smallint, amount numeric)
 language sql stable set search_path = ''
 as $$
@@ -594,7 +595,7 @@ $$;
 revoke all on all functions in schema app from public, anon, authenticated;
 grant execute on function app.is_owner() to authenticated;
 grant execute on function app.today() to authenticated;   -- views use it; it only reads the clock
-grant execute on function app.active_invoices(uuid) to authenticated;   -- views use both; rows stay under the caller's RLS
+grant execute on function app.quote_invoices(uuid) to authenticated;   -- views use both; rows stay under the caller's RLS
 grant execute on function app.invoice_totals(uuid) to authenticated;
 grant execute on function app.split_ok(text) to authenticated;   -- a check on documents uses it
 grant execute on function app.after_discount(numeric, text, numeric) to authenticated;   -- views use it; plain arithmetic
@@ -727,7 +728,7 @@ begin
       raise exception 'Currency % does not match quote % (%).', d.currency, src.number, src.currency using errcode = 'P0001', hint = 'quote_currency';
     end if;
     if d.kind = 'invoice' and root.kind = 'quote' and exists (
-      select 1 from app.active_invoices(root.id) x where coalesce(x.part, 0) = coalesce(v_part, 0)) then
+      select 1 from app.quote_invoices(root.id) x where coalesce(x.part, 0) = coalesce(v_part, 0)) then
       raise exception 'Quote % already became an invoice.', root.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -735,7 +736,7 @@ begin
   -- A new version takes the place of an issued quote that has not become an invoice.
   if d.replaces_id is not null then
     select * into old from public.documents where id = d.replaces_id for update;
-    if exists (select 1 from app.active_invoices(old.id)) then
+    if exists (select 1 from app.quote_invoices(old.id)) then
       raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -828,7 +829,7 @@ begin
      and issue_date >= make_date(v_year, 1, 1) and issue_date < make_date(v_year + 1, 1, 1);
   if d.replaces_id is not null then
     select * into old from public.documents where id = d.replaces_id;
-    if exists (select 1 from app.active_invoices(old.id)) then
+    if exists (select 1 from app.quote_invoices(old.id)) then
       raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
     v_last := old.issue_date;
@@ -998,8 +999,8 @@ begin
   v_split := string_to_array(q.payment_split, '/')::int[];
   -- The first stage that has no invoice.
   select min(p) into v_part from generate_series(1, coalesce(array_length(v_split, 1), 1)) p
-   where not exists (select 1 from app.active_invoices(q.id) x where coalesce(x.part, 1) = p);
-  select count(*), coalesce(sum(x.amount), 0) into v_done, v_billed from app.active_invoices(q.id) x;
+   where not exists (select 1 from app.quote_invoices(q.id) x where coalesce(x.part, 1) = p);
+  select count(*), coalesce(sum(x.amount), 0) into v_done, v_billed from app.quote_invoices(q.id) x;
   if v_part is null or (v_split is null and v_done > 0) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
@@ -1096,7 +1097,7 @@ begin
   if not found or q.kind <> 'quote' or q.status <> 'issued' then
     raise exception 'Only an issued quote can get a new version.' using errcode = 'P0001', hint = 'validation';
   end if;
-  if exists (select 1 from app.active_invoices(q.id)) then
+  if exists (select 1 from app.quote_invoices(q.id)) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
   select * into n from public.documents where replaces_id = q.id;
@@ -1181,16 +1182,16 @@ select q.id,
        q.issue_date,
        q.valid_until,
        q.amount,
-       (select min(inv.number) from app.active_invoices(q.id) inv) as invoice_number,
-       case when exists (select 1 from app.active_invoices(q.id) inv) then 'accepted'
+       (select min(inv.number) from app.quote_invoices(q.id) inv) as invoice_number,
+       case when exists (select 1 from app.quote_invoices(q.id) inv) then 'accepted'
             when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
        nv.number as replaced_by_number,
        q.payment_split,
-       (select count(*) from app.active_invoices(q.id) inv)::int as invoices_issued,
-       (select coalesce(sum(inv.amount), 0) from app.active_invoices(q.id) inv)::numeric(14,2) as billed
+       (select count(*) from app.quote_invoices(q.id) inv)::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from app.quote_invoices(q.id) inv)::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
@@ -1198,7 +1199,7 @@ select q.id,
 -- Which invoices a quote has, stage by stage.
 create or replace view public.v_quote_invoices with (security_invoker = true) as
 select q.id as quote_id, inv.id, inv.number, inv.part, inv.amount
-  from public.documents q cross join lateral app.active_invoices(q.id) inv
+  from public.documents q cross join lateral app.quote_invoices(q.id) inv
  where q.kind = 'quote' and q.status = 'issued';
 
 -- Every document with what a list needs: client name, a display amount for drafts, derived status.
@@ -1231,7 +1232,9 @@ select d.id,
        d.lang,
        d.revision,
        rep.number as replaces_number,
-       coalesce(b.is_overdue, false) as is_overdue
+       coalesce(b.is_overdue, false) as is_overdue,
+       d.payment_split,
+       qs.invoices_issued
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id

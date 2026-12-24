@@ -5,7 +5,7 @@ import { mountPreview } from '../preview.js';
 import { liveSnapshot } from '../snapshot.js';
 import { money, date as fmtDate, qty as fmtQty, totals, stages, splitOk } from '../format.js';
 import { pickService } from './services.js';
-import { e, m, n, chip, KIND, METHOD, CURRENCIES, options, toast, explainError, isOffline, withBusy, openDialog, confirmDialog, parseAmount, guard } from '../ui.js';
+import { fieldError, e, m, n, chip, KIND, METHOD, CURRENCIES, options, toast, explainError, isOffline, withBusy, openDialog, confirmDialog, parseAmount, guard } from '../ui.js';
 
 const LOCAL = 'bfain-draft:';
 const LANG = [['he', 'עברית'], ['en', 'English'], ['both', 'שתיהן']];
@@ -49,7 +49,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       choice = await openDialog({ title: 'יש שתי גרסאות לטיוטה',
         body: '<p>במכשיר הזה יש שינויים שעוד לא נשמרו, ובינתיים הטיוטה נערכה בחלון אחר.</p>',
         actions: [{ label: 'למחוק את השינויים שלי', kind: 'ghost', value: 'theirs' }, { label: 'להשתמש בשינויים שלי', kind: 'primary', value: 'mine' }] });
-      if (!el.isConnected || !location.hash.includes(doc.id)) return undefined;
+      if (!location.hash.includes(doc.id)) return undefined;
     }
     if (choice === 'mine') { state = { ...state, ...kept.state }; restored = true; } else local.drop(doc.id);
   }
@@ -186,8 +186,8 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       <span class="item-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       ${he() ? desc(it, i, 'he') : ''}${en() ? desc(it, i, 'en') : ''}
       <div class="item-nums">
-        <div class="field"><label for="d-p-${i}">מחיר</label><input id="d-p-${i}" data-ik="unit_price" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(it.unit_price)}"></div>
-        <div class="field"><label for="d-q-${i}">כמות</label><input id="d-q-${i}" data-ik="qty" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(it.qty)}"></div>
+        <div class="field"><label for="d-p-${i}">מחיר<span class="sr-only"> בשורה ${i + 1}</span></label><input id="d-p-${i}" data-ik="unit_price" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(it.unit_price)}"></div>
+        <div class="field"><label for="d-q-${i}">כמות<span class="sr-only"> בשורה ${i + 1}</span></label><input id="d-q-${i}" data-ik="qty" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(it.qty)}"></div>
         <p class="item-total"><span class="muted">סכום</span> <span data-total>${m(lineTotal(it), state.currency)}</span></p>
       </div>
       ${state.items.length > 1 ? `<button class="icon-btn" type="button" data-remove aria-label="מחיקת שורה ${i + 1}">×</button>` : ''}
@@ -427,9 +427,10 @@ export default async function draftView(el, { doc, items, settings, clients, pro
 
   // ---- Issue: one press, one confirmation, one request ----
   const point = (p) => {
-    toast(p.text, { error: true });
     showPreview(false);
     const f = $(p.at);
+    if (f?.closest('.field')) { if (f.closest('details')) f.closest('details').open = true; fieldError(f, p.text); f.scrollIntoView({ block: 'center' }); return; }
+    toast(p.text, { error: true });
     if (f?.closest('details')) f.closest('details').open = true;
     f?.focus(); f?.scrollIntoView({ block: 'center' });
   };

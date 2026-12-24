@@ -17,6 +17,9 @@ export function mountPreview(container, { onPick } = {}) {
   let pending = null;
   let ready = false;
   frame.addEventListener('load', () => { ready = true; if (pending) paint(pending);
+    // The first look waits (briefly) for the paper's fonts, so it never appears half empty.
+    scaleBox.style.opacity = '0';
+    Promise.race([frame.contentDocument.fonts.ready, new Promise((ok) => setTimeout(ok, 500))]).then(() => { scaleBox.style.opacity = ''; });
     if (onPick) frame.contentDocument.addEventListener('click', (ev) => { const tr = ev.target.closest('[data-line]'); if (tr) onPick(Number(tr.dataset.line)); }); });
 
   function fit() {

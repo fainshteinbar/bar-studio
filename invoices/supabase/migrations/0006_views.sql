@@ -37,16 +37,16 @@ select q.id,
        q.issue_date,
        q.valid_until,
        q.amount,
-       (select min(inv.number) from app.active_invoices(q.id) inv) as invoice_number,
-       case when exists (select 1 from app.active_invoices(q.id) inv) then 'accepted'
+       (select min(inv.number) from app.quote_invoices(q.id) inv) as invoice_number,
+       case when exists (select 1 from app.quote_invoices(q.id) inv) then 'accepted'
             when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
        nv.number as replaced_by_number,
        q.payment_split,
-       (select count(*) from app.active_invoices(q.id) inv)::int as invoices_issued,
-       (select coalesce(sum(inv.amount), 0) from app.active_invoices(q.id) inv)::numeric(14,2) as billed
+       (select count(*) from app.quote_invoices(q.id) inv)::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from app.quote_invoices(q.id) inv)::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
@@ -54,7 +54,7 @@ select q.id,
 -- Which invoices a quote has, stage by stage.
 create or replace view public.v_quote_invoices with (security_invoker = true) as
 select q.id as quote_id, inv.id, inv.number, inv.part, inv.amount
-  from public.documents q cross join lateral app.active_invoices(q.id) inv
+  from public.documents q cross join lateral app.quote_invoices(q.id) inv
  where q.kind = 'quote' and q.status = 'issued';
 
 -- Every document with what a list needs: client name, a display amount for drafts, derived status.
@@ -87,7 +87,9 @@ select d.id,
        d.lang,
        d.revision,
        rep.number as replaces_number,
-       coalesce(b.is_overdue, false) as is_overdue
+       coalesce(b.is_overdue, false) as is_overdue,
+       d.payment_split,
+       qs.invoices_issued
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id
