@@ -25,8 +25,8 @@ async function issuedView(el, { doc, items, parent, projects, replaces }) {
   const client = doc.snapshot?.client || {};
   const isQuote = doc.kind === 'quote';
   const isInvoice = doc.kind === 'invoice';
-  const [bal, children, quote] = await Promise.all([
-    isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null]);
+  const [bal, children, quote, next] = await Promise.all([
+    isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null, isQuote ? api.nextVersion(doc.id) : null]);
   const status = bal?.invoice_status || quote?.quote_status || 'issued';
   const open = bal ? Number(bal.balance) : 0;
   const editable = isQuote && status !== 'accepted' && status !== 'replaced';
@@ -38,6 +38,7 @@ async function issuedView(el, { doc, items, parent, projects, replaces }) {
       <p class="eyebrow">${e(k.he)} <bdi class="num">${e(doc.number)}</bdi>${doc.revision > 1 ? ` · גרסה ${n(doc.revision)}` : ''}</p>
       <h1 class="display page-title" dir="auto">${e(client.legal_name || client.display_name || '')}</h1>
       <p class="page-sub"><strong class="page-amount">${m(doc.amount, doc.currency)}</strong> ${chip(doc.kind, status)} <span>${d(doc.issue_date)}</span></p>
+      ${editable && next?.status === 'draft' ? `<p class="notice">גרסה ${n(next.revision)} מחכה בטיוטה ועוד לא נשלחה. <a href="#/doc/${e(next.id)}">להמשך העריכה</a></p>` : ''}
       ${status === 'replaced' ? `<p class="notice">יש גרסה חדשה יותר להצעה הזו. <a href="#/doc/${e(quote.replaced_by_id)}">מעבר לגרסה החדשה</a></p>` : ''}
       ${status === 'accepted' ? `<p class="notice">ההצעה כבר הפכה לחשבון ${n(quote.invoice_number)}, ולכן אי אפשר לשנות אותה.</p>` : ''}
     </header>
@@ -52,7 +53,7 @@ async function issuedView(el, { doc, items, parent, projects, replaces }) {
           ${btn('duplicate', 'pill pill-ghost', 'שכפול למסמך חדש')}
         </div>
         ${bal ? `<dl class="facts">
-          <div class="is-strong"><dt>נשאר לתשלום</dt><dd>${m(bal.balance, doc.currency)}</dd></div>
+          <div class="is-strong"><dt>${open < 0 ? 'להחזיר ללקוח' : 'נשאר לתשלום'}</dt><dd>${m(Math.abs(open), doc.currency)}</dd></div>
           <div><dt>סכום החשבון</dt><dd>${m(bal.amount, doc.currency)}</dd></div>
           <div><dt>שולם</dt><dd>${m(bal.paid, doc.currency)}</dd></div>
           ${Number(bal.credited) ? `<div><dt>זוכה</dt><dd>${m(bal.credited, doc.currency)}</dd></div>` : ''}

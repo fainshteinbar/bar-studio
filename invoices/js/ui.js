@@ -174,4 +174,4 @@ export const empty = (title, text = '', action = '') =>
   `<div class="empty"><p class="empty-title">${e(title)}</p>${text ? `<p class="muted">${e(text)}</p>` : ''}${action}</div>`;
 
 // Unsaved-changes guard, read by the router before leaving a screen.
-export const guard = { dirty: false };
+export const guard = { dirty: false, flush: null, kept: false };

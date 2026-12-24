@@ -238,6 +238,38 @@ await step('an English document stops at a line without English', async () => {
   await savedState();
 });
 
+await step('a note in the other language never reaches the paper', async () => {
+  const html = await page.evaluate(async () => {
+    const { renderDocument } = await import('./js/document.js');
+    const base = { kind: 'quote', status: 'issued', number: 'QUO-2026-0009', currency: 'ILS', items: [], snapshot: {} };
+    return [renderDocument({ ...base, lang: 'he', notes_en: 'Thank you' }), renderDocument({ ...base, lang: 'en', notes_he: 'תודה רבה' })];
+  });
+  assert.ok(!html[0].includes('Thank you') && !html[1].includes('תודה רבה'));
+});
+
+await step('two windows: Escape never deletes what was typed', async () => {
+  await savedState();
+  const url = page.url();
+  const p2 = await ctx.newPage();
+  await p2.goto(url);
+  await p2.locator('#d-p-0').waitFor();
+  await page.fill('#d-p-0', '1111');
+  await savedState();
+  await p2.fill('#d-p-0', '9999');
+  await p2.locator('#save-state', { hasText: 'חלון אחר' }).waitFor();
+  p2.on('dialog', (d) => d.accept());
+  await p2.reload();
+  await p2.locator('dialog[open]').waitFor();
+  await p2.keyboard.press('Escape');
+  await p2.locator('dialog[open]').getByRole('button', { name: 'להשתמש בשינויים שלי' }).click();
+  await p2.locator('#save-state', { hasText: /^נשמר$/ }).waitFor();
+  assert.equal(await p2.inputValue('#d-p-0'), '9999');
+  await p2.close();
+  await page.reload();
+  await page.locator('#d-p-0').waitFor();
+  assert.equal(await page.inputValue('#d-p-0'), '9999.00');
+});
+
 await step('edit the price of a sent quote: version 2, same number, version 1 marked replaced', async () => {
   await page.goto(`${APP}#/new?client=${ids.client}`);
   await page.getByRole('button', { name: 'המשך' }).click();

@@ -191,3 +191,14 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
     box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   html, body { background: #fff; }
 }
+
+.doc-lang-en .party-name, .doc-lang-en .party-lines { text-align: left; }
+
+/* The total carries the page: the site's dark ground and cream type. Bilingual documents keep the look they were sent with. */
+.doc:not(.doc-lang-both) .total { background: #07071C; color: #F4F0E8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc:not(.doc-lang-both) .total .lbl-he { color: inherit; }
+.ledger dd { min-inline-size: 22mm; text-align: right; }
+.items th:last-child, .items td.c-amount { inline-size: 1%; padding-inline-start: 8mm; }
+.seq { -webkit-text-stroke: 1.9pt #00A3DB; }
+.lbl-en { font-size: 6.4pt; letter-spacing: 0.1em; }
+.foot-legal { font-size: 7.6pt; }

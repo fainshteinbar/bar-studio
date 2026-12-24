@@ -77,12 +77,14 @@ select d.id,
             else 'issued' end as display_status,
        b.balance,
        d.lang,
-       d.revision
+       d.revision,
+       rep.number as replaces_number
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id
   left join public.v_invoice_balances b on b.id = d.id
   left join public.v_quote_status qs on qs.id = d.id
+  left join public.documents rep on rep.id = d.replaces_id
  order by coalesce(d.issued_at, d.updated_at) desc;
 
 create or replace view public.v_client_open_balance with (security_invoker = true) as

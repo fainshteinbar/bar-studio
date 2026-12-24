@@ -112,5 +112,7 @@ test('one quote gives one invoice, and a missing translation stops the issue', a
   await db.rows(`update public.documents set lang = 'en' where id = $1`, [d]);
   await db.rows(`update public.document_items set description_en = null where document_id = $1`, [d]);
   await rejects(issue(db, d), { hint: 'lang_missing' });
+  await db.rows(`update public.documents set lang = 'both' where id = $1`, [d]);
+  await rejects(issue(db, d), { hint: 'lang_missing' });
   await db.close();
 });

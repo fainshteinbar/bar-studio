@@ -38,9 +38,15 @@ export default async function draftView(el, { doc, items, settings, clients, pro
   let restored = false;
   const kept = local.get(doc.id);
   if (kept?.state) {
-    const use = kept.base === updatedAt || await confirmDialog('נמצאו שינויים שלא נשמרו',
-      '<p>במכשיר הזה יש שינויים שלא הגיעו לשרת, ומאז הטיוטה השתנתה. להשתמש בשינויים שבמכשיר?</p>', 'להשתמש בהם');
-    if (use) { state = { ...state, ...kept.state }; restored = true; } else local.drop(doc.id);
+    // Escape decides nothing: the question comes back until one of the two is chosen.
+    let choice = kept.base === updatedAt ? 'mine' : null;
+    while (!choice) {
+      choice = await openDialog({ title: 'יש שתי גרסאות לטיוטה',
+        body: '<p>במכשיר הזה יש שינויים שעוד לא נשמרו, ובינתיים הטיוטה נערכה בחלון אחר.</p>',
+        actions: [{ label: 'למחוק את השינויים שלי', kind: 'ghost', value: 'theirs' }, { label: 'להשתמש בשינויים שלי', kind: 'primary', value: 'mine' }] });
+      if (!el.isConnected || !location.hash.includes(doc.id)) return undefined;
+    }
+    if (choice === 'mine') { state = { ...state, ...kept.state }; restored = true; } else local.drop(doc.id);
   }
   if (!isReceipt && !state.items.length) state.items.push(newLine());
 
@@ -54,9 +60,9 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     <header class="page-head">
       <p class="eyebrow">${e(k.he)}</p>
       <h1 class="display page-title" id="title"></h1>
-      <p class="page-sub">${chip(doc.kind, 'draft')} ${isVersion && replaces
+      <p class="page-sub">${chip(doc.kind, 'draft')} <span>${isVersion && replaces
         ? `גרסה ${n(doc.revision)} של ${n(replaces.number)}. הלקוח עדיין רואה את גרסה ${n(replaces.revision)}.`
-        : 'המספר נקבע ברגע ההנפקה.'}</p>
+        : 'המספר נקבע ברגע ההנפקה.'}</span></p>
       ${restored ? '<p class="notice" role="status">החזרתי שינויים שנשמרו במכשיר הזה.</p>' : ''}
     </header>
     <div class="doc-layout">
@@ -68,6 +74,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
           <fieldset class="seg"><legend>שפת המסמך</legend>
             ${LANG.map(([v, t]) => `<label><input type="radio" name="lang" data-k="lang" value="${v}"${state.lang === v ? ' checked' : ''}><span${v === 'en' ? ' lang="en"' : ''}>${t}</span></label>`).join('')}
           </fieldset>
+          ${settings.supplier_address && !settings.supplier_address_he ? '<p class="hint" data-l="he">הכתובת שלך תופיע באנגלית. <a href="#/settings">להוסיף כתובת בעברית</a></p>' : ''}
         </section>
 
         ${isReceipt ? `<section class="card">
@@ -205,10 +212,10 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       const dh = it.description_he.trim(); const de = it.description_en.trim();
       if (!dh && !de && !String(it.unit_price).trim()) return;
       const q = parseAmount(it.qty); const p = parseAmount(it.unit_price);
-      const at = `#d-${state.lang === 'en' ? 'en' : 'he'}-${i}`;
+      const at = `#d-${state.lang === 'en' || (state.lang === 'both' && dh) ? 'en' : 'he'}-${i}`;
       if (!dh && !de) problems.push({ text: `חסר תיאור בשורה ${i + 1}.`, at });
-      else if (forIssue && state.lang === 'he' && !dh) problems.push({ text: `חסר תיאור בעברית בשורה ${i + 1}.`, at });
-      else if (forIssue && state.lang === 'en' && !de) problems.push({ text: `חסר תיאור באנגלית בשורה ${i + 1}.`, at });
+      else if (forIssue && state.lang !== 'en' && !dh) problems.push({ text: `חסר תיאור בעברית בשורה ${i + 1}.`, at });
+      else if (forIssue && state.lang !== 'he' && !de) problems.push({ text: `חסר תיאור באנגלית בשורה ${i + 1}.`, at });
       if (p === null || Number.isNaN(p) || p < 0) problems.push({ text: `חסר מחיר בשורה ${i + 1}.`, at: `#d-p-${i}` });
       if (!(q > 0)) problems.push({ text: `חסרה כמות בשורה ${i + 1}.`, at: `#d-q-${i}` });
       lines.push({ id: it.id, description_he: dh || null, description_en: de || null, qty: q, unit_price: p });
@@ -244,7 +251,8 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       return true;
     } catch (err) {
       if (isOffline(err)) lostPrint = lastSent;
-      say(isOffline(err) ? 'אין חיבור. נשמר במכשיר הזה.' : explainError(err), true);
+      say(isOffline(err) ? 'אין חיבור. נשמר במכשיר הזה.' : err?.hint === 'stale' ? 'נערך בחלון אחר. רענן.' : explainError(err), true);
+      if (err?.hint === 'stale') toast(explainError(err), { error: true });
       if (isOffline(err) && !gone) { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 8000); }
       return false;
     }
@@ -272,6 +280,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     paintTimer = setTimeout(paint, 180);
   };
   guard.flush = flush;
+  guard.kept = true;    // whatever is not on the server is on this device
   if (restored) changed();
 
   // ---- Typing ----
@@ -408,7 +417,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
 
   return () => {
     clearTimeout(paintTimer); clearTimeout(saveTimer);
-    guard.flush = null;
+    guard.flush = null; guard.kept = false;
     preview.destroy();
     // "Edit" was pressed and nothing was changed: leave no draft behind.
     if (!gone && isVersion && rev === 0 && doc.created_at === doc.updated_at) api.deleteDraft(doc.id).catch(() => {});

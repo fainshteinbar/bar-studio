@@ -42,6 +42,8 @@ let L = 'both';
 export const LANGS = { he: 'עברית', en: 'English', both: 'שתי השפות' };
 export const CURRENCY_LABEL = { ILS: ['שקל חדש', 'ILS'], USD: ['דולר אמריקאי', 'USD'], EUR: ['אירו', 'EUR'], THB: ['באט תאילנדי', 'THB'] };
 const pick = (he, en) => (L === 'en' ? en || he : he || en);
+// A text he wrote (note, label): the language of the document only. The other language never slips in.
+const own = (he, en) => String((L === 'en' ? en : he) || '').trim();
 // One language: one label. Both: Hebrew first, English second, smaller.
 const label = (he, en, cls = '') => (L === 'both'
   ? `<span class="lbl ${cls}"><span class="lbl-he">${e(he)}</span><span class="lbl-en" lang="en" dir="ltr">${e(en)}</span></span>`
@@ -137,10 +139,10 @@ function receiptBlock(d) {
   const b = d.snapshot?.balance || {};
   const p = d.snapshot?.parent || {};
   const row = (he, en, value, cls = '') => `<div class="ledger-row ${cls}"><dt>${label(he, en)}</dt><dd>${n(money(value, d.currency))}</dd></div>`;
-  const hasLabel = d.label_he || d.label_en;
+  const hasLabel = L === 'both' ? d.label_he || d.label_en : own(d.label_he, d.label_en);
   return `<section class="paid">
     <div class="paid-main">
-      ${hasLabel && L !== 'both' ? `<p class="pill"><span dir="auto">${e(pick(d.label_he, d.label_en))}</span></p>` : ''}
+      ${hasLabel && L !== 'both' ? `<p class="pill"><span dir="auto">${e(own(d.label_he, d.label_en))}</span></p>` : ''}
       ${hasLabel && L === 'both' ? `<p class="pill">${d.label_he ? `<span>${e(d.label_he)}</span>` : ''}${d.label_he && d.label_en ? '<span class="pill-sep" aria-hidden="true">·</span>' : ''}${d.label_en ? `<span lang="en" dir="ltr">${e(d.label_en)}</span>` : ''}</p>` : ''}
       ${label('התקבל', 'Received', 'lbl-total')}
       <p class="paid-amount display">${n(money(d.amount, d.currency))}</p>
@@ -163,8 +165,8 @@ function notesBlock(d) {
     blocks.push(`<div class="note">${label('פרויקט', 'Project')}<p dir="auto">${e(s.project.description)}</p>${s.project.payment_terms
       ? `<p class="note-sub">${label('חלוקת תשלומים', 'Payment split', 'lbl-inline')} ${n(s.project.payment_terms)}</p>` : ''}</div>`);
   }
-  if (d.notes_he || d.notes_en) {
-    blocks.push(`<div class="note">${label('הערות', 'Notes')}${L === 'both' ? texts(d.notes_he, d.notes_en) : `<p dir="auto">${e(pick(d.notes_he, d.notes_en))}</p>`}</div>`);
+  if (L === 'both' ? d.notes_he || d.notes_en : own(d.notes_he, d.notes_en)) {
+    blocks.push(`<div class="note">${label('הערות', 'Notes')}${L === 'both' ? texts(d.notes_he, d.notes_en) : `<p dir="auto">${e(own(d.notes_he, d.notes_en))}</p>`}</div>`);
   }
   const termsHe = s.terms_text_he, termsEn = s.terms_text;
   if (L === 'he' ? termsHe : L === 'en' ? termsEn : termsHe || termsEn) {

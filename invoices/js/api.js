@@ -54,6 +54,8 @@ export const childDocuments = async (invoiceId) =>
 export const invoiceBalance = async (id) => ok(await sb.from('v_invoice_balances').select('*').eq('id', id).maybeSingle());
 export const quoteStatus = async (id) => ok(await sb.from('v_quote_status').select('*').eq('id', id).maybeSingle());
 
+export const nextVersion = async (id) => ok(await sb.from('documents').select('id, revision, status').eq('replaces_id', id).maybeSingle());
+
 export async function createDraft(fields, items = []) {
   const doc = ok(await sb.from('documents').insert(pick(fields, DOC_FIELDS)).select('*').single());
   if (items.length) {

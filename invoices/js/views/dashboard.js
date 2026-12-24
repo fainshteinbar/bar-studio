@@ -39,7 +39,7 @@ export default async function (el) {
         const r = data.monthly.find((x) => x.month === mo && x.currency === cur);
         const v = r ? Number(r.received) : 0;
         const label = `${MONTHS[Number(mo.slice(5, 7)) - 1]} ${mo.slice(0, 4)}`;
-        return `<div class="bar" role="listitem" title="${e(label)}"><span class="bar-fill" style="--h:${(v / max) * 100}%"></span>
+        return `<div class="bar" role="listitem" title="${e(label)}"><span class="bar-fill${v ? '' : ' is-zero'}" style="--h:${(v / max) * 100}%"></span>
           <span class="bar-label">${e(MONTHS[Number(mo.slice(5, 7)) - 1].slice(0, 3))}</span>
           <span class="sr-only">${e(label)}: ${v}</span></div>`;
       }).join('')}

@@ -150,9 +150,10 @@ begin
   end if;
 
   -- A line without text in the language of the document would reach the client blank.
-  if d.kind <> 'receipt' and d.lang <> 'both' and exists (
+  if d.kind <> 'receipt' and exists (
     select 1 from public.document_items i where i.document_id = d.id
-       and length(btrim(coalesce(case d.lang when 'he' then i.description_he else i.description_en end, ''))) = 0) then
+       and ((d.lang <> 'en' and length(btrim(coalesce(i.description_he, ''))) = 0)
+         or (d.lang <> 'he' and length(btrim(coalesce(i.description_en, ''))) = 0))) then
     raise exception 'A line has no text in the language of the document.' using errcode = 'P0001', hint = 'lang_missing';
   end if;
 
@@ -259,6 +260,9 @@ begin
      and issue_date >= make_date(v_year, 1, 1) and issue_date < make_date(v_year + 1, 1, 1);
   if d.replaces_id is not null then
     select * into old from public.documents where id = d.replaces_id;
+    if exists (select 1 from public.documents x where x.source_id = old.id and x.kind = 'invoice' and x.status = 'issued') then
+      raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
+    end if;
     v_last := old.issue_date;
   end if;
   if d.parent_id is not null then

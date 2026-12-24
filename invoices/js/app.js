@@ -1,7 +1,7 @@
 // App entry. Order matters: finish a magic-link sign-in (?code=...) BEFORE the hash router reads the address.
 import * as config from '../config.js';
 import { configured, OWNER_EMAIL, completeSignInFromUrl, currentSession, sendLink, signOut, sb } from './auth.js';
-import { e, guard } from './ui.js';
+import { e, guard, toast } from './ui.js';
 
 const root = document.getElementById('app');
 const RESEND_SECONDS = 60;
@@ -135,6 +135,7 @@ async function route() {
   const full = location.hash || '#/';
   if (guard.dirty && full !== currentHash) {
     if (guard.flush && await guard.flush()) guard.dirty = false;   // the draft editor saves by itself
+    else if (guard.kept) { guard.dirty = false; toast('השינויים נשמרו במכשיר הזה ויחכו בטיוטה.'); }
     else if (!window.confirm('יש שינויים שלא נשמרו. לעזוב בלי לשמור?')) {
       history.replaceState(null, '', currentHash);
       return;
