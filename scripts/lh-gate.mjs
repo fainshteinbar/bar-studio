@@ -1,6 +1,6 @@
 // Lighthouse quality gate (PLAN.md 4.10): 3 runs per page and form factor, median per metric, thresholds enforced.
 //   node scripts/lh-gate.mjs                  local build, served from the repo root (on a GitHub runner in CI)
-//   node scripts/lh-gate.mjs https://fainshteinbar.github.io/bar-studio/   the live site
+//   node scripts/lh-gate.mjs https://bfainstudio.com/   the live site
 // Gate: performance, accessibility, best practices and SEO >= 95; mobile LCP < 2.5 s; CLS < 0.02.
 // Writes shots-local/<target>/lighthouse/<page>-<ff>-<n>.json and gate.json; exit code 1 when the gate fails.
 import { spawn } from 'node:child_process';
