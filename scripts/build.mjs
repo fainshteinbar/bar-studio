@@ -102,7 +102,7 @@ const firstLocal = {};
 
 // Stylesheets are inlined: the page is one document, and an extra HTML -> CSS -> font hop before first paint
 // cost about as much as the CSS itself in PageSpeed's mobile simulation. url("../x") is rebased per page.
-const minCss = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+const minCss = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 const CSS = { base: minCss(readFileSync('assets/css/base.css', 'utf8')), site: minCss(readFileSync('assets/css/site.css', 'utf8')), guide: minCss(readFileSync('assets/css/guide.css', 'utf8')) };
 const inlineCss = (css, root) => `<style>${css.replace(/url\("\.\.\//g, `url("${root}assets/`)}</style>`;
 

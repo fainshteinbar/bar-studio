@@ -59,16 +59,36 @@
   // The wall is real buttons; the journey shows a picture of it until it has arrived. Same grid, so the swap is unseen.
   const pic = { tex: texture(), w: 16, h: 9, c: [0.5, 0.5], r: 0.1, f: [0.5, 0.5] }, sheet = document.createElement('canvas');
   let W = 0, H = 0, asp = 1, cell = null, wallOn = false, drawQueued = false;
+  // Laid once as a bare ground; then every poster is cut to its tile off the main thread and put in alone, one a frame.
+  // (Redrawing the whole sheet for each poster froze a phone for up to 0.4 s.)
+  let laid = 0, busy = false; const queue = [];
+  const putTile = () => {
+    const job = queue.shift(); if (!job) { busy = false; return; }
+    if (job.laid === laid) try {
+      sheet.width = job.w; sheet.height = job.h; const g = sheet.getContext('2d'), m = g.createLinearGradient(0, -job.y, 0, job.H - job.y);
+      m.addColorStop(0, 'rgb(7 7 28 / 0.35)'); m.addColorStop(0.45, 'rgb(7 7 28 / 0.1)'); m.addColorStop(1, 'rgb(7 7 28 / 0.95)');
+      g.fillStyle = '#07071C'; g.fillRect(0, 0, job.w, job.h); g.drawImage(job.bmp, 0, 0); g.fillStyle = m; g.fillRect(0, 0, job.w, job.h);
+      gl.bindTexture(gl.TEXTURE_2D, pic.tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, job.x, job.y, gl.RGB, gl.UNSIGNED_BYTE, sheet);
+    } catch {}
+    job.bmp.close(); requestAnimationFrame(putTile);
+  };
   const drawWall = () => {
     if (drawQueued) return; drawQueued = true;
     requestAnimationFrame(() => {
-      drawQueued = false;
-      const q = Math.min(1.5, 2048 / Math.max(W, H)), g = sheet.getContext('2d');
-      sheet.width = W * q; sheet.height = H * q; g.scale(q, q); g.fillStyle = '#07071C'; g.fillRect(0, 0, W, H);
-      const o = view.getBoundingClientRect();
-      tiles.forEach((li) => { const i = li.querySelector('img'); if (li.hidden || !i.complete || !i.naturalWidth) return; const r = li.getBoundingClientRect(), b = li.firstElementChild, crop = b.matches('.tl:not(.tl-cover)'), z = crop ? +b.style.getPropertyValue('--z') : 1, k = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight) * z, w = r.width / k, h = r.height / k, c = crop ? parseFloat(b.style.getPropertyValue('--c')) / 100 * i.naturalHeight : 0; try { g.drawImage(i, (i.naturalWidth - w) / 2, (i.naturalHeight - h) / 2 - c, w, h, r.left - o.left, r.top - o.top, r.width, r.height); } catch {} });
-      const m = g.createLinearGradient(0, 0, 0, H); m.addColorStop(0, 'rgb(7 7 28 / 0.35)'); m.addColorStop(0.45, 'rgb(7 7 28 / 0.1)'); m.addColorStop(1, 'rgb(7 7 28 / 0.95)'); g.fillStyle = m; g.fillRect(0, 0, W, H);
-      try { put(pic, sheet); } catch {}
+      drawQueued = false; const mine = ++laid, q = Math.min(1.5, (W < 700 ? 1024 : 2048) / Math.max(W, H)), TW = Math.round(W * q), TH = Math.round(H * q), g = sheet.getContext('2d');
+      sheet.width = TW; sheet.height = TH; g.fillStyle = '#07071C'; g.fillRect(0, 0, TW, TH); put(pic, sheet);
+      tiles.forEach((li) => {
+        if (li.hidden) return; const i = li.querySelector('img'); if (!i.getAttribute('src')) i.src = i.dataset.src;
+        i.decode().then(() => {
+          if (mine !== laid) return;
+          const o = view.getBoundingClientRect(), r = li.getBoundingClientRect(), b = li.firstElementChild, crop = b.matches('.tl:not(.tl-cover)'), z = crop ? +b.style.getPropertyValue('--z') : 1, k = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight) * z, c = crop ? parseFloat(b.style.getPropertyValue('--c')) / 100 * i.naturalHeight : 0;
+          // The part of the tile inside the view, in the sheet's pixels, and the same part of the poster.
+          const x = Math.max(0, Math.round((r.left - o.left) * q)), y = Math.max(0, Math.round((r.top - o.top) * q)), w = Math.min(TW, Math.round((r.right - o.left) * q)) - x, h = Math.min(TH, Math.round((r.bottom - o.top) * q)) - y;
+          if (w < 1 || h < 1) return;
+          const sx = (i.naturalWidth - r.width / k) / 2 + (x / q - (r.left - o.left)) / k, sy = (i.naturalHeight - r.height / k) / 2 - c + (y / q - (r.top - o.top)) / k;
+          return createImageBitmap(i, Math.round(sx), Math.round(sy), Math.max(1, Math.round(w / q / k)), Math.max(1, Math.round(h / q / k)), { resizeWidth: w, resizeHeight: h, resizeQuality: 'medium' }).then((bmp) => { queue.push({ laid: mine, bmp, x, y, w, h, H: TH }); if (!busy) { busy = true; requestAnimationFrame(putTile); } });
+        }).catch(() => {});
+      });
     });
   };
   const layWall = () => {
@@ -77,7 +97,7 @@
     tiles.forEach((li, i) => { li.hidden = i >= cols * rows; });
     cell = true; if (wallOn) drawWall();
   };
-  const loadWall = () => { if (wallOn) return; wallOn = true; tiles.forEach((li) => { if (li.hidden) return; const i = li.querySelector('img'); i.onload = drawWall; i.src = i.dataset.src; }); };
+  const loadWall = () => { if (wallOn) return; wallOn = true; drawWall(); };
 
   // A film covers the view; its centre stays inside the picture.
   const fit = (s) => {
@@ -130,7 +150,7 @@
     cur = cur === null || calm || Math.abs(target - cur) > 1.5 ? target : cur + (target - cur) * 0.18;
     if (Math.abs(target - cur) < 0.0005) cur = target;
     const i = Math.min(N - 1, Math.floor(cur)), u = cur - i;
-    let t = smooth(clamp((u - 0.18) / 0.82));
+    let t = smooth(clamp((u - 0.32) / 0.68));
     if (calm) t = i === N - 1 && u > 0.5 ? 1 : 0;
     const a = FILMS[i], b = FILMS[i + 1] || pic, fa = fit(a), fb = fit(b);
     warm(a); if (b !== pic) warm(b); if (cur > N - 2.3) loadWall();
@@ -175,10 +195,13 @@
   const dot = [...mark.querySelectorAll('circle,ellipse,path')].find((e) => /00c2ff/i.test(e.outerHTML));
   if (!dot) return;
   sec.classList.add('closes');
+  let cur = null, tick = 0; // the circle follows the scroll softly: one notch of a wheel is a movement, not a jump
   const close = () => {
     const r = sec.getBoundingClientRect(), held = pool.contains(document.activeElement) && document.activeElement.matches(':focus-visible'), o = pool.parentElement.getBoundingClientRect(), H = o.height, W = o.width;
-    if (r.top > H || r.bottom < 0) return;
-    const p = held ? 0 : clamp01((-r.top / Math.max(1, r.height - H) - 0.35) / 0.55), b = dot.getBoundingClientRect();
+    if (r.top > H || r.bottom < 0) { cur = null; return; }
+    const goal = held ? 0 : clamp01((-r.top / Math.max(1, r.height - H) - 0.35) / 0.55), b = dot.getBoundingClientRect();
+    cur = cur === null || held || document.documentElement.classList.contains('still') || Math.abs(goal - cur) < 0.002 ? goal : cur + (goal - cur) * 0.15; const p = cur;
+    if (cur !== goal && !tick) tick = requestAnimationFrame(() => { tick = 0; close(); });
     const x = b.left - o.left + b.width / 2, y = b.top - o.top + b.height / 2, big = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4, e = 1 - Math.pow(1 - p, 3);
     pool.style.clipPath = p ? `circle(${big + (b.width / 2 - big) * e}px at ${x}px ${y}px)` : ''; pool.classList.toggle('shut', p > 0.06); document.documentElement.classList.toggle('cta-shut', p > 0.06); /* never inert: someone on a keyboard still reaches the links, and the pool opens for them */ mark.parentElement.inert = p <= 0.06;
   };

@@ -858,7 +858,7 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
 .mk-out small { position: absolute; inset-block-end: 3.5%; font: 600 clamp(12px, 1vw, 17px)/1 var(--text); color: var(--cream); white-space: nowrap; } .mk-out small:first-child { left: 36.5%; transform: translateX(-50%); } .mk-out small:last-child { right: 17%; transform: translateX(50%); }
 @media (prefers-reduced-motion: no-preference) {
   .is-live[data-step="0"] .mk-brief span { animation: mkPop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--n) * 0.22s) both; }
-  .is-live[data-step="1"] .mk-script span { animation: mkPop 0.4s ease calc(0.35s + var(--n) * 0.4s) both; }
+  .is-live[data-step="1"] .mk-script span { animation: mkPop 0.4s ease calc(0.2s + var(--n) * 0.25s) both; }
   .is-live[data-step="3"] .mk-wave i { animation: mkBeat 0.7s ease-in-out calc(var(--h) * -1s) infinite alternate; } .is-live[data-step="3"] .mk-wave u { animation: mkHead 3.2s linear both; } .is-live[data-step="3"] .mk-edit em { animation: mkPop 0.4s ease 1s both; }
 }
 @keyframes mkPop { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
@@ -961,3 +961,11 @@ body { background: var(--void); color: var(--cream); font: 400 16px/1.6 var(--te
   .guide-entry { margin-block-start: 24px; } .unfold .more-list { display: none; }
   .make li:last-child .mk-t { padding-inline-end: 56px; }
 }
+
+/* Quick answers to a press (NN/g: about 0.1 s). */
+.pill .pill-in { transition-duration: 0.12s; } .chips a, .lang-toggle, .motion, .dive-skip, .opts span { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, scale 0.12s var(--ease-ui); }
+/* The WhatsApp circle's focus ring in two colours, so it shows over any picture. */
+.wa-float:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 3px var(--void); }
+/* A phone's headline sits on the picture's brightest part: a soft shade behind the words only. */
+@media (max-width: 899px) { .dive-shade::before { content: ""; position: absolute; inset: 0 0 auto; block-size: 46%; background: linear-gradient(rgb(7 7 28 / 0.5) 45%, rgb(7 7 28 / 0)); } }
+@media (forced-colors: active) { .proof .num, .proof .num * { forced-color-adjust: none; background: none !important; color: CanvasText !important; } .dive-nav { background: Canvas; } }
