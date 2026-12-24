@@ -55,6 +55,9 @@ const texts = (he, en) => [L !== 'en' && he ? `<p dir="auto">${e(he)}</p>` : '',
 const n = (text, cls = '') => `<bdi class="num ${cls}" dir="ltr">${e(text)}</bdi>`;
 const lines = (...xs) => xs.filter((x) => x && String(x).trim()).map((x) => `<span dir="auto">${e(x)}</span>`).join('');
 
+// A document issued before the 2027 update keeps every caption the client received. New snapshots always carry this key.
+const asIssued = (snapshot) => Boolean(snapshot) && !('terms_text_he' in snapshot);
+
 function supplierBlock(s) {
   const he = L === 'he';
   const id = s.identifier && String(s.identifier.value || '').trim()
@@ -169,8 +172,8 @@ function receiptBlock(d) {
     </div>
     <dl class="ledger">
       ${row('סכום החשבון', 'Invoice total', b.invoice_total)}
-      ${Number(b.credited) > 0 ? row('סכום שזוכה', 'Credited', b.credited) : ''}
-      ${row('שולם לפני כן', 'Paid before', b.paid_before)}
+      ${Number(b.credited) > 0 ? row(asIssued(d.snapshot) ? 'זוכה' : 'סכום שזוכה', 'Credited', b.credited) : ''}
+      ${row(...(asIssued(d.snapshot) ? ['שולם קודם', 'Paid before'] : ['שולם לפני כן', 'Paid before']), b.paid_before)}
       ${row('תשלום זה', 'This payment', b.paid_now ?? d.amount)}
       ${row('יתרה לתשלום', 'Balance due', b.open_after, 'is-strong')}
     </dl>
@@ -182,7 +185,7 @@ function notesBlock(d) {
   const blocks = [];
   if (s.project?.description) {
     blocks.push(`<div class="note">${label('פרויקט', 'Project')}<p dir="auto">${e(s.project.description)}</p>${s.project.payment_terms && !d.payment_split && !d.part
-      ? `<p class="note-sub">${label('חלוקת התשלום', 'Payment stages', 'lbl-inline')} ${n(s.project.payment_terms)}</p>` : ''}</div>`);
+      ? `<p class="note-sub">${label(...(asIssued(s) ? ['חלוקת תשלומים', 'Payment split'] : ['חלוקת התשלום', 'Payment stages']), 'lbl-inline')} ${n(s.project.payment_terms)}</p>` : ''}</div>`);
   }
   if (L === 'both' ? d.notes_he || d.notes_en : own(d.notes_he, d.notes_en)) {
     blocks.push(`<div class="note">${label('הערות', 'Notes')}${L === 'both' ? texts(d.notes_he, d.notes_en) : `<p dir="auto">${e(own(d.notes_he, d.notes_en))}</p>`}</div>`);
