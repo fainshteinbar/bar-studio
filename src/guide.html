@@ -119,6 +119,7 @@
 <dialog class="player" aria-label="{{t.d6.player_label}}" data-wa="https://wa.me/{{site.whatsapp_number}}?text=" data-wa-text="{{t.feed.wa}}" data-made="{{t.d6.made}}">
   <div class="player-box" tabindex="-1">
     <video class="player-video" controls playsinline preload="none"></video>
+    <div class="player-fail" role="alert" hidden><p>{{t.feed.fail}}</p><button type="button" class="pill pill-cream"><span class="pill-in">{{t.feed.again}}</span></button></div>
     <div class="player-meta">
       <p class="player-pitch" aria-live="polite"></p>
       <p class="player-note" hidden></p>
