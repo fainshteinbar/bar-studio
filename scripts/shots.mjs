@@ -2,7 +2,7 @@
 // (Playwright's bundled Chromium has no H.264, so videos would never play there).
 //
 //   node scripts/shots.mjs                       local build (served from the repo root)
-//   node scripts/shots.mjs https://fainshteinbar.github.io/bar-studio/    the live site
+//   node scripts/shots.mjs https://bfainstudio.com/    the live site
 //
 // Output: shots-local/<target>/<lang>-<viewport>-{fold,full}.jpg and report.json (gitignored)
 import { chromium } from 'playwright';

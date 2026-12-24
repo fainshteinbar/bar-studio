@@ -1,6 +1,6 @@
 // Functional checks for the niche rows and the embed player, in real Google Chrome (PLAN.md 4.10).
 //   node scripts/rows-check.mjs                      local build (served from the repo root)
-//   node scripts/rows-check.mjs https://fainshteinbar.github.io/bar-studio/   the live site
+//   node scripts/rows-check.mjs https://bfainstudio.com/   the live site
 // For each language at 390 and 1440 px: card size against the grid baseline, the peek of the next card, titles not
 // cut, scroll direction (Hebrew reveals more to the left, English to the right), video.currentTime advancing only for
 // cards in view and stopping when a card leaves the strip, the playing cap, arrows only on fine pointers, a focused

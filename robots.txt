@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fainshteinbar.github.io/bar-studio/sitemap.xml
+Sitemap: https://bfainstudio.com/sitemap.xml

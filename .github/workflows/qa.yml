@@ -3,7 +3,7 @@
 # player checks in Chrome, screenshots at 390 and 1440 px in both languages, and Lighthouse 3 runs per page and form
 # factor (median; performance, accessibility, best practices, SEO >= 95, mobile LCP < 2.5 s, CLS < 0.02).
 # Every check runs even when an earlier one failed, so one run reports everything.
-# Runs on pushes to the netflix-rows branch, and by hand (target "live" measures https://fainshteinbar.github.io/bar-studio/).
+# Runs on pushes to the netflix-rows branch, and by hand (target "live" measures https://bfainstudio.com/).
 name: Site QA
 
 on:
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      LIVE_URL: ${{ inputs.target == 'live' && 'https://fainshteinbar.github.io/bar-studio/' || '' }}
+      LIVE_URL: ${{ inputs.target == 'live' && 'https://bfainstudio.com/' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
