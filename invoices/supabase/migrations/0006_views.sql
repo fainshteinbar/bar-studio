@@ -28,6 +28,7 @@ select i.id,
      where x.parent_id = i.id and x.status = 'issued') t
  where i.kind = 'invoice' and i.status = 'issued';
 
+-- A fully credited (cancelled) invoice does not count: its quote can be billed again.
 create or replace view public.v_quote_status with (security_invoker = true) as
 select q.id,
        q.number,
@@ -36,20 +37,20 @@ select q.id,
        q.issue_date,
        q.valid_until,
        q.amount,
-       (select min(inv.number) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') as invoice_number,
-       case when exists (select 1 from public.documents inv
-                          where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') then 'accepted'
+       (select min(inv.number) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') as invoice_number,
+       case when exists (select 1 from public.documents inv, public.v_invoice_balances b
+                          where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') then 'accepted'
             when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
        nv.number as replaced_by_number,
        q.payment_split,
-       (select count(*) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::int as invoices_issued,
-       (select coalesce(sum(inv.amount), 0) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::numeric(14,2) as billed
+       (select count(*) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';

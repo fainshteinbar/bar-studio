@@ -6,7 +6,7 @@ import { e, m, d, n, chip, KIND, METHOD, options, toast, explainError, withBusy,
 import { docRows } from './documents.js';
 import draftView from './draft.js';
 import { sendDialog, logRows } from './send.js';
-import { stages } from '../format.js';
+import { billingPlan, totals } from '../format.js';
 
 const reload = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
 const printUrl = (id, print) => `print.html?id=${encodeURIComponent(id)}${print ? '&print=1' : ''}`;
@@ -32,14 +32,16 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
   const status = bal?.invoice_status || quote?.quote_status || 'issued';
   const open = bal ? Number(bal.balance) : 0;
   const editable = isQuote && status !== 'accepted' && status !== 'replaced';
-  // A quote paid in stages: which invoice comes next. The last one takes what is left.
-  const plan = isQuote ? stages(doc.amount, doc.payment_split) : [];
-  const billed = invoices.filter((x) => x.status === 'issued');
-  const stage = status === 'replaced' ? null : plan[billed.length];
-  const left = quote ? Number(doc.amount) - Number(quote.billed) : 0;
-  const nextSum = stage && (stage.part === plan.length ? left : stage.amount);
-  const convertText = stage ? `${billed.length ? '' : 'הלקוח אישר: '}${stage.part === 1 ? 'חשבון מקדמה' : stage.part === plan.length ? 'חשבון על היתרה' : `חשבון לתשלום ${stage.part}`}, ${m(nextSum, doc.currency)}` : 'הלקוח אישר: להפוך לחשבון';
-  const canConvert = stage ? nextSum > 0 : editable;
+  // A quote paid in stages: which invoice comes next. A cancelled invoice does not count.
+  const active = invoices.filter((x) => x.status === 'issued' && x.balance?.invoice_status !== 'cancelled');
+  const plan = isQuote && doc.payment_split ? billingPlan(doc.amount, doc.payment_split, active) : { rows: [], next: null };
+  const staged = plan.rows.length > 0;
+  const stage = status === 'replaced' ? null : plan.next;
+  const convertText = stage ? `${active.length ? '' : 'הלקוח אישר: '}${stage.part === 1 ? 'חשבון מקדמה' : stage.part === plan.rows.length ? 'חשבון על היתרה' : `חשבון לתשלום ${stage.part}`}, ${m(stage.amount, doc.currency)}` : 'הלקוח אישר: להפוך לחשבון';
+  const canConvert = staged ? Boolean(stage) : editable;
+  const nextFirst = staged && active.length > 0 && canConvert;   // the deal is on: the next invoice is the main thing
+  const drafts = invoices.filter((x) => x.status === 'draft');
+  const off = totals({ ...doc, items }).discount;
   const btn = (id2, cls, text) => `<button class="${cls}" type="button" id="${id2}">${text}</button>`;
   const text = (it) => (doc.lang === 'en' ? it.description_en || it.description_he : it.description_he || it.description_en);
 
@@ -47,23 +49,24 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
     <header class="page-head">
       <p class="eyebrow">${e(k.he)} <bdi class="num">${e(doc.number)}</bdi>${doc.revision > 1 ? ` · גרסה ${n(doc.revision)}` : ''}</p>
       <h1 class="display page-title" dir="auto">${e(client.legal_name || client.display_name || '')}</h1>
-      <p class="page-sub"><strong class="page-amount">${m(doc.amount, doc.currency)}</strong> ${chip(doc.kind, status)} <span>${d(doc.issue_date)}</span></p>
+      <p class="page-sub"><strong class="page-amount">${m(doc.amount, doc.currency)}</strong> ${staged && active.length ? `<span class="chip chip-partially_paid">חויבו ${active.length} מתוך ${plan.rows.length}</span>` : chip(doc.kind, status)} <span>${d(doc.issue_date)}</span></p>
       ${editable && next?.status === 'draft' ? `<p class="notice">גרסה ${n(next.revision)} מחכה בטיוטה ועוד לא נשלחה. <a href="#/doc/${e(next.id)}">להמשך העריכה</a></p>` : ''}
       ${status === 'replaced' ? `<p class="notice">יש גרסה חדשה יותר להצעה הזו. <a href="#/doc/${e(quote.replaced_by_id)}">מעבר לגרסה החדשה</a></p>` : ''}
-      ${status === 'accepted' && !plan.length ? `<p class="notice">ההצעה כבר הפכה לחשבון ${n(quote.invoice_number)}, ולכן אי אפשר לשנות אותה.</p>` : ''}
+      ${status === 'accepted' && !staged ? `<p class="notice">ההצעה כבר הפכה לחשבון ${n(quote.invoice_number)}, ולכן אי אפשר לשנות אותה.</p>` : ''}
     </header>
     <div class="doc-layout">
       <aside class="doc-side">
         <div class="side-actions">
-          ${btn('send', 'pill pill-cyan', 'שליחה ללקוח')}
+          ${nextFirst ? btn('convert', 'pill pill-cyan is-wide', convertText) : ''}
+          ${status === 'replaced' ? '' : btn('send', nextFirst ? 'pill pill-ink' : 'pill pill-cyan', 'שליחה ללקוח')}
           <a class="pill pill-ink" href="${printUrl(doc.id, true)}" target="_blank" rel="noopener">שמירה כ־PDF</a>
-          ${canConvert ? btn('convert', 'pill pill-ghost', convertText) : ''}
+          ${canConvert && !nextFirst ? btn('convert', 'pill pill-ghost', convertText) : ''}
           ${editable ? btn('edit', 'pill pill-ghost', 'עריכת ההצעה') : ''}
           ${isInvoice && open > 0 && status !== 'cancelled' ? btn('receipt', 'pill pill-ghost', 'קבלה על תשלום') + btn('remind', 'pill pill-ghost', 'תזכורת לתשלום') : ''}
           ${isInvoice && status !== 'cancelled' ? btn('credit', 'pill pill-ghost', 'הודעת זיכוי') : ''}
           ${btn('duplicate', 'pill pill-ghost', 'שכפול למסמך חדש')}
         </div>
-        ${plan.length ? `<dl class="facts" id="plan"><div class="facts-head"><dt>תשלומים</dt></div>${plan.map((s, i) => { const inv = invoices[i]; return `<div><dt>${e(s.he)}, ${n(`${s.percent}%`)}${inv ? `<br><a href="#/doc/${e(inv.id)}">${inv.number ? n(inv.number) : 'טיוטת חשבון'}</a> ${chip('invoice', inv.balance?.invoice_status || 'draft')}` : ''}</dt><dd>${m(inv?.amount ?? (s.part === plan.length ? left - (billed.length < i ? plan.slice(billed.length, i).reduce((a, x) => a + x.amount, 0) : 0) : s.amount), doc.currency)}</dd></div>`; }).join('')}</dl>` : ''}
+        ${staged ? `<dl class="facts" id="plan"><div class="facts-head"><dt>תשלומים</dt></div>${plan.rows.map((s) => { const inv = s.invoice || drafts.find((x) => x.part === s.part); return `<div><dt>${e(s.he)}, ${n(`${s.percent}%`)}${inv ? `<br><a href="#/doc/${e(inv.id)}">${inv.number ? n(inv.number) : 'טיוטת חשבון'}</a> ${chip('invoice', inv.balance?.invoice_status || 'draft')}` : ''}</dt><dd>${m(s.amount, doc.currency)}</dd></div>`; }).join('')}</dl>` : ''}
         ${bal ? `<dl class="facts">
           <div class="is-strong"><dt>${open < 0 ? 'להחזיר ללקוח' : 'נשאר לתשלום'}</dt><dd>${m(Math.abs(open), doc.currency)}</dd></div>
           <div><dt>סכום החשבון</dt><dd>${m(bal.amount, doc.currency)}</dd></div>
@@ -71,7 +74,7 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
           ${Number(bal.credited) ? `<div><dt>זוכה</dt><dd>${m(bal.credited, doc.currency)}</dd></div>` : ''}
           ${doc.due_date ? `<div><dt>לתשלום עד</dt><dd>${d(doc.due_date)}${bal.is_overdue ? ' <span class="warn">באיחור</span>' : ''}</dd></div>` : ''}
         </dl>` : ''}
-        ${items.length ? `<dl class="facts facts-lines"><div class="facts-head"><dt>פירוט</dt></div>${items.map((it) => `<div><dt dir="auto">${e(text(it))}</dt><dd>${m(it.line_total, doc.currency)}</dd></div>`).join('')}</dl>` : ''}
+        ${items.length ? `<dl class="facts facts-lines"><div class="facts-head"><dt>פירוט</dt></div>${items.map((it) => `<div><dt dir="auto">${e(text(it))}</dt><dd>${m(it.line_total, doc.currency)}</dd></div>`).join('')}${off ? `<div><dt>הנחה</dt><dd>${m(-off, doc.currency)}</dd></div>` : ''}</dl>` : ''}
         <div id="log">${logRows(log, (at) => new Date(at).toLocaleDateString('en-GB').replaceAll('/', '.'))}</div>
         ${quote ? `<dl class="facts"><div><dt>בתוקף עד</dt><dd>${d(quote.valid_until)}</dd></div></dl>` : ''}
         ${replaces ? `<p class="side-note">מחליפה את <a href="#/doc/${e(replaces.id)}">גרסה ${n(replaces.revision)}</a> מיום ${d(replaces.issue_date)}.</p>` : ''}
@@ -96,9 +99,9 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
   act('#duplicate', 'משכפל', async () => { const c = await api.duplicateDocument(doc.id); location.hash = `#/doc/${c.id}`; });
   act('#convert', 'ממיר', async () => { const c = await api.convertQuote(doc.id); location.hash = `#/doc/${c.id}`; });
   act('#credit', 'יוצר', async () => { const c = await api.createCreditNote(doc); location.hash = `#/doc/${c.id}`; });
-  const send = (purpose) => sendDialog(doc, { purpose, balance: open, client: clients.find((c) => c.id === doc.client_id), log, pdfUrl: printUrl(doc.id, true),
+  const send = (purpose) => sendDialog(doc, { purpose, status, balance: bal ? open : undefined, client: clients.find((c) => c.id === doc.client_id), log, pdfUrl: printUrl(doc.id, true),
     onLogged: () => { const box = el.querySelector('#log'); if (box) box.innerHTML = logRows(log, (at) => new Date(at).toLocaleDateString('en-GB').replaceAll('/', '.')); } });
-  el.querySelector('#send').addEventListener('click', () => send('send'));
+  el.querySelector('#send')?.addEventListener('click', () => send('send'));
   el.querySelector('#remind')?.addEventListener('click', () => send('reminder'));
   el.querySelector('#receipt')?.addEventListener('click', () => receiptDialog(doc, bal, projects));
   return () => preview.destroy();
@@ -107,7 +110,7 @@ async function issuedView(el, { doc, items, parent, projects, clients, replaces 
 // One click from an invoice: amount (suggested from the payment terms), method, the date the money arrived.
 async function receiptDialog(invoice, bal, projects) {
   const project = projects.find((p) => p.id === invoice.project_id);
-  const parts = paymentParts(project?.payment_terms);
+  const parts = invoice.part ? null : paymentParts(project?.payment_terms);   // a stage is paid whole
   const balance = Number(bal.balance);
   const suggested = parts ? Math.min(balance, Math.round((Number(invoice.amount) / parts) * 100) / 100) : balance;
   await openDialog({

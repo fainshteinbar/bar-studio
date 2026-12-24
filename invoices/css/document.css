@@ -121,6 +121,10 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 .before, .stages { inline-size: 58%; margin-inline-start: auto; padding-inline: 6mm; }
 .before { margin-block-start: 5mm; }
 .before .ledger-row:last-child { border-block-end: 0; }
+.sum-block { break-inside: avoid; }
+.stages.is-long .ledger-row { padding-block: 1.4mm; }
+.pay-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.pay-head .num { font-size: 8pt; }
 .total.has-before { margin-block-start: 2mm; }
 .stages { margin-block-start: 6mm; break-inside: avoid; }
 .stages .ledger-row:last-child { border-block-end: 0; }

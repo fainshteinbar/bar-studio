@@ -4,11 +4,11 @@ import * as api from '../api.js';
 import { e, n, openDialog, toast } from '../ui.js';
 import { messageText, messageSubject, waLink, waNumber, mailLink } from '../message.js';
 
-export async function sendDialog(doc, { purpose = 'send', balance, client, log = [], pdfUrl, onLogged }) {
+export async function sendDialog(doc, { purpose = 'send', balance, status, client, log = [], pdfUrl, onLogged }) {
   const reminder = purpose === 'reminder';
   let tone = reminder && log.some((x) => x.purpose === 'reminder') ? 'firm' : 'gentle';
   const texts = {};
-  const text = () => (texts[tone] ??= messageText(doc, { purpose, tone, balance }));
+  const text = () => (texts[tone] ??= messageText(doc, { purpose, tone, balance, status }));
   const email = client?.email || doc.snapshot?.client?.email || '';
   const phone = waNumber(client?.phone);
   const edit = `<a href="#/clients/${e(doc.client_id)}" data-close>להוסיף</a>`;
@@ -48,7 +48,7 @@ export async function sendDialog(doc, { purpose = 'send', balance, client, log =
   dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
   dlg.querySelectorAll('[data-via]').forEach((b) => b.addEventListener('click', async () => {
     if (b.dataset.via === 'copy') {
-      try { await navigator.clipboard.writeText(area.value); toast('ההודעה הועתקה.'); } catch { area.select(); toast('לא הצלחתי להעתיק. הטקסט מסומן, אפשר להעתיק ידנית.', { error: true }); return; }
+      try { await navigator.clipboard.writeText(area.value); toast('ההודעה הועתקה.'); b.textContent = 'הועתק'; setTimeout(() => { b.textContent = 'העתקה'; }, 2000); } catch { area.select(); toast('לא הצלחתי להעתיק. הטקסט מסומן, אפשר להעתיק ידנית.', { error: true }); return; }
     }
     // The log is a help, not a condition: the message opens even if it cannot be written.
     api.logMessage(doc.id, purpose, b.dataset.via).then((row) => { log.unshift(row); onLogged?.(); }).catch(() => {});

@@ -366,3 +366,11 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
 .facts .facts-head dt { font-weight: 700; color: var(--ink); }
 .facts dt a { font-size: 0.9rem; }
 #log:empty { display: none; }
+#msg { unicode-bidi: plaintext; text-align: start; }
+.toasts[popover] { inset-block-start: auto; inline-size: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+.side-actions .is-wide, .side-actions .pill-ink:only-child { grid-column: 1 / -1; }
+.side-actions .pill-cyan.is-wide + .pill-ink { grid-column: auto; }
+@media (max-width: 480px) {
+  .discount { grid-template-columns: minmax(0, 1fr) 44px; }
+  .discount .seg { grid-area: 2 / 1 / 3 / -1; }
+}

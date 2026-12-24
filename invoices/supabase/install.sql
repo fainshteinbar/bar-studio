@@ -570,6 +570,15 @@ as $$
    where parent_id = p_invoice_id and status = 'issued'
 $$;
 
+-- The invoices a quote really has: issued, and not cancelled by a full credit note.
+create or replace function app.active_invoices(p_quote_id uuid) returns setof public.documents
+language sql stable set search_path = ''
+as $$
+  select x.* from public.documents x
+   where x.source_id = p_quote_id and x.kind = 'invoice' and x.status = 'issued'
+     and (select t.credited from app.invoice_totals(x.id) t) < x.amount
+$$;
+
 revoke all on all functions in schema app from public, anon, authenticated;
 grant execute on function app.is_owner() to authenticated;
 grant execute on function app.today() to authenticated;   -- views use it; it only reads the clock
@@ -683,8 +692,14 @@ begin
     select * into src from public.documents where id = d.source_id and status = 'issued' for update;
     -- One quote, one invoice; a quote paid in stages, one invoice per stage.
     if d.kind = 'invoice' and src.kind = 'quote' and exists (
-      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued'
-         and coalesce(x.part, 0) = coalesce(d.part, 0)) then
+      select 1 from public.documents x where x.replaces_id = src.id and x.status = 'issued') then
+      raise exception 'Quote % has a newer version.', src.number using errcode = 'P0001', hint = 'quote_replaced';
+    end if;
+    if d.kind = 'invoice' and src.kind = 'quote' and src.currency <> d.currency then
+      raise exception 'Currency % does not match quote % (%).', d.currency, src.number, src.currency using errcode = 'P0001', hint = 'quote_currency';
+    end if;
+    if d.kind = 'invoice' and src.kind = 'quote' and exists (
+      select 1 from app.active_invoices(src.id) x where coalesce(x.part, 0) = coalesce(d.part, 0)) then
       raise exception 'Quote % already became an invoice.', src.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -692,7 +707,7 @@ begin
   -- A new version takes the place of an issued quote that has not become an invoice.
   if d.replaces_id is not null then
     select * into old from public.documents where id = d.replaces_id for update;
-    if exists (select 1 from public.documents x where x.source_id = old.id and x.kind = 'invoice' and x.status = 'issued') then
+    if exists (select 1 from app.active_invoices(old.id)) then
       raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -785,7 +800,7 @@ begin
      and issue_date >= make_date(v_year, 1, 1) and issue_date < make_date(v_year + 1, 1, 1);
   if d.replaces_id is not null then
     select * into old from public.documents where id = d.replaces_id;
-    if exists (select 1 from public.documents x where x.source_id = old.id and x.kind = 'invoice' and x.status = 'issued') then
+    if exists (select 1 from app.active_invoices(old.id)) then
       raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
     v_last := old.issue_date;
@@ -818,17 +833,23 @@ as $$
 declare
   d public.documents;
   n public.documents;
+  v_quote uuid;
 begin
   perform app.require_owner();
   select * into d from public.documents where id = p_id;
   if not found then
     raise exception 'Document not found.' using errcode = 'P0002', hint = 'validation';
   end if;
+  -- A copy of a cancelled invoice takes its place, so the quote knows that this part is billed.
+  if d.kind = 'invoice' and d.status = 'issued' and (select t.credited from app.invoice_totals(d.id) t) >= d.amount then
+    select q.id into v_quote from public.documents q where q.id = d.source_id and q.kind = 'quote';
+  end if;
   insert into public.documents (kind, client_id, project_id, parent_id, source_id, currency, amount,
-                                payment_method, label_he, label_en, notes_he, notes_en, lang, discount_type, discount_value, payment_split)
-  values (d.kind, d.client_id, d.project_id, d.parent_id, d.id, d.currency,
+                                payment_method, label_he, label_en, notes_he, notes_en, lang, discount_type, discount_value, payment_split, part)
+  values (d.kind, d.client_id, d.project_id, d.parent_id, coalesce(v_quote, d.id), d.currency,
           case when d.kind = 'receipt' then d.amount end,
-          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang, d.discount_type, d.discount_value, d.payment_split)
+          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang, d.discount_type, d.discount_value, d.payment_split,
+          case when v_quote is not null then d.part end)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -888,8 +909,8 @@ begin
     select count(*) + 1 into v_seq from public.documents where parent_id = inv.id and kind = 'receipt';
     if inv.part is not null and p_amount = v_balance and v_paid = 0 then
       -- The invoice itself is one stage of a quote, and this pays all of it.
-      v_he := case when inv.part = 1 then format('מקדמה 1 מתוך %s', v_parts) else format('תשלום %s מתוך %s', inv.part, v_parts) end;
-      v_en := case when inv.part = 1 then format('Advance payment 1 of %s', v_parts) else format('Payment %s of %s', inv.part, v_parts) end;
+      v_he := case when inv.part = 1 then 'מקדמה' when inv.part = v_parts then 'יתרה' else format('תשלום %s מתוך %s', inv.part, v_parts) end;
+      v_en := case when inv.part = 1 then 'Advance payment' when inv.part = v_parts then 'Balance' else format('Payment %s of %s', inv.part, v_parts) end;
     elsif inv.part is not null then
       v_he := 'תשלום חלקי';
       v_en := 'Partial payment';
@@ -929,6 +950,7 @@ declare
   n public.documents;
   v_split int[];
   v_part int;
+  v_done int;
   v_billed numeric;
   v_amount numeric;
   v_he text;
@@ -946,16 +968,20 @@ begin
     raise exception 'Quote % has a newer version.', q.number using errcode = 'P0001', hint = 'quote_replaced';
   end if;
   v_split := string_to_array(q.payment_split, '/')::int[];
-  select count(*) + 1, coalesce(sum(x.amount), 0) into v_part, v_billed
-    from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued';
-  if v_part > coalesce(array_length(v_split, 1), 1) then
+  -- The first stage that has no invoice.
+  select min(p) into v_part from generate_series(1, coalesce(array_length(v_split, 1), 1)) p
+   where not exists (select 1 from app.active_invoices(q.id) x where coalesce(x.part, 1) = p);
+  select count(*), coalesce(sum(x.amount), 0) into v_done, v_billed from app.active_invoices(q.id) x;
+  if v_part is null or (v_split is null and v_done > 0) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
   select * into n from public.documents where source_id = q.id and kind = 'invoice' and status = 'draft' order by created_at limit 1;
   if found then return n; end if;   -- pressed before: back to the same draft
 
   if v_split is not null then
-    v_amount := case when v_part = array_length(v_split, 1) then q.amount - v_billed else round(q.amount * v_split[v_part] / 100, 2) end;
+    -- The last invoice that is missing takes what is left; no stage ever bills more than that.
+    v_amount := case when v_done = array_length(v_split, 1) - 1 then q.amount - v_billed
+                     else least(round(q.amount * v_split[v_part] / 100, 2), q.amount - v_billed) end;
     if v_amount <= 0 then
       raise exception 'Quote % is already billed in full.', q.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
@@ -1042,7 +1068,7 @@ begin
   if not found or q.kind <> 'quote' or q.status <> 'issued' then
     raise exception 'Only an issued quote can get a new version.' using errcode = 'P0001', hint = 'validation';
   end if;
-  if exists (select 1 from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued') then
+  if exists (select 1 from app.active_invoices(q.id)) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
   select * into n from public.documents where replaces_id = q.id;
@@ -1118,6 +1144,7 @@ select i.id,
      where x.parent_id = i.id and x.status = 'issued') t
  where i.kind = 'invoice' and i.status = 'issued';
 
+-- A fully credited (cancelled) invoice does not count: its quote can be billed again.
 create or replace view public.v_quote_status with (security_invoker = true) as
 select q.id,
        q.number,
@@ -1126,20 +1153,20 @@ select q.id,
        q.issue_date,
        q.valid_until,
        q.amount,
-       (select min(inv.number) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') as invoice_number,
-       case when exists (select 1 from public.documents inv
-                          where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') then 'accepted'
+       (select min(inv.number) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') as invoice_number,
+       case when exists (select 1 from public.documents inv, public.v_invoice_balances b
+                          where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled') then 'accepted'
             when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
        nv.number as replaced_by_number,
        q.payment_split,
-       (select count(*) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::int as invoices_issued,
-       (select coalesce(sum(inv.amount), 0) from public.documents inv
-         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::numeric(14,2) as billed
+       (select count(*) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from public.documents inv, public.v_invoice_balances b
+         where inv.source_id = q.id and b.id = inv.id and b.invoice_status <> 'cancelled')::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';

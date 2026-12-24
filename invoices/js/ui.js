@@ -53,8 +53,11 @@ export function toast(message, { error = false } = {}) {
     toastRoot = document.createElement('div');
     toastRoot.className = 'toasts';
     toastRoot.setAttribute('aria-live', 'polite');
+    toastRoot.popover = 'manual';
     document.body.append(toastRoot);
   }
+  // The top layer again, so a message is never hidden behind an open dialog.
+  try { if (toastRoot.matches(':popover-open')) toastRoot.hidePopover(); toastRoot.showPopover(); } catch { /* older browser: it stays on the page */ }
   const t = document.createElement('div');
   t.className = `toast${error ? ' is-error' : ''}`;
   t.setAttribute('role', error ? 'alert' : 'status');
@@ -76,6 +79,7 @@ const LEADS = {
   lang_missing: 'חסר תיאור בשפת המסמך באחת השורות.',
   discount: 'ההנחה לא יכולה להיות כל הסכום או יותר.',
   quote_accepted: 'ההצעה הזו כבר הפכה לחשבון.',
+  quote_currency: 'המטבע של החשבון חייב להיות המטבע של ההצעה.',
   quote_replaced: 'יש להצעה הזו גרסה חדשה יותר.',
   stale: 'הטיוטה השתנתה בחלון אחר. רענן את הדף כדי לראות את הגרסה האחרונה.',
 };
@@ -116,14 +120,16 @@ export async function withBusy(button, busyLabel, fn) {
 // ---- Dialog ----
 // openDialog({ title, body (html), actions: [{ label, kind: 'primary'|'ghost'|'danger', value, onClick(dialog, button) }] })
 // Resolves with the value of the action that closed it, or null on Escape / backdrop.
+let dialogNo = 0;
 export function openDialog({ title, body, actions = [], wide = false, focus = true }) {
   return new Promise((resolve) => {
     const dlg = document.createElement('dialog');
     dlg.className = `dialog${wide ? ' dialog-wide' : ''}`;
     const opener = document.activeElement;
-    dlg.setAttribute('aria-labelledby', 'dialog-title');
+    const titleId = `dialog-title-${dialogNo += 1}`;
+    dlg.setAttribute('aria-labelledby', titleId);
     dlg.innerHTML = `<form method="dialog" class="dialog-in">
-      <h2 class="dialog-title" id="dialog-title">${e(title)}</h2>
+      <h2 class="dialog-title" id="${titleId}">${e(title)}</h2>
       <div class="dialog-body">${body}</div>
       <div class="dialog-actions">${actions.map((a, i) =>
         `<button type="${a.onClick ? 'button' : 'submit'}" class="pill ${a.kind === 'primary' ? 'pill-cyan' : a.kind === 'danger' ? 'pill-danger' : 'pill-ghost'}" data-i="${i}" value="${e(a.value ?? '')}">${e(a.label)}</button>`).join('')}</div>
@@ -143,7 +149,13 @@ export function openDialog({ title, body, actions = [], wide = false, focus = tr
         result = a.value ?? null;
       }
     });
-    dlg.addEventListener('close', () => { dlg.querySelector('#dialog-title')?.removeAttribute('id'); setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
+    // Enter in a field does what the main button does; it never closes the dialog and loses what was typed.
+    dlg.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' || ev.isComposing || !ev.target.matches('input, select')) return;
+      ev.preventDefault();
+      dlg.querySelector('.dialog-actions .pill-cyan')?.click();
+    });
+    dlg.addEventListener('close', () => { setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
     dlg.showModal();
     if (focus) dlg.querySelector('input, select, textarea')?.focus();
   });

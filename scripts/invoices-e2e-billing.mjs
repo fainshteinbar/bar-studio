@@ -74,7 +74,7 @@ await step('a saved service fills the text and the price; a line can be saved fr
   await dialog().getByRole('button', { name: 'שמירה' }).click();
   await dialog().getByText('חסר מחיר').waitFor();
   await page.fill('#sv-price', '4500');
-  await dialog().getByRole('button', { name: 'שמירה' }).click();
+  await page.press('#sv-price', 'Enter');
   await page.locator('.picks .row', { hasText: '4,500.00' }).waitFor();
   await page.goto(`${APP}#/new?client=${ids.client}&kind=quote`);
   await page.getByRole('button', { name: 'המשך' }).click();
@@ -151,6 +151,10 @@ await step('send and remind: the right words, the right number, and a log that s
   const [pop] = await Promise.all([page.waitForEvent('popup'), page.click('#via-whatsapp')]);
   await pop.close();
   await page.locator('#msg-log', { hasText: 'תזכורת' }).waitFor({ state: 'attached' });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await dialog().getByRole('button', { name: 'העתקה' }).click();
+  await toast('ההודעה הועתקה');
+  assert.ok(await page.evaluate(() => { const r = document.querySelector('.toast').getBoundingClientRect(); return document.querySelector('.toasts').matches(':popover-open') && r.bottom <= innerHeight && r.top > 0; }), 'the message is above the dialog');
   await dialog().getByRole('button', { name: 'סגירה' }).click();
   await page.click('#send');
   assert.match(await dialog().locator('#msg').inputValue(), /מצורף החשבון INV-/);

@@ -51,7 +51,7 @@ test('payment in stages: one invoice per stage, in order, adding up to the quote
     const st = await db.one('select * from public.v_quote_status where id = $1', [q]);
     assert.equal(st.quote_status, 'accepted'); assert.equal(st.invoices_issued, i);
     const r = await db.one(`select * from public.create_receipt_from_invoice($1, $2, 'bank_transfer', '2026-12-24')`, [done.id, done.amount]);
-    assert.equal(r.label_he, i === 1 ? 'מקדמה 1 מתוך 3' : `תשלום ${i} מתוך 3`);
+    assert.equal(r.label_he, ['מקדמה', 'תשלום 2 מתוך 3', 'יתרה'][i - 1]);
   }
   assert.deepEqual(amounts, [330, 330, 340.01]);
   await rejects(convert(db, q), { hint: 'quote_accepted' });
@@ -104,4 +104,65 @@ test('services and the message log: the owner only; the log cannot be edited', a
   });
   await rejects(db.with('anon', () => db.rows('select * from public.services')), {});
   await db.close();
+});
+
+test('no stage bills more than what is left, and a cancelled stage can be billed again', async () => {
+  const db = await freshDb();
+  const c = await db.client();
+  const { billingPlan } = await import('../../invoices/js/format.js');
+  const quote = async (split, sum = 1000) => { const q = await db.draft({ client: c, kind: 'quote', lines: [[1, sum]] }); await set(db, q, `payment_split = '${split}'`); await issue(db, q); return q; };
+  const active = (q) => db.rows('select x.part, x.amount from public.documents x join public.v_invoice_balances b on b.id = x.id where x.source_id = $1 and b.invoice_status <> $2', [q, 'cancelled']);
+  const bill = async (q, split, change) => {
+    const planned = billingPlan(1000, split, await active(q)).next;
+    const d = await convert(db, q);
+    assert.equal(planned.part, d.part);
+    if (change) await db.rows('update public.document_items set unit_price = $2 where document_id = $1', [d.id, change]);
+    const done = await issue(db, d.id);
+    if (!change) assert.equal(Number(done.amount), planned.amount, 'the screen and the database agree');
+    return done;
+  };
+  const a = await quote('30/40/30');
+  await bill(a, '30/40/30', 900);
+  assert.equal(Number((await bill(a, '30/40/30')).amount), 100);
+  await rejects(convert(db, a), { hint: 'quote_accepted' });
+  assert.equal(billingPlan(1000, '30/40/30', await active(a)).next, null);
+
+  const b = await quote('50/50');
+  const first = await bill(b, '50/50');
+  await bill(b, '50/50');
+  const cn = await db.draft({ kind: 'credit_note', client: c, parent: first.id, lines: [[1, 500]] });
+  await issue(db, cn);
+  const copy = await db.one('select * from public.duplicate_document($1)', [first.id]);
+  assert.equal(copy.source_id, b); assert.equal(copy.part, 1);
+  assert.equal((await convert(db, b)).id, copy.id, 'the copy is the same draft the quote opens');
+  await issue(db, copy.id);
+  await rejects(convert(db, b), { hint: 'quote_accepted' });
+  assert.equal(Number((await db.one('select billed from public.v_quote_status where id = $1', [b])).billed), 1000);
+  await db.close();
+});
+
+test('an invoice draft of a replaced quote, or in another currency, is refused', async () => {
+  const db = await freshDb();
+  const c = await db.client();
+  const q = await db.issued({ kind: 'quote', client: c, issue_date: '2026-12-01' });
+  const inv = await convert(db, q.id);
+  await set(db, inv.id, `currency = 'USD'`);
+  await rejects(issue(db, inv.id), { hint: 'quote_currency' });
+  await set(db, inv.id, `currency = 'ILS'`);
+  await issue(db, (await db.one('select * from public.revise_quote($1)', [q.id])).id);
+  await rejects(issue(db, inv.id), { hint: 'quote_replaced' });
+  await db.close();
+});
+
+test('messages say only what is true', async () => {
+  const { messageText, waNumber } = await import('../../invoices/js/message.js');
+  const inv = { kind: 'invoice', number: 'INV-1', currency: 'ILS', amount: 5200, lang: 'he', snapshot: { client: { contact: 'דנה לוי' } } };
+  const remind = (due, lang = 'he') => messageText({ ...inv, due_date: due, lang }, { purpose: 'reminder', tone: 'firm', balance: 100 });
+  assert.match(remind('2099-01-07'), /לתשלום עד 07\.01\.2099/); assert.match(remind('2020-01-07'), /היה 07\.01\.2020/);
+  assert.match(remind('2099-01-07', 'en'), /, due on 7 Jan 2099/);
+  assert.match(messageText(inv, { purpose: 'send', balance: 2600 }), /נשאר לתשלום: ₪2,600/);
+  assert.match(messageText(inv, { purpose: 'send', balance: 0 }), /שולם במלואו/);
+  const q = { ...inv, kind: 'quote' };
+  assert.match(messageText(q, { purpose: 'send', status: 'open' }), /לאשר/); assert.doesNotMatch(messageText(q, { purpose: 'send', status: 'accepted' }), /לאשר/);
+  for (const p of ['050-123-4567', '+972 50 123 4567', '+972 (0)50-123-4567', '00972501234567']) assert.equal(waNumber(p), '972501234567');
 });

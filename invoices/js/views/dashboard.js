@@ -59,7 +59,7 @@ export default async function (el) {
 
     ${data.overdue.length ? `<section class="section" aria-labelledby="late-title">
       <div class="section-head"><h2 id="late-title">עבר מועד התשלום</h2></div>
-      ${docRows(data.overdue)}
+      ${docRows(data.overdue, { owed: true })}
     </section>` : ''}
 
     <section class="section" aria-labelledby="open-title">

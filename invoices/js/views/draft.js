@@ -25,6 +25,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
   const isReceipt = doc.kind === 'receipt';
   const pickable = doc.kind === 'invoice' || doc.kind === 'quote';
   const isVersion = doc.revision > 1;
+  const ofQuote = doc.kind === 'invoice' && source?.kind === 'quote';   // its currency is the quote's
   const issueLabel = isVersion ? `שמירת גרסה ${doc.revision}` : 'הנפקה';
 
   const fromServer = (d, its) => ({
@@ -54,7 +55,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
   }
   if (!isReceipt && !state.items.length) state.items.push(newLine());
 
-  const lineTotal = (it) => { const q = parseAmount(it.qty); const p = parseAmount(it.unit_price); return (q > 0 && p >= 0) ? Math.round(q * p * 100) / 100 : 0; };
+  const lineTotal = (it) => { const q = parseAmount(it.qty); const p = parseAmount(it.unit_price); return (q > 0 && p >= 0) ? Math.round((Math.round(q * 100) * Math.round(p * 100)) / 100) / 100 : 0; };
   // The discount as the paper and the database see it: only when it is on and has a value.
   const discount = () => { const v = parseAmount(state.discount_value); return state.has_discount && v > 0 ? { discount_type: state.discount_type, discount_value: v } : { discount_type: null, discount_value: null }; };
   const all = () => totals({ items: state.items.map((it) => ({ line_total: lineTotal(it) })), ...discount() });
@@ -104,7 +105,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
           <div class="line-actions">
             <button class="pill pill-ghost pill-sm" type="button" id="add-line">+ שורה</button>
             ${pickable ? '<button class="pill pill-ghost pill-sm" type="button" id="services">שירותים שמורים</button>' : ''}
-            ${pickable ? '<button class="pill pill-ghost pill-sm" type="button" id="add-discount">+ הנחה</button>' : ''}
+            ${pickable && !doc.part ? '<button class="pill pill-ghost pill-sm" type="button" id="add-discount">+ הנחה</button>' : ''}
           </div>
           <div class="discount" id="discount" hidden>
             <div class="field"><label for="f-disc">הנחה</label><input id="f-disc" data-k="discount_value" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(state.discount_value)}"></div>
@@ -140,7 +141,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
               <p class="hint">ריק: ${n(settings.default_quote_valid_days)} ימים מההנפקה.</p></div>` : ''}
           </div>
           ${pickable ? `<div class="field-row"><div class="field"><label for="f-cur">מטבע</label>
-              <select id="f-cur" data-k="currency">${options([['ILS', 'שקל ₪'], ['USD', 'דולר $'], ['EUR', 'אירו €'], ['THB', 'באט ฿']].filter(([c]) => CURRENCIES.includes(c)), state.currency)}</select></div>
+              <select id="f-cur" data-k="currency"${ofQuote ? ' disabled' : ''}>${options([['ILS', 'שקל ₪'], ['USD', 'דולר $'], ['EUR', 'אירו €'], ['THB', 'באט ฿']].filter(([c]) => CURRENCIES.includes(c)), state.currency)}</select></div>
             <div class="field"><label for="f-project">פרויקט <span class="muted">(לא חובה)</span></label><select id="f-project" data-k="project_id"></select></div></div>` : ''}
           <div class="field" data-l="he"><label for="f-nhe">הערה במסמך</label><textarea id="f-nhe" data-k="notes_he" rows="2" dir="rtl">${e(state.notes_he)}</textarea></div>
           <div class="field" data-l="en"><label for="f-nen">הערה באנגלית</label><textarea id="f-nen" data-k="notes_en" rows="2" dir="ltr" lang="en">${e(state.notes_en)}</textarea></div>
@@ -355,7 +356,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     }
     if (t.dataset.k === 'project_id') {
       const p = projects.find((x) => x.id === state.project_id);
-      if (p && p.currency !== state.currency) { state.currency = p.currency; $('#f-cur').value = p.currency; drawItems(); }
+      if (p && p.currency !== state.currency && !ofQuote) { state.currency = p.currency; $('#f-cur').value = p.currency; drawItems(); }
     }
     if (t.dataset.k === 'lang') { drawLang(); drawItems(); }
     if (t.dataset.k === 'currency') drawItems();

@@ -64,3 +64,26 @@ export function stages(total, split) {
       en: i === 0 ? 'Advance payment' : last ? 'Balance' : `Payment ${i + 1} of ${parts.length}` };
   });
 }
+
+// A quote paid in stages, against the invoices it already has (issued and not cancelled).
+// The same rule as convert_quote_to_invoice: the first stage without an invoice is next, the last one missing takes what is left.
+export function billingPlan(total, split, active = []) {
+  const list = stages(total, split);
+  let left = Math.round(Number(total) * 100) - active.reduce((a, x) => a + Math.round(Number(x.amount) * 100), 0);
+  const missing = list.filter((s) => !active.some((x) => x.part === s.part));
+  const rows = list.map((s) => {
+    const invoice = active.find((x) => x.part === s.part);
+    if (invoice) return { ...s, amount: Number(invoice.amount), invoice };
+    const c = s === missing.at(-1) ? left : Math.min(Math.round(s.amount * 100), left);
+    left -= c;
+    return { ...s, amount: Math.max(0, c) / 100 };
+  });
+  const next = rows.find((r) => !r.invoice);
+  return { rows, next: next && next.amount > 0 ? next : null };
+}
+
+// Dates in English are written with the month's name: 07.01 is July to some readers.
+export function dateEn(value) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''));
+  return m ? `${Number(m[3])} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1]} ${m[1]}` : '';
+}

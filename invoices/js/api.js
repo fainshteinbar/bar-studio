@@ -73,6 +73,7 @@ export const quoteStatus = async (id) => ok(await sb.from('v_quote_status').sele
 // The invoices of a quote, in order, each with what is still open.
 export async function quoteInvoices(id) {
   const rows = ok(await sb.from('documents').select('id, number, part, amount, status').eq('source_id', id).eq('kind', 'invoice').order('created_at'));
+  // With its balance: a cancelled one does not count.
   return Promise.all(rows.map(async (r) => ({ ...r, balance: r.status === 'issued' ? await invoiceBalance(r.id) : null })));
 }
 
