@@ -12,6 +12,9 @@
   const io = new IntersectionObserver((es) => { es.forEach((e) => { const v = e.target.matches('video') ? e.target : e.target.querySelector('video[data-alive]'); seen[e.isIntersecting ? 'add' : 'delete'](v); }); sync(); }, { rootMargin: '10% 0px' });
   vids.forEach((v) => {
     v.muted = true;
+    // Safari's engine gets stuck when a clip under three seconds loops by itself (it jumps back hundreds of times and
+    // may ignore a pause), so the loop is ours: it ends, and begins again if it is still wanted.
+    v.loop = false; v.addEventListener('ended', sync);
     v.addEventListener('playing', () => { v.closest('.num')?.classList.add('has-film'); v.classList.add('on'); }, { once: true });
     io.observe(v.closest('.mk-stage') || v);
   });

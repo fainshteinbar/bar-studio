@@ -51,10 +51,10 @@
     return x;
   };
   const put = (s, src) => { gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); };
-  for (const s of FILMS) { s.tex = texture(); s.video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'none' }); }
+  for (const s of FILMS) { s.tex = texture(); s.video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'none' }); s.video.addEventListener('ended', () => { if (s.on) s.video.play().catch(() => {}); }); } // looped here, not by the browser: Safari's engine gets stuck on clips this short (see alive.js)
   // Stills and clips load one film ahead.
   const warm = (s) => { if (!s || s.warm) return; s.warm = true; const i = new Image(); i.onload = () => { if (!s.live) put(s, i); s.warmed = true; }; i.src = s.p; };
-  const run = (s, on) => { if (on && !save) { if (!s.video.src) s.video.src = s.v; if (s.video.paused) s.video.play().catch(() => {}); } else if (!s.video.paused) s.video.pause(); };
+  const run = (s, on) => { s.on = on && !save; if (s.on) { if (!s.video.src) s.video.src = s.v; if (s.video.paused) s.video.play().catch(() => {}); } else if (!s.video.paused) s.video.pause(); };
 
   // The wall is real buttons; the journey shows a picture of it until it has arrived. Same grid, so the swap is unseen.
   const pic = { tex: texture(), w: 16, h: 9, c: [0.5, 0.5], r: 0.1, f: [0.5, 0.5] }, sheet = document.createElement('canvas');
