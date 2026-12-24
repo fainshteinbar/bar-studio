@@ -3,7 +3,7 @@
 // Also screenshots the homepage and lays the documents next to it (compare.png) for a family check.
 // Output is gitignored (shots-local/).
 import { chromium } from 'playwright';
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { serve } from './serve.mjs';
 
@@ -89,7 +89,7 @@ if (!DRAFT) {
     <figure class="home"><figcaption>דף הבית · bfain.studio</figcaption><img src="${img('home-hero.png')}"><img src="${img('home-process.png')}"></figure>
   </div>
   <div class="row">${docs.map((k) => `<figure class="doc"><figcaption>${CAP[k]}</figcaption><img src="${img(`${k}.png`)}"></figure>`).join('')}</div>
-  <div class="row">${docs.map((k) => `<figure class="doc"><figcaption>${CAP[k]} · הדפסה בשחור-לבן</figcaption><img src="${img(`${k}-gray.png`)}"></figure>`).join('')}</div>
+  <div class="row">${docs.filter((k) => existsSync(`${OUT}/${k}-gray.png`)).map((k) => `<figure class="doc"><figcaption>${CAP[k]} · הדפסה בשחור-לבן</figcaption><img src="${img(`${k}-gray.png`)}"></figure>`).join('')}</div>
   </body></html>`;
   writeFileSync(`${OUT}/compare.html`, sheet);
   const cmp = await browser.newContext({ viewport: { width: 2560, height: 1000 }, deviceScaleFactor: 1 });
