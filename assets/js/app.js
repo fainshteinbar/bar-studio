@@ -176,7 +176,8 @@
       }
       // The film's name, its sentence, and that it was made with AI.
       const line = (tag, text, lang) => { const x = document.createElement(tag); x.textContent = text; if (lang) { x.lang = lang; x.dir = lang === 'he' ? 'rtl' : 'ltr'; } return x; };
-      const short = a.dataset.name, long = a.dataset.pitch;
+      const short = a.dataset.name, full = a.dataset.pitch || '';
+      const long = short && full.startsWith(short) && /^[:.] /.test(full.slice(short.length)) ? full.slice(short.length + 2) : full; // the name is already above it
       pitch.replaceChildren(...[short ? line('b', short) : line('b', name(a), a.dataset.lang), short && long && long !== short ? line('span', long, a.dataset.lang) : null, line('small', dlg.dataset.made)].filter(Boolean));
       dlg.setAttribute('aria-label', name(a)); vid.setAttribute('aria-label', name(a));
       const note = dlg.querySelector('.player-note'); note.textContent = a.dataset.note || ''; note.hidden = !a.dataset.note;
@@ -189,7 +190,9 @@
       // Only on the 3rd and 8th new film, so "next" is back on the film after it.
       if (idea) idea.hidden = !(fresh && [3, 8].includes(watched.size));
       const n = list[at + 1];
+      const here = document.activeElement; // a button that switches off must not drop the keyboard's place
       prevB.disabled = at === 0; nextB.disabled = up.hidden = !n;
+      if (dlg.open && here?.disabled) dlg.querySelector('.player-box').focus({ preventScroll: true });
       if (n) { up.querySelector('img').src = n.dataset.poster || ''; const b = up.querySelector('b'); b.textContent = name(n); b.dir = n.dataset.name ? '' : n.dataset.lang === 'he' ? 'rtl' : 'ltr'; }
     };
     const play = () => { vid.muted = false; vid.play()?.catch(() => { vid.muted = true; vid.play().catch(() => {}); }); };
@@ -241,6 +244,8 @@
         grow.finished.catch(() => {}).finally(() => dlg.classList.remove('is-morph'));
       }
       if (!embed) play();
+      // Closing goes one step back in the browser. An old #link left in the address would pull the page to its target.
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
       history.pushState({ player: true }, '');
       pushed = true;
       return true;
@@ -379,7 +384,7 @@
     const own = new Set();
     const away = () => float.classList.toggle('is-away', own.size > 0);
     const io = new IntersectionObserver((es) => { es.forEach((e) => own[e.isIntersecting ? 'add' : 'delete'](e.target)); away(); });
-    document.querySelectorAll('.offer .pill, .brief, .cta').forEach((e) => io.observe(e));
+    document.querySelectorAll('.offer .pill, .brief, .cta .pill').forEach((e) => io.observe(e));
   }
 
   // Hovering a card gives its Reel priority under the playing cap.
@@ -527,7 +532,7 @@
 (() => {
   const logo = document.querySelector('.nav .logo'), face = logo?.querySelector('.logo-live');
   if (!face || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const wink = () => face.classList.add('is-wink');
+  const wink = () => { if (!document.documentElement.classList.contains('still')) face.classList.add('is-wink'); };
   face.addEventListener('animationend', (e) => { if (e.animationName === 'lgTurn') face.classList.remove('is-wink'); });
   logo.addEventListener('pointerenter', wink); logo.addEventListener('focus', wink);
   setTimeout(wink, 1800);
