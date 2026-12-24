@@ -3,17 +3,16 @@ import { listDocuments } from '../api.js';
 import { e, m, d, chip, KIND, empty } from '../ui.js';
 
 const FILTERS = [
-  ['', 'הכול'], ['draft', 'טיוטות'], ['invoice', 'חשבונות'], ['receipt', 'קבלות'], ['credit_note', 'זיכויים'], ['quote', 'הצעות'],
+  ['', 'הכול'], ['draft', 'טיוטות'], ['quote', 'הצעות'], ['invoice', 'חשבונות'], ['receipt', 'קבלות'], ['credit_note', 'זיכויים'],
 ];
 
 // Shared row list (dashboard, client page, project page use it too).
 export function docRows(rows) {
   return `<ul class="rows">${rows.map((r) => `
     <li><a class="row" href="#/doc/${e(r.id)}">
-      <span class="row-kind">${e(KIND[r.kind].short)}</span>
       <span class="row-main">
-        <span class="row-title">${r.number ? `<bdi class="num">${e(r.number)}</bdi>` : '<span class="muted">טיוטה</span>'} · ${e(r.client_name)}</span>
-        <span class="row-sub">${r.issue_date ? d(r.issue_date) : 'ללא תאריך'}${r.label_he ? ` · ${e(r.label_he)}` : ''}${r.parent_number ? ` · בגין <bdi class="num">${e(r.parent_number)}</bdi>` : ''}</span>
+        <span class="row-title">${e(r.client_name)}</span>
+        <span class="row-sub">${e(KIND[r.kind].short)}${r.number ? ` <bdi class="num">${e(r.number)}</bdi>` : ''}${r.revision > 1 ? ` · גרסה ${e(r.revision)}` : ''}${r.issue_date ? ` · ${d(r.issue_date)}` : ''}${r.label_he ? ` · ${e(r.label_he)}` : ''}${r.parent_number ? ` · בגין <bdi class="num">${e(r.parent_number)}</bdi>` : ''}</span>
       </span>
       <span class="row-end">${m(r.display_amount, r.currency)}${chip(r.kind, r.display_status)}</span>
     </a></li>`).join('')}</ul>`;

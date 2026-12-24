@@ -14,7 +14,7 @@
 :root {
   --ink: #07071C;
   --ink-2: rgb(7 7 28 / 0.68);
-  --ink-3: rgb(7 7 28 / 0.46);
+  --ink-3: rgb(7 7 28 / 0.62);
   --rule: rgb(7 7 28 / 0.14);
   --cyan: #00C2FF;
   --cream: #F4F0E8;
@@ -58,7 +58,10 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 /* ---------- Header ---------- */
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; }
 .logo { display: block; block-size: 11mm; inline-size: auto; }
-.supplier { font: 400 7.4pt/1.55 var(--latin); color: var(--ink-2); font-style: normal; text-align: left; display: flex; flex-direction: column; }
+.supplier { font: 400 7.4pt/1.55 var(--latin); color: var(--ink-2); font-style: normal; text-align: end; display: flex; flex-direction: column; }
+.supplier[dir="ltr"] { text-align: left; }
+.supplier[dir="rtl"] { text-align: right; font-family: var(--text); }
+.doc-lang-en .supplier { text-align: right; }
 .supplier strong { font-weight: 600; font-size: 8.6pt; color: var(--ink); letter-spacing: 0.01em; }
 
 /* ---------- Title ---------- */
@@ -67,6 +70,8 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 .eyebrow::after { content: ""; inline-size: 1.6mm; block-size: 1.6mm; border-radius: 50%; background: var(--cyan); }
 .h1 { font-size: 50pt; line-height: 0.86; color: var(--ink); }
 .docno { margin-block-start: 3.6mm; font: 600 10.5pt/1 var(--latin); letter-spacing: 0.05em; }
+.docver { margin-inline-start: 3mm; padding: 1mm 2.6mm; border: 0.8pt solid var(--cyan); border-radius: 100px; font: 600 8pt/1 var(--text); letter-spacing: 0; }
+.docrep { margin-block-start: 2.4mm; font-size: 8pt; color: var(--ink-2); }
 .draft-tag { display: inline-block; padding: 1.2mm 3mm; border: 0.8pt solid var(--ink); border-radius: 100px; font: 600 8pt/1 var(--text); letter-spacing: 0.04em; }
 .seq { font-size: 112pt; line-height: 0.74; color: transparent; -webkit-text-stroke: 1.1pt var(--cyan); direction: ltr; margin-block-end: -1mm; }
 
@@ -85,12 +90,19 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 .items th { text-align: start; vertical-align: bottom; padding: 0 0 2.2mm; border-block-end: 0.9pt solid var(--ink); font-weight: inherit; }
 .items td { vertical-align: top; padding: 3.6mm 0 3.4mm; border-block-end: 0.5pt solid var(--rule); }
 .items tr { break-inside: avoid; }
+.items .run th { padding-block-end: 4mm; border: 0; font-size: 7.6pt; color: var(--ink-2); }
+.total, .paid { break-inside: avoid; }
+.party-name, .party-lines, .desc-he, .desc-en { overflow-wrap: anywhere; }
 .items .c-idx { inline-size: 9mm; }
 .items td.c-idx .num { font-size: 7.2pt; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
 .items .c-desc { padding-inline-end: 6mm; }
 .items .c-num { text-align: end; white-space: nowrap; inline-size: 25mm; padding-inline-start: 3mm; }
 .items .c-qty { inline-size: 12mm; }
 .items th.c-num .lbl { align-items: flex-end; }
+/* Money lines up on the decimal point in every language: the right edge, not the logical end. */
+.items td.c-num, .items th.c-num { text-align: right; }
+.items th.c-num .lbl { align-items: flex-end; inline-size: 100%; }
+.doc[dir="rtl"] .items th.c-num .lbl { align-items: flex-start; }
 .items td.c-num .num { font-size: 9pt; }
 .items td.c-amount .num { font-weight: 600; }
 .desc-he { display: block; font: 500 9.6pt/1.45 var(--text); text-wrap: pretty; }
@@ -125,7 +137,7 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 .ledger-row.is-strong dd .num { font-weight: 600; font-size: 12pt; }
 
 /* ---------- Notes ---------- */
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(48mm, 1fr)); gap: 6mm 10mm; margin-block-start: 11mm; }
+.notes { margin-block-end: 8mm; display: grid; grid-template-columns: repeat(auto-fit, minmax(48mm, 1fr)); gap: 6mm 10mm; margin-block-start: 11mm; }
 .note { display: flex; flex-direction: column; gap: 1.8mm; break-inside: avoid; }
 .note p { font-size: 8.2pt; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
 .note .note-en { font-family: var(--latin); font-size: 7.6pt; color: var(--ink-3); text-align: right; }
@@ -134,10 +146,20 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 
 /* ---------- Footer ---------- */
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm;
-  margin-block-start: auto; padding-block-start: 4mm; border-block-start: 0.6pt solid var(--rule); }
+  margin-block-start: auto; padding-block-start: 4mm; break-inside: avoid; border-block-start: 0.6pt solid var(--rule); }
 .foot-legal { max-inline-size: 150mm; font: 400 7pt/1.5 var(--latin); color: var(--ink-2); text-align: left; order: 2; }
 .foot-brand { display: inline-flex; align-items: center; gap: 1.4mm; font: 600 8pt/1 var(--latin); letter-spacing: 0.02em; order: 1; }
 .dot { display: inline-block; inline-size: 1.8mm; block-size: 1.8mm; border-radius: 50%; background: var(--cyan); }
+
+.foot-legal > span { display: block; }
+.foot-legal > [dir="rtl"] { text-align: right; font-family: var(--text); }
+/* One language: a single label can be a readable size */
+.doc-lang-he .lbl-he, .doc-lang-en .lbl-he { font-size: 8pt; color: var(--ink-2); }
+.doc-lang-he .lbl-total .lbl-he, .doc-lang-en .lbl-total .lbl-he { font-size: 10pt; color: var(--ink); }
+.doc-lang-he .lbl-value .lbl-he, .doc-lang-en .lbl-value .lbl-he { font-size: 9.5pt; color: var(--ink); }
+.doc-lang-en, .doc-lang-en .lbl-he, .doc-lang-en .desc-he, .doc-lang-en .party-name { font-family: var(--latin); }
+.doc-lang-en .party-lines > span { text-align: left; }
+.doc-lang-en .foot-legal { order: 1; } .doc-lang-en .foot-brand { order: 2; }
 
 /* ---------- Draft ---------- */
 .watermark { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none;

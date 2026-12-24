@@ -21,9 +21,12 @@
   --bg: var(--cream);
   --panel: #FFFFFF;
   --ink: var(--void);
-  --ink-2: rgb(7 7 28 / 0.68);
-  --ink-3: rgb(7 7 28 / 0.46);
+  --ink-2: rgb(7 7 28 / 0.78);
+  --ink-3: rgb(7 7 28 / 0.64);
   --line: rgb(7 7 28 / 0.12);
+  --field-line: rgb(7 7 28 / 0.52); /* 3:1 and up */
+  --focus: #0A5BD8;
+  --danger-ink: #FFFFFF;
   --field: #FFFFFF;
   --accent-ink: var(--void); /* text on a cyan button */
   --danger: #B42318;
@@ -32,14 +35,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: var(--void); --panel: var(--surface); --ink: var(--cream);
-    --ink-2: rgb(244 240 232 / 0.68); --ink-3: rgb(244 240 232 / 0.46); --line: rgb(244 240 232 / 0.12);
+    --ink-2: rgb(244 240 232 / 0.8); --ink-3: rgb(244 240 232 / 0.66); --line: rgb(244 240 232 / 0.14);
+  --field-line: rgb(244 240 232 / 0.46); --focus: var(--cyan); --danger-ink: var(--void);
     --field: rgb(244 240 232 / 0.04); --danger: #FF8A80;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: var(--void); --panel: var(--surface); --ink: var(--cream);
-  --ink-2: rgb(244 240 232 / 0.68); --ink-3: rgb(244 240 232 / 0.46); --line: rgb(244 240 232 / 0.12);
+  --ink-2: rgb(244 240 232 / 0.8); --ink-3: rgb(244 240 232 / 0.66); --line: rgb(244 240 232 / 0.14);
+  --field-line: rgb(244 240 232 / 0.46); --focus: var(--cyan); --danger-ink: var(--void);
   --field: rgb(244 240 232 / 0.04); --danger: #FF8A80;
   color-scheme: dark;
 }

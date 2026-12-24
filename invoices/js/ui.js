@@ -16,7 +16,8 @@ export const CURRENCIES = ['ILS', 'USD', 'EUR', 'THB'];
 // Status of a row from v_documents_recent (display_status) or a derived invoice/quote status.
 export function statusLabel(kind, status) {
   if (status === 'draft') return 'טיוטה';
-  if (kind === 'quote') return { open: 'פתוחה', accepted: 'אושרה', expired: 'פג תוקף' }[status] || 'הונפקה';
+  if (kind === 'quote') return { open: 'פתוחה', accepted: 'הפכה לחשבון', expired: 'פג תוקף', replaced: 'הוחלפה' }[status] || 'הונפקה';
+  if (kind !== 'invoice') return 'הונפקה';
   return { open: 'פתוח', partially_paid: 'שולם חלקית', paid: 'שולם', cancelled: 'בוטל', issued: 'הונפק' }[status] || status;
 }
 export const chip = (kind, status) => `<span class="chip chip-${e(status)}">${e(statusLabel(kind, status))}</span>`;
@@ -24,6 +25,8 @@ export const chip = (kind, status) => `<span class="chip chip-${e(status)}">${e(
 // Numbers, dates and money inside RTL text.
 export const n = (text) => `<bdi class="num">${e(text)}</bdi>`;
 export const m = (value, currency) => n(money(value, currency));
+// "מסמך אחד", "3 מסמכים"
+export const count = (k, one, many) => (Number(k) === 1 ? one : `${n(k)} ${many}`);
 export const d = (value) => (value ? n(date(value)) : '');
 
 // Today on this device, as YYYY-MM-DD.
@@ -63,34 +66,44 @@ export function toast(message, { error = false } = {}) {
 }
 
 // ---- Errors from Supabase / Postgres, explained in Hebrew ----
+// The database answers in English; only these sentences reach the screen. The original goes to the console.
 const LEADS = {
-  locked: 'המסמך נעול כי כבר הונפק.',
-  date_order: 'תאריך ההנפקה מוקדם מהמותר.',
+  locked: 'המסמך כבר הונפק, ולכן הוא נעול.',
+  date_order: 'תאריך ההנפקה מוקדם מהמותר. בחר תאריך מאוחר יותר.',
   balance: 'הסכום גבוה מהיתרה הפתוחה.',
-  validation: 'חסר משהו כדי להמשיך.',
+  validation: 'חסר משהו כדי להמשיך. בדוק שיש לפחות שורה אחת עם מחיר.',
   forbidden: 'אין הרשאה. נסה להיכנס מחדש.',
+  lang_missing: 'חסר תיאור בשפת המסמך באחת השורות.',
+  quote_accepted: 'ההצעה הזו כבר הפכה לחשבון.',
+  quote_replaced: 'יש להצעה הזו גרסה חדשה יותר.',
+  stale: 'הטיוטה השתנתה בחלון אחר. רענן את הדף כדי לראות את הגרסה האחרונה.',
 };
+export const isOffline = (err) => /fetch|network|Load failed/i.test(err?.message || '');
 export function explainError(err) {
-  if (!err) return 'משהו השתבש.';
-  if (err.code === '23503') return 'אי אפשר למחוק: יש מסמכים או פרויקטים שקשורים לזה.';
-  if (err.code === '42501') return LEADS.forbidden;
-  if (/fetch|network|Load failed/i.test(err.message || '')) return 'אין חיבור לשרת כרגע. בדוק את האינטרנט ונסה שוב.';
-  const lead = LEADS[err.hint];
-  return lead ? `${lead} ${err.message || ''}`.trim() : err.message || 'משהו השתבש.';
+  if (err) console.warn(err.code || '', err.message || err);
+  if (err?.code === '23503') return 'אי אפשר למחוק: יש מסמכים או פרויקטים שקשורים לזה.';
+  if (err?.code === '42501') return LEADS.forbidden;
+  if (isOffline(err)) return 'אין חיבור לשרת כרגע. בדוק את האינטרנט ונסה שוב.';
+  if (err?.hint === 'balance') {
+    const open = /(?:open balance |\()(-?\d+(?:\.\d+)?)/.exec(err.message || '');
+    if (open) return `הסכום גבוה ממה שנשאר פתוח: ${Number(open[1]).toLocaleString('en-US')}.`;
+  }
+  return LEADS[err?.hint] || 'משהו השתבש. נסה שוב.';
 }
 
 // ---- Busy lock: a button that sends a request is disabled from the first click until the answer ----
+// (aria-disabled, not disabled: a disabled button would throw the keyboard focus to the top of the page)
 export async function withBusy(button, busyLabel, fn) {
-  if (!button || button.disabled) return undefined;
+  if (!button || button.getAttribute('aria-disabled') === 'true') return undefined;
   const original = button.innerHTML;
-  button.disabled = true;
+  button.setAttribute('aria-disabled', 'true');
   button.setAttribute('aria-busy', 'true');
   button.innerHTML = `<span class="spinner" aria-hidden="true"></span>${e(busyLabel)}`;
   try {
     return await fn();
   } finally {
     if (button.isConnected) {
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
       button.removeAttribute('aria-busy');
       button.innerHTML = original;
     }
@@ -104,8 +117,10 @@ export function openDialog({ title, body, actions = [], wide = false }) {
   return new Promise((resolve) => {
     const dlg = document.createElement('dialog');
     dlg.className = `dialog${wide ? ' dialog-wide' : ''}`;
+    const opener = document.activeElement;
+    dlg.setAttribute('aria-labelledby', 'dialog-title');
     dlg.innerHTML = `<form method="dialog" class="dialog-in">
-      <h2 class="dialog-title">${e(title)}</h2>
+      <h2 class="dialog-title" id="dialog-title">${e(title)}</h2>
       <div class="dialog-body">${body}</div>
       <div class="dialog-actions">${actions.map((a, i) =>
         `<button type="${a.onClick ? 'button' : 'submit'}" class="pill ${a.kind === 'primary' ? 'pill-cyan' : a.kind === 'danger' ? 'pill-danger' : 'pill-ghost'}" data-i="${i}" value="${e(a.value ?? '')}">${e(a.label)}</button>`).join('')}</div>
@@ -125,7 +140,7 @@ export function openDialog({ title, body, actions = [], wide = false }) {
         result = a.value ?? null;
       }
     });
-    dlg.addEventListener('close', () => { dlg.remove(); resolve(result); });
+    dlg.addEventListener('close', () => { dlg.remove(); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
     dlg.showModal();
     dlg.querySelector('input, select, textarea')?.focus();
   });

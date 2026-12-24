@@ -1,7 +1,7 @@
 // Export: annual CSV for the accountant, full JSON backup.
 import { backupStatus, listDocuments } from '../api.js';
 import { downloadYearCsv, downloadFullBackup } from '../backup.js';
-import { d, n, options, toast, explainError, withBusy } from '../ui.js';
+import { d, count, options, toast, explainError, withBusy } from '../ui.js';
 
 export default async function (el) {
   const [docs, b] = await Promise.all([listDocuments({ status: 'issued' }), backupStatus()]);
@@ -21,15 +21,15 @@ export default async function (el) {
     <section class="card">
       <h2 class="card-title">גיבוי מלא</h2>
       <p class="muted">קובץ JSON אחד עם כל הנתונים: הגדרות, לקוחות, פרויקטים, מסמכים, שורות ויומן הפעולות. שמור אותו בדרייב. ב-Supabase החינמי אין גיבוי אוטומטי.</p>
-      <p>גיבוי אחרון: <strong>${b.last_backup_at ? d(b.last_backup_at.slice(0, 10)) : 'עוד לא'}</strong>${b.issued_since_backup > 0 ? ` · הונפקו מאז ${n(b.issued_since_backup)} מסמכים` : ''}</p>
+      <p>גיבוי אחרון: <strong>${b.last_backup_at ? d(b.last_backup_at.slice(0, 10)) : 'עוד לא'}</strong>${b.issued_since_backup > 0 ? ` · מאז הונפקו ${count(b.issued_since_backup, 'מסמך אחד', 'מסמכים')}` : ''}</p>
       <button class="pill pill-cyan" type="button" id="json">גיבוי JSON מלא</button>
     </section>
   </div>`;
 
   el.querySelector('#csv').addEventListener('click', (ev) => withBusy(ev.currentTarget, 'מכין', async () => {
     try {
-      const count = await downloadYearCsv(el.querySelector('#year').value);
-      toast(count ? `ירד קובץ עם ${count} מסמכים.` : 'אין מסמכים שהונפקו בשנה הזו. ירד קובץ עם כותרות בלבד.');
+      const rows = await downloadYearCsv(el.querySelector('#year').value);
+      toast(rows ? `ירד קובץ עם ${rows === 1 ? 'מסמך אחד' : `${rows} מסמכים`}.` : 'אין מסמכים שהונפקו בשנה הזו. ירד קובץ עם כותרות בלבד.');
     } catch (err) { toast(explainError(err), { error: true }); }
   }));
   el.querySelector('#json').addEventListener('click', (ev) => withBusy(ev.currentTarget, 'מגבה', async () => {

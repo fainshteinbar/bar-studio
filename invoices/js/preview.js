@@ -3,7 +3,8 @@ import { renderDocument } from './document.js';
 
 const A4 = { w: 794, h: 1123 }; // CSS px at 96 dpi
 
-export function mountPreview(container) {
+// onPick(line): a tap on a line of the paper opens that line in the editor.
+export function mountPreview(container, { onPick } = {}) {
   container.classList.add('preview');
   container.innerHTML = '<div class="preview-scale"><iframe title="תצוגה מקדימה של המסמך" tabindex="-1"></iframe></div>';
   const scaleBox = container.firstElementChild;
@@ -11,11 +12,12 @@ export function mountPreview(container) {
   frame.srcdoc = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
     <link rel="stylesheet" href="https://use.typekit.net/gce3kmw.css">
     <link rel="stylesheet" href="css/document.css">
-    <style>html,body{margin:0;background:#fff;overflow:hidden}</style></head>
+    <style>html,body{margin:0;background:#fff;overflow:hidden}${onPick ? '[data-line]{cursor:pointer}[data-line]:hover td{background:#E8F9FF}' : ''}</style></head>
     <body><div id="sheet"></div></body></html>`;
   let pending = null;
   let ready = false;
-  frame.addEventListener('load', () => { ready = true; if (pending) paint(pending); });
+  frame.addEventListener('load', () => { ready = true; if (pending) paint(pending);
+    if (onPick) frame.contentDocument.addEventListener('click', (ev) => { const tr = ev.target.closest('[data-line]'); if (tr) onPick(Number(tr.dataset.line)); }); });
 
   function fit() {
     const scale = Math.min(1, container.clientWidth / A4.w);

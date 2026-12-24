@@ -32,6 +32,7 @@
   if (q.get('demo')) {
     const { DEMO } = await import('./js/demo-data.js');
     doc = structuredClone(DEMO[q.get('demo')] || DEMO.invoice);
+    if (q.get('lang')) doc.lang = q.get('lang');
     if (q.get('draft') === '1') { doc.status = 'draft'; doc.number = null; }
     document.getElementById('bar-label').innerHTML = '<span class="screen-tag">נתוני דמה</span>';
   }

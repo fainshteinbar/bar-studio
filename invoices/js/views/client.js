@@ -1,6 +1,6 @@
 // One client: details form, their projects and documents.
 import { getClient, saveClient, deleteClient, listProjects, listDocuments } from '../api.js';
-import { e, m, toast, explainError, withBusy, confirmDialog, guard, empty } from '../ui.js';
+import { e, m, toast, explainError, withBusy, confirmDialog, guard, empty, options } from '../ui.js';
 import { docRows } from './documents.js';
 
 export default async function (el, [id], query) {
@@ -19,7 +19,9 @@ export default async function (el, [id], query) {
       <h1 class="display page-title">${isNew ? 'לקוח חדש' : e(c.display_name)}</h1></header>
     <form class="form card" id="client-form" novalidate>
       ${field('display_name', 'שם תצוגה', { required: true, hint: 'איך הלקוח מופיע ברשימות שלך.' })}
-      ${field('legal_name', 'שם משפטי', { hint: 'אם מולא, הוא השם שמופיע על המסמך.' })}
+      ${field('legal_name', 'שם משפטי', { hint: 'אם תמלא אותו, זה השם שיופיע במסמך.' })}
+      <div class="field"><label for="c-lang">שפת המסמכים</label><select id="c-lang" name="lang">${options([['he', 'עברית'], ['en', 'אנגלית'], ['both', 'עברית ואנגלית']], c.lang || 'he')}</select>
+        <p class="hint">כל מסמך חדש ללקוח הזה ייפתח בשפה הזו.</p></div>
       ${field('identifier', 'מספר מזהה', { dir: 'ltr' })}
       ${field('contact', 'איש קשר')}
       ${field('email', 'אימייל', { dir: 'ltr', type: 'email' })}

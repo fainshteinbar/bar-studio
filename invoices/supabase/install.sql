@@ -157,6 +157,24 @@ create table if not exists app.counters (
   primary key (kind, year)
 );
 
+-- Language per document and versions of a quote (2026-12-24). Runs on a live database too: columns are only added.
+-- Documents issued before this stay as they were sent (both languages); new ones start in Hebrew.
+alter table public.documents add column if not exists lang text not null default 'both' check (lang in ('he', 'en', 'both'));
+alter table public.documents alter column lang set default 'he';
+alter table public.documents add column if not exists replaces_id uuid references public.documents (id) on delete restrict;
+alter table public.documents add column if not exists revision int not null default 1 check (revision between 1 and 99);
+-- A new version keeps the number of the quote it replaces, so a number is unique together with its version.
+alter table public.documents drop constraint if exists documents_number_key;
+create unique index if not exists documents_number_revision_key on public.documents (number, revision) where number is not null;
+-- One successor per quote: pressing "edit" twice returns to the same draft, and two versions cannot compete.
+create unique index if not exists documents_replaces_key on public.documents (replaces_id) where replaces_id is not null;
+alter table public.clients add column if not exists lang text not null default 'he' check (lang in ('he', 'en', 'both'));
+alter table public.settings add column if not exists supplier_name_he text default 'בר פאינשטיין';
+alter table public.settings add column if not exists supplier_address_he text;
+alter table public.settings add column if not exists footer_text_he text default 'המסמך הונפק על ידי נותן שירותים תושב חוץ. השירותים ניתנים מחוץ לישראל. לא נגבה מע״מ ישראלי.';
+alter table public.settings add column if not exists payment_terms_text_he text default 'נא לציין את מספר המסמך בהעברה.';
+alter table public.settings add column if not exists quote_terms_text_he text default 'המחירים במטבע המצוין בהצעה. ההצעה מתייחסת רק לפריטים המפורטים בה.';
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;
 
 -- >>> 0002_auth.sql
@@ -499,6 +517,7 @@ declare
   d public.documents;
   inv public.documents;
   src public.documents;
+  old public.documents;
   s public.settings;
   c public.clients;
   p public.projects;
@@ -581,17 +600,39 @@ begin
     end if;
   end if;
 
+  -- A line without text in the language of the document would reach the client blank.
+  if d.kind <> 'receipt' and d.lang <> 'both' and exists (
+    select 1 from public.document_items i where i.document_id = d.id
+       and length(btrim(coalesce(case d.lang when 'he' then i.description_he else i.description_en end, ''))) = 0) then
+    raise exception 'A line has no text in the language of the document.' using errcode = 'P0001', hint = 'lang_missing';
+  end if;
+
   if d.source_id is not null then
-    select * into src from public.documents where id = d.source_id and status = 'issued';
+    select * into src from public.documents where id = d.source_id and status = 'issued' for update;
+    -- One quote, one invoice.
+    if d.kind = 'invoice' and src.kind = 'quote' and exists (
+      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued') then
+      raise exception 'Quote % already became an invoice.', src.number using errcode = 'P0001', hint = 'quote_accepted';
+    end if;
+  end if;
+
+  -- A new version takes the place of an issued quote that has not become an invoice.
+  if d.replaces_id is not null then
+    select * into old from public.documents where id = d.replaces_id for update;
+    if exists (select 1 from public.documents x where x.source_id = old.id and x.kind = 'invoice' and x.status = 'issued') then
+      raise exception 'Quote % already became an invoice.', old.number using errcode = 'P0001', hint = 'quote_accepted';
+    end if;
   end if;
 
   -- Number first (this waits for any concurrent issue of the same kind and year), then check the
   -- date order against everything already committed, so numbers and dates always rise together.
-  v_number := app.next_number(d.kind, v_year);
+  -- A new version keeps the number of the quote it replaces and does not move the counter.
+  v_number := case when old.id is null then app.next_number(d.kind, v_year) else old.number end;
   select max(issue_date) into v_last
     from public.documents
    where kind = d.kind and status = 'issued'
      and issue_date >= make_date(v_year, 1, 1) and issue_date < make_date(v_year + 1, 1, 1);
+  if old.id is not null then v_last := old.issue_date; end if;
   if v_last is not null and v_date < v_last then
     raise exception 'Issue date % is before the last issued % (%). Use % or later.',
       to_char(v_date, 'DD.MM.YYYY'), app.prefix(d.kind), to_char(v_last, 'DD.MM.YYYY'), to_char(v_last, 'DD.MM.YYYY')
@@ -609,7 +650,7 @@ begin
     valid_until = case when kind = 'quote' then coalesce(valid_until, v_date + s.default_quote_valid_days) else valid_until end,
     snapshot = jsonb_build_object(
       'supplier', jsonb_build_object(
-        'name', s.supplier_name, 'trading_as', s.trading_as, 'address', s.supplier_address,
+        'name', s.supplier_name, 'name_he', s.supplier_name_he, 'address_he', s.supplier_address_he, 'trading_as', s.trading_as, 'address', s.supplier_address,
         'email', s.supplier_email, 'phone', s.supplier_phone,
         'identifier', case when s.show_identifier and length(btrim(coalesce(s.identifier_value, ''))) > 0
                            then jsonb_build_object('label', s.identifier_label, 'value', s.identifier_value) end),
@@ -619,7 +660,10 @@ begin
       'project', case when p.id is not null then jsonb_build_object(
         'description', p.description, 'payment_terms', p.payment_terms, 'total', p.total) end,
       'footer_text', s.footer_text,
+      'footer_text_he', s.footer_text_he,
       'terms_text', case d.kind when 'invoice' then s.payment_terms_text when 'quote' then s.quote_terms_text end,
+      'terms_text_he', case d.kind when 'invoice' then s.payment_terms_text_he when 'quote' then s.quote_terms_text_he end,
+      'replaces', case when old.id is not null then jsonb_build_object('number', old.number, 'issue_date', old.issue_date, 'revision', old.revision) end,
       'parent', case when inv.id is not null then jsonb_build_object(
         'number', inv.number, 'issue_date', inv.issue_date, 'amount', inv.amount) end,
       'source', case when src.id is not null then jsonb_build_object('number', src.number, 'kind', src.kind) end,
@@ -641,6 +685,7 @@ as $$
 declare
   d public.documents;
   inv public.documents;
+  old public.documents;
   v_date date;
   v_year int;
   v_last date;
@@ -663,6 +708,10 @@ begin
   select max(issue_date) into v_last from public.documents
    where kind = d.kind and status = 'issued'
      and issue_date >= make_date(v_year, 1, 1) and issue_date < make_date(v_year + 1, 1, 1);
+  if d.replaces_id is not null then
+    select * into old from public.documents where id = d.replaces_id;
+    v_last := old.issue_date;
+  end if;
   if d.parent_id is not null then
     select * into inv from public.documents where id = d.parent_id;
     select t.paid, t.credited into v_paid, v_credited from app.invoice_totals(inv.id) t;
@@ -675,7 +724,9 @@ begin
   return jsonb_build_object(
     'issued', false,
     'issue_date', v_date,
-    'next_number', format('%s-%s-%s', app.prefix(d.kind), v_year, lpad(v_next::text, 4, '0')),
+    'next_number', coalesce(old.number, format('%s-%s-%s', app.prefix(d.kind), v_year, lpad(v_next::text, 4, '0'))),
+    'revision', d.revision,
+    'old_amount', old.amount,
     'min_issue_date', nullif(greatest(coalesce(v_last, '-infinity'::date), coalesce(inv.issue_date, '-infinity'::date)), '-infinity'::date),
     'amount', v_amount,
     'open_balance', case when inv.id is not null then inv.amount - v_credited - v_paid end);
@@ -695,10 +746,10 @@ begin
     raise exception 'Document not found.' using errcode = 'P0002', hint = 'validation';
   end if;
   insert into public.documents (kind, client_id, project_id, parent_id, source_id, currency, amount,
-                                payment_method, label_he, label_en, notes_he, notes_en)
+                                payment_method, label_he, label_en, notes_he, notes_en, lang)
   values (d.kind, d.client_id, d.project_id, d.parent_id, d.id, d.currency,
           case when d.kind = 'receipt' then d.amount end,
-          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en)
+          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -771,9 +822,9 @@ begin
   end if;
 
   insert into public.documents (kind, client_id, project_id, parent_id, currency, amount,
-                                payment_method, payment_date, label_he, label_en)
+                                payment_method, payment_date, label_he, label_en, lang)
   values ('receipt', inv.client_id, inv.project_id, inv.id, inv.currency, p_amount,
-          p_method, p_payment_date, v_he, v_en)
+          p_method, p_payment_date, v_he, v_en, inv.lang)
   returning * into n;
   return n;
 end $$;
@@ -787,15 +838,94 @@ declare
   n public.documents;
 begin
   perform app.require_owner();
-  select * into q from public.documents where id = p_quote_id;
+  select * into q from public.documents where id = p_quote_id for update;
   if not found or q.kind <> 'quote' then
     raise exception 'Quote not found.' using errcode = 'P0002', hint = 'validation';
   end if;
   if q.status <> 'issued' then
     raise exception 'Issue the quote before turning it into an invoice.' using errcode = 'P0001', hint = 'validation';
   end if;
-  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en)
-  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en)
+  if exists (select 1 from public.documents x where x.replaces_id = q.id and x.status = 'issued') then
+    raise exception 'Quote % has a newer version.', q.number using errcode = 'P0001', hint = 'quote_replaced';
+  end if;
+  if exists (select 1 from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued') then
+    raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
+  end if;
+  select * into n from public.documents where source_id = q.id and kind = 'invoice' and status = 'draft' order by created_at limit 1;
+  if found then return n; end if;   -- pressed before: back to the same draft
+  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang)
+  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang)
+  returning * into n;
+  insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
+  select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
+    from public.document_items i where i.document_id = q.id order by i.position;
+  return n;
+end $$;
+
+-- save_draft: the whole draft in one transaction. Line ids come from the app, so a retry after a lost
+-- connection writes the same lines again instead of adding them twice. p_expected refuses a stale tab.
+create or replace function public.save_draft(p_id uuid, p_fields jsonb, p_items jsonb, p_expected timestamptz default null)
+returns public.documents
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  d public.documents;
+  f public.documents;
+begin
+  perform app.require_owner();
+  select * into d from public.documents where id = p_id for update;
+  if not found then
+    raise exception 'Document not found.' using errcode = 'P0002', hint = 'validation';
+  end if;
+  if d.status <> 'draft' then
+    raise exception 'Document % is issued and cannot be changed.', d.number using errcode = 'P0001', hint = 'locked';
+  end if;
+  if p_expected is not null and d.updated_at <> p_expected then
+    raise exception 'The draft was changed somewhere else.' using errcode = 'P0001', hint = 'stale';
+  end if;
+  f := jsonb_populate_record(d, p_fields);
+  update public.documents set
+    client_id = f.client_id, project_id = f.project_id, currency = f.currency, lang = f.lang, amount = f.amount,
+    issue_date = f.issue_date, due_date = f.due_date, valid_until = f.valid_until,
+    payment_method = f.payment_method, payment_date = f.payment_date,
+    label_he = f.label_he, label_en = f.label_en, notes_he = f.notes_he, notes_en = f.notes_en
+  where id = p_id returning * into d;
+  if d.kind <> 'receipt' then
+    delete from public.document_items i where i.document_id = p_id
+       and i.id not in (select (x ->> 'id')::uuid from jsonb_array_elements(p_items) x);
+    insert into public.document_items as i (id, document_id, position, description_he, description_en, qty, unit_price)
+    select (x ->> 'id')::uuid, p_id, (o - 1)::int, x ->> 'description_he', x ->> 'description_en',
+           (x ->> 'qty')::numeric, (x ->> 'unit_price')::numeric
+      from jsonb_array_elements(p_items) with ordinality t(x, o)
+    on conflict (id) do update set position = excluded.position, description_he = excluded.description_he,
+      description_en = excluded.description_en, qty = excluded.qty, unit_price = excluded.unit_price
+      where i.document_id = p_id and (i.position, i.description_he, i.description_en, i.qty, i.unit_price)
+        is distinct from (excluded.position, excluded.description_he, excluded.description_en, excluded.qty, excluded.unit_price);
+  end if;
+  return d;
+end $$;
+
+-- revise_quote: "edit" on a quote that was already sent. The sent one stays exactly as the client got it;
+-- a draft of the next version opens with the same lines. Pressing again returns to the same draft.
+create or replace function public.revise_quote(p_quote_id uuid) returns public.documents
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  q public.documents;
+  n public.documents;
+begin
+  perform app.require_owner();
+  select * into q from public.documents where id = p_quote_id for update;
+  if not found or q.kind <> 'quote' or q.status <> 'issued' then
+    raise exception 'Only an issued quote can get a new version.' using errcode = 'P0001', hint = 'validation';
+  end if;
+  if exists (select 1 from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued') then
+    raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
+  end if;
+  select * into n from public.documents where replaces_id = q.id;
+  if found then return n; end if;
+  insert into public.documents (kind, client_id, project_id, currency, notes_he, notes_en, lang, replaces_id, revision)
+  values ('quote', q.client_id, q.project_id, q.currency, q.notes_he, q.notes_en, q.lang, q.id, q.revision + 1)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -820,12 +950,16 @@ revoke all on function public.issue_preview(uuid) from public, anon, authenticat
 revoke all on function public.duplicate_document(uuid) from public, anon, authenticated;
 revoke all on function public.create_receipt_from_invoice(uuid, numeric, public.payment_method, date, text, text) from public, anon, authenticated;
 revoke all on function public.convert_quote_to_invoice(uuid) from public, anon, authenticated;
+revoke all on function public.save_draft(uuid, jsonb, jsonb, timestamptz) from public, anon, authenticated;
+revoke all on function public.revise_quote(uuid) from public, anon, authenticated;
 revoke all on function public.mark_backup() from public, anon, authenticated;
 grant execute on function public.issue_document(uuid) to authenticated;
 grant execute on function public.issue_preview(uuid) to authenticated;
 grant execute on function public.duplicate_document(uuid) to authenticated;
 grant execute on function public.create_receipt_from_invoice(uuid, numeric, public.payment_method, date, text, text) to authenticated;
 grant execute on function public.convert_quote_to_invoice(uuid) to authenticated;
+grant execute on function public.save_draft(uuid, jsonb, jsonb, timestamptz) to authenticated;
+grant execute on function public.revise_quote(uuid) to authenticated;
 grant execute on function public.mark_backup() to authenticated;
 
 insert into app.migrations (name) values ('0005_functions') on conflict do nothing;
@@ -873,9 +1007,13 @@ select q.id,
          where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') as invoice_number,
        case when exists (select 1 from public.documents inv
                           where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') then 'accepted'
+            when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
-            else 'open' end as quote_status
+            else 'open' end as quote_status,
+       nv.id as replaced_by_id,
+       nv.number as replaced_by_number
   from public.documents q
+  left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
 
 -- Every document with what a list needs: client name, a display amount for drafts, derived status.
@@ -904,7 +1042,9 @@ select d.id,
             when d.kind = 'invoice' then b.invoice_status
             when d.kind = 'quote' then qs.quote_status
             else 'issued' end as display_status,
-       b.balance
+       b.balance,
+       d.lang,
+       d.revision
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id

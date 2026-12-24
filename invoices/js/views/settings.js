@@ -3,6 +3,8 @@ import { getSettings, saveSettings } from '../api.js';
 import { logout } from '../app.js';
 import { e, d, options, CURRENCIES, toast, explainError, withBusy, guard } from '../ui.js';
 
+const HE = { dir: 'rtl', lang: 'he' };
+
 export default async function (el) {
   const s = await getSettings();
   const text = (k, label, { dir = 'ltr', lang = 'en', hint = '', rows = 0 } = {}) => `
@@ -16,26 +18,29 @@ export default async function (el) {
       <p class="page-sub">שינויים כאן חלים על מסמכים שיונפקו מעכשיו. מסמך שכבר הונפק שומר את מה שהיה בו ברגע ההנפקה.</p></header>
     <form class="form" id="settings-form" novalidate>
       <section class="card">
-        <h2 class="card-title">פרטי הספק <span class="muted">(באנגלית, כמו במסמך)</span></h2>
-        ${text('supplier_name', 'Name')}
-        ${text('trading_as', 'Trading as', { hint: 'מופיע במסמך כ-"trading as bfain.studio".' })}
-        ${text('supplier_address', 'Address', { rows: 3, hint: 'הכתובת נשמרת רק כאן, ב-Supabase. היא לא בקוד ולא בריפו.' })}
-        ${text('supplier_email', 'Email')}
-        ${text('supplier_phone', 'Phone')}
+        <h2 class="card-title">הפרטים שלך במסמכים</h2>
+        <div class="field-row">${text('supplier_name_he', 'שם בעברית', HE)}${text('supplier_name', 'שם באנגלית')}</div>
+        ${text('supplier_address_he', 'כתובת בעברית', { ...HE, rows: 2, hint: 'ריק: גם במסמך בעברית תופיע הכתובת באנגלית.' })}
+        ${text('supplier_address', 'כתובת באנגלית', { rows: 2 })}
+        ${text('trading_as', 'שם העסק')}
+        <div class="field-row">${text('supplier_email', 'אימייל')}${text('supplier_phone', 'טלפון')}</div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">הטקסטים הקבועים</h2>
+        <p class="hint">במסמך בעברית מופיע רק הטקסט בעברית. במסמך באנגלית, רק האנגלית.</p>
+        ${text('footer_text_he', 'שורה בתחתית כל מסמך', { ...HE, rows: 2 })}
+        ${text('footer_text', 'אותה שורה באנגלית', { rows: 2 })}
+        ${text('quote_terms_text_he', 'תנאים בהצעת מחיר', { ...HE, rows: 2 })}
+        ${text('quote_terms_text', 'תנאים בהצעת מחיר, באנגלית', { rows: 2 })}
+        ${text('payment_terms_text_he', 'תנאי תשלום בחשבון', { ...HE, rows: 2 })}
+        ${text('payment_terms_text', 'תנאי תשלום בחשבון, באנגלית', { rows: 2 })}
+        ${text('notes_default_he', 'הערה קבועה למסמכים חדשים', { ...HE, rows: 2 })}
+        ${text('notes_default_en', 'הערה קבועה, באנגלית', { rows: 2 })}
       </section>
       <section class="card">
         <h2 class="card-title">מספר מזהה</h2>
         <label class="switch"><input type="checkbox" name="show_identifier"${s.show_identifier ? ' checked' : ''}><span>להציג מספר מזהה במסמכים</span></label>
-        <p class="hint">כבוי כברירת מחדל. גם כשהוא מופעל, שדה ריק לא מוצג.</p>
-        <div class="field-row">${text('identifier_label', 'Label')}${text('identifier_value', 'Value')}</div>
-      </section>
-      <section class="card">
-        <h2 class="card-title">טקסטים משפטיים</h2>
-        ${text('footer_text', 'Footer (every document)', { rows: 3, hint: 'הצהרת ספק זר. מופיעה בתחתית כל מסמך.' })}
-        ${text('payment_terms_text', 'Payment terms (invoices)', { rows: 2 })}
-        ${text('quote_terms_text', 'Terms (quotes)', { rows: 2 })}
-        ${text('notes_default_he', 'הערה קבועה למסמכים חדשים', { dir: 'rtl', lang: 'he', rows: 2 })}
-        ${text('notes_default_en', 'Default note for new documents', { rows: 2 })}
+        <div class="field-row">${text('identifier_label', 'שם המספר, באנגלית')}${text('identifier_value', 'המספר')}</div>
       </section>
       <section class="card">
         <h2 class="card-title">ברירות מחדל</h2>
@@ -53,7 +58,7 @@ export default async function (el) {
       <a class="pill pill-ghost" href="#/export">ייצוא לרואת החשבון וגיבוי</a>
     </section>
     <section class="section">
-      <button class="linklike" type="button" id="signout">יציאה מהחשבון</button>
+      <button class="linklike" type="button" id="signout">התנתקות</button>
     </section>
   </div>`;
 
@@ -69,7 +74,7 @@ export default async function (el) {
     }
     if (!String(f.get('supplier_name')).trim()) { toast('חסר שם הספק.', { error: true }); return; }
     const patch = { show_identifier: form.show_identifier.checked, default_currency: f.get('default_currency'), default_due_days: due, default_quote_valid_days: valid };
-    for (const k of ['supplier_name', 'trading_as', 'supplier_address', 'supplier_email', 'supplier_phone', 'identifier_label', 'identifier_value',
+    for (const k of ['supplier_name_he', 'supplier_address_he', 'footer_text_he', 'payment_terms_text_he', 'quote_terms_text_he', 'supplier_name', 'trading_as', 'supplier_address', 'supplier_email', 'supplier_phone', 'identifier_label', 'identifier_value',
       'footer_text', 'payment_terms_text', 'quote_terms_text', 'notes_default_he', 'notes_default_en']) {
       patch[k] = String(f.get(k) ?? '').trim() || null;
     }

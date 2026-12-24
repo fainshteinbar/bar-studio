@@ -5,7 +5,7 @@ import { sb } from './auth.js';
 
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 const DOC_FIELDS = ['kind', 'client_id', 'project_id', 'parent_id', 'source_id', 'currency', 'amount', 'issue_date', 'due_date',
-  'valid_until', 'payment_method', 'payment_date', 'label_he', 'label_en', 'notes_he', 'notes_en'];
+  'valid_until', 'payment_method', 'payment_date', 'label_he', 'label_en', 'notes_he', 'notes_en', 'lang'];
 const ITEM_FIELDS = ['position', 'description_he', 'description_en', 'qty', 'unit_price'];
 const pick = (obj, keys) => Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k] === '' ? null : obj[k]]));
 
@@ -19,7 +19,7 @@ export const backupStatus = async () => ok(await sb.from('v_backup_status').sele
 export const listClients = async () => ok(await sb.from('clients').select('*').order('display_name'));
 export const getClient = async (id) => ok(await sb.from('clients').select('*').eq('id', id).single());
 export async function saveClient(c) {
-  const row = pick(c, ['display_name', 'legal_name', 'identifier', 'contact', 'email', 'address', 'notes']);
+  const row = pick(c, ['display_name', 'legal_name', 'identifier', 'contact', 'email', 'address', 'notes', 'lang']);
   return c.id
     ? ok(await sb.from('clients').update(row).eq('id', c.id).select('*').single())
     : ok(await sb.from('clients').insert(row).select('*').single());
@@ -62,27 +62,11 @@ export async function createDraft(fields, items = []) {
   return doc;
 }
 
-// Saves a draft and its lines: changed lines are updated, new ones inserted, removed ones deleted,
-// so the audit log records what actually changed.
-export async function saveDraft(id, fields, items, previousItems = []) {
-  const doc = ok(await sb.from('documents').update(pick(fields, DOC_FIELDS)).eq('id', id).select('*').single());
-  if (doc.kind === 'receipt') return doc;
-  const keep = new Set(items.filter((it) => it.id).map((it) => it.id));
-  const removed = previousItems.filter((p) => !keep.has(p.id)).map((p) => p.id);
-  if (removed.length) ok(await sb.from('document_items').delete().in('id', removed));
-  for (const [i, it] of items.entries()) {
-    const row = { ...pick(it, ITEM_FIELDS), position: i };
-    if (it.id) {
-      const before = previousItems.find((p) => p.id === it.id);
-      const same = before && ITEM_FIELDS.every((k) => String(before[k] ?? '') === String(row[k] ?? '')
-        || (['qty', 'unit_price'].includes(k) && Number(before[k]) === Number(row[k])));
-      if (!same) ok(await sb.from('document_items').update(row).eq('id', it.id));
-    } else {
-      ok(await sb.from('document_items').insert({ ...row, document_id: id }));
-    }
-  }
-  return doc;
-}
+// Saves a draft and its lines in one step on the server: all of it or none of it.
+// Every line carries an id made here, so sending the same save again never adds a line twice.
+export const saveDraft = async (id, fields, items, expected = null) => ok(await sb.rpc('save_draft', {
+  p_id: id, p_fields: pick(fields, DOC_FIELDS), p_items: items.map((it) => pick(it, ['id', ...ITEM_FIELDS])), p_expected: expected }));
+export const reviseQuote = async (id) => ok(await sb.rpc('revise_quote', { p_quote_id: id }));
 export const deleteDraft = async (id) => ok(await sb.from('documents').delete().eq('id', id));
 
 export const issuePreview = async (id) => ok(await sb.rpc('issue_preview', { p_id: id }));
@@ -99,7 +83,7 @@ export const createReceipt = async (invoiceId, { amount, method, paymentDate, la
 export async function createCreditNote(invoice) {
   const items = await getItems(invoice.id);
   return createDraft({ kind: 'credit_note', client_id: invoice.client_id, project_id: invoice.project_id,
-    parent_id: invoice.id, currency: invoice.currency }, items);
+    parent_id: invoice.id, currency: invoice.currency, lang: invoice.lang }, items);
 }
 
 // ---- Dashboard ----

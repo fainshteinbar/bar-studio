@@ -40,9 +40,13 @@ select q.id,
          where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') as invoice_number,
        case when exists (select 1 from public.documents inv
                           where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued') then 'accepted'
+            when nv.number is not null then 'replaced'
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
-            else 'open' end as quote_status
+            else 'open' end as quote_status,
+       nv.id as replaced_by_id,
+       nv.number as replaced_by_number
   from public.documents q
+  left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
 
 -- Every document with what a list needs: client name, a display amount for drafts, derived status.
@@ -71,7 +75,9 @@ select d.id,
             when d.kind = 'invoice' then b.invoice_status
             when d.kind = 'quote' then qs.quote_status
             else 'issued' end as display_status,
-       b.balance
+       b.balance,
+       d.lang,
+       d.revision
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id

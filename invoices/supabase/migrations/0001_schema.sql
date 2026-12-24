@@ -151,4 +151,22 @@ create table if not exists app.counters (
   primary key (kind, year)
 );
 
+-- Language per document and versions of a quote (2026-12-24). Runs on a live database too: columns are only added.
+-- Documents issued before this stay as they were sent (both languages); new ones start in Hebrew.
+alter table public.documents add column if not exists lang text not null default 'both' check (lang in ('he', 'en', 'both'));
+alter table public.documents alter column lang set default 'he';
+alter table public.documents add column if not exists replaces_id uuid references public.documents (id) on delete restrict;
+alter table public.documents add column if not exists revision int not null default 1 check (revision between 1 and 99);
+-- A new version keeps the number of the quote it replaces, so a number is unique together with its version.
+alter table public.documents drop constraint if exists documents_number_key;
+create unique index if not exists documents_number_revision_key on public.documents (number, revision) where number is not null;
+-- One successor per quote: pressing "edit" twice returns to the same draft, and two versions cannot compete.
+create unique index if not exists documents_replaces_key on public.documents (replaces_id) where replaces_id is not null;
+alter table public.clients add column if not exists lang text not null default 'he' check (lang in ('he', 'en', 'both'));
+alter table public.settings add column if not exists supplier_name_he text default 'בר פאינשטיין';
+alter table public.settings add column if not exists supplier_address_he text;
+alter table public.settings add column if not exists footer_text_he text default 'המסמך הונפק על ידי נותן שירותים תושב חוץ. השירותים ניתנים מחוץ לישראל. לא נגבה מע״מ ישראלי.';
+alter table public.settings add column if not exists payment_terms_text_he text default 'נא לציין את מספר המסמך בהעברה.';
+alter table public.settings add column if not exists quote_terms_text_he text default 'המחירים במטבע המצוין בהצעה. ההצעה מתייחסת רק לפריטים המפורטים בה.';
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;

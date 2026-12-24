@@ -24,7 +24,7 @@ function loginView({ error = '', sentTo = '' } = {}) {
             <span class="muted">נשלח אל <bdi>${e(sentTo)}</bdi></span></div>
           <button class="linklike" type="button" id="resend" disabled>שליחה חוזרת בעוד <bdi id="countdown">${RESEND_SECONDS}</bdi> שניות</button>
         </div>` : `
-        <p class="lead">נשלח לינק כניסה לכתובת שלך. פותחים אותו באותו דפדפן, וזהו.</p>
+        <p class="lead">נשלח לינק כניסה לכתובת שלך. פתח אותו באותו דפדפן.</p>
         ${error ? `<div class="notice is-error" role="alert">${e(error)}</div>` : ''}
         <form id="login-form" novalidate>
           <div class="field">
@@ -134,13 +134,15 @@ function markNav(hash) {
 async function route() {
   const full = location.hash || '#/';
   if (guard.dirty && full !== currentHash) {
-    if (!window.confirm('יש שינויים שלא נשמרו. לעזוב בלי לשמור?')) {
+    if (guard.flush && await guard.flush()) guard.dirty = false;   // the draft editor saves by itself
+    else if (!window.confirm('יש שינויים שלא נשמרו. לעזוב בלי לשמור?')) {
       history.replaceState(null, '', currentHash);
       return;
     }
     guard.dirty = false;
   }
   currentHash = full;
+  document.querySelectorAll('dialog[open]').forEach((x) => x.close());   // "back" on a phone leaves no window behind
   const [hash, qs] = full.split('?');
   const query = new URLSearchParams(qs || '');
   const match = ROUTES.find(([re]) => re.test(hash));
@@ -157,12 +159,16 @@ async function route() {
     const result = await mod.default(view, params, query);
     if (token !== renderToken) { if (typeof result === 'function') result(); return; }
     cleanup = typeof result === 'function' ? result : null;
-    view.focus({ preventScroll: true });
+    const h1 = view.querySelector('h1');
+    document.title = `${h1 ? h1.textContent.trim() : 'מסמכים'} · bfain.studio`;
+    if (h1) h1.tabIndex = -1;
+    if (!view.contains(document.activeElement) || document.activeElement === view) (h1 || view).focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } catch (err) {
     if (token !== renderToken) return;
     console.error(err);
-    view.innerHTML = `<div class="page"><div class="notice is-error" role="alert"><strong>משהו השתבש בטעינה.</strong> ${e(err?.message || '')}</div></div>`;
+    view.innerHTML = `<div class="page"><div class="notice is-error" role="alert"><strong>משהו השתבש בטעינה.</strong> בדוק את החיבור ונסה שוב. <button class="linklike" type="button" id="again">טעינה מחדש</button></div></div>`;
+    view.querySelector('#again').addEventListener('click', route);
   }
 }
 
@@ -180,10 +186,17 @@ async function boot() {
   if (!session) return loginView({ error: back.status === 'error' ? back.message : '' });
   startApp();
   sb.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') { guard.dirty = false; removeEventListener('hashchange', route); loginView(); }
+    if (event !== 'SIGNED_OUT') return;
+    // What was typed and not sent yet waits on this device (views/draft.js) and comes back after signing in.
+    const unsaved = guard.dirty;
+    guard.dirty = false;
+    renderToken += 1;
+    if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
+    removeEventListener('hashchange', route);
+    loginView({ error: unsaved ? 'צריך להיכנס מחדש. מה שכתבת נשמר במכשיר הזה ויחכה בטיוטה.' : '' });
   });
 }
 
-export async function logout() { guard.dirty = false; await signOut(); }
+export async function logout() { guard.dirty = false; (await import('./views/draft.js')).dropLocalDrafts(); await signOut(); }
 
 boot();
