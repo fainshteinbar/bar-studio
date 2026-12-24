@@ -136,11 +136,12 @@ function render(tpl, ctx) {
 // from the manifest at build time, so the hourly sync keeps the guide current. A Reel that is no longer on the site
 // drops out of the guide with a warning instead of failing the build (the sync must keep publishing).
 const wordsHtml = (str) => str.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
-function guideContext(t, lang, items, compact) {
+function guideContext(t, lang, items, compact, mediaHtml) {
   const g = t.guide;
   const cfg = overridesAll.guide || {};
   const byId = Object.fromEntries(items.map((x) => [x.id, x]));
-  const pick = (id, where) => byId[id] || (console.warn(`   guide: Reel ${id} (${where}) is not on the site; skipped`), null);
+  // Real posters in the HTML (no JS needed) and the light 360 px films: always in the small examples, on phones elsewhere.
+  const pick = (id, where) => (byId[id] && { ...byId[id], media: mediaHtml(byId[id], { native: where === 'icecream' ? 'eager' : 'lazy', railVideo: true, small: where.startsWith('rules') }) }) || (console.warn(`   guide: Reel ${id} (${where}) is not on the site; skipped`), null);
   const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   const views = items.map((x) => x.views).filter((v) => v != null).sort((a, b) => a - b);
   const median = views.length % 2 ? views[(views.length - 1) / 2] : (views[views.length / 2 - 1] + views[views.length / 2]) / 2;
@@ -261,15 +262,17 @@ function context(lang, root, base, page = 'home') {
     const b = overridesAll.letterbox?.[it.id], pc = (x) => `${+(x * 100).toFixed(1)}%`;
     return `<span class="reel-media${b && it.lqip ? ` lb${b[2] ? ' lb-cover' : ''}` : ''}" style="aspect-ratio:${it.width}/${it.height}${b && it.lqip ? `;--t:${pc(b[0])};--b:${pc(1 - b[1])};--c:${pc(0.5 - (b[0] + b[1]) / 2)};--z:${(1.02 / (b[1] - b[0])).toFixed(2)};--lq:url(${it.lqip})` : ''}">`;
   };
-  const mediaHtml = (it, { eager = false, priority = false, railVideo = false } = {}) =>
+  const mediaHtml = (it, { eager = false, priority = false, railVideo = false, native = '', small = false } = {}) =>
     mediaOpen(it) +
-    (eager
+    (native
+      ? `<img class="reel-poster" src="${esc(url(it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async"${native === 'lazy' ? ' loading="lazy"' : ''} style="background-image:url(${it.lqip})">`
+      : eager
       ? `<img class="reel-poster" src="${esc(url(firstLocal[it.id] || it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async" fetchpriority="${priority ? 'high' : 'low'}" style="background-image:url(${it.lqip})">`
       : `<img class="reel-poster" src="${it.lqip || 'data:,'}" data-poster="${esc(url(it.poster_url))}" width="${it.width}" height="${it.height}" alt="" decoding="async">`) +
     (it.has_video
-      ? (railVideo && it.rail_url
+      ? (railVideo && !small && it.rail_url
         ? `<video class="reel-video" muted loop playsinline preload="none" data-src-portrait="${esc(url(it.rail_url))}" data-src-landscape="${esc(url(it.video_url))}" aria-hidden="true" tabindex="-1"></video>`
-        : `<video class="reel-video" muted loop playsinline preload="none" data-src="${esc(url(it.video_url))}" aria-hidden="true" tabindex="-1"></video>`)
+        : `<video class="reel-video" muted loop playsinline preload="none" data-src="${esc(url(small && it.rail_url ? it.rail_url : it.video_url))}" aria-hidden="true" tabindex="-1"></video>`)
       : '') +
     `</span>`;
 
@@ -454,7 +457,7 @@ function context(lang, root, base, page = 'home') {
     sample,
     rail,
     // Visit counting (Umami, no cookies): only when i18n/site.json umami_website_id is filled. Events: assets/js/app.js track().
-    analytics: site.umami_website_id ? `<script src="https://cloud.umami.is/script.js" data-website-id="${esc(site.umami_website_id)}" data-domains="${new URL(site.site_url).hostname}" defer></script>\n` : '',
+    analytics: site.umami_website_id ? `<script>addEventListener('load',function(){var s=document.createElement('script');s.src='https://cloud.umami.is/script.js';s.dataset.websiteId='${esc(site.umami_website_id)}';s.dataset.domains='${new URL(site.site_url).hostname}';s.onload=function(){dispatchEvent(new Event('umami'))};document.head.append(s)})</script>\n` : '',
     stage, dive, dive_json, wall, dive_first: dive[0] ? url(`assets/dive/${dive[0].s.file}.webp`) : '',
     wall_a: t.dive.wall.replace('{n}', wall.length),
     stage_first: stage[0] ? `--pic:url(${url(`assets/stage/${stage[0].id}.webp`)});--picw:url(${url(`assets/stage/${stage[0].id}${stage[0].full_stage ? '.w' : ''}.webp`)})` : '',
@@ -480,7 +483,7 @@ function context(lang, root, base, page = 'home') {
     home_url: lang === 'he' ? he_home : en_home,
     guide_url,
     guide_css: guidePage ? inlineCss(CSS.guide, root) : '',
-    g: guidePage ? guideContext(t, lang, items, compact) : null,
+    g: guidePage ? guideContext(t, lang, items, compact, mediaHtml) : null,
     motion: `<button type="button" class="motion" hidden aria-label="${esc(t.stage.pause)}" data-play="${esc(t.stage.play)}" data-pause="${esc(t.stage.pause)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="p2" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>`,
     footer: `<footer class="foot"><nav class="foot-nav" aria-label="${esc(t.footer.nav)}">${navLinks}<a href="${guide_url}">${esc(t.footer.guide)}</a><a href="${esc(site.shop_url)}" target="_blank" rel="noopener">${esc(t.footer.shop)}<span class="sr-only"> (${esc(t.footer.new_tab)})</span></a></nav>` +
       `<div class="foot-talk"><a href="${esc(wa_url)}" target="_blank" rel="noopener">WhatsApp</a><a href="${esc(mail_url)}"><bdi dir="ltr">${esc(site.email)}</bdi></a><a href="${ig_url}" target="_blank" rel="noopener">Instagram</a></div>` +

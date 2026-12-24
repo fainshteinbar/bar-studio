@@ -3,7 +3,7 @@
   "dir": "ltr",
   "meta": {
     "title": "bfain.studio | AI videos that stop the scroll",
-    "description": "bfain.studio makes AI videos for real estate, restaurants and brands: ads, sports films and comedy reels by Bar Fainshtein. Same-day replies on WhatsApp.",
+    "description": "bfain.studio makes AI videos for real estate, restaurants and brands: ads, sports films and comedy reels by Bar Fainshtein. Usually same-day replies on WhatsApp.",
     "og_locale": "en_US",
     "og_alt": "bfain.studio: AI videos that stop the scroll"
   },
@@ -35,7 +35,7 @@
     "cta": "Let's talk about your video",
     "secondary": "See the work"
   },
-  "promise": "Same-day replies",
+  "promise": "Usually replies the same day",
   "lanes": {
     "title": "Three kinds of video",
     "items": [
@@ -248,7 +248,7 @@
     "work_eyebrow": "The work",
     "marquee": [
       "AI video",
-      "Same-day replies",
+      "Usually replies the same day",
       "Comedy reels",
       "Ads",
       "Sports & brand films"
@@ -263,15 +263,15 @@
   "guide": {
     "slug": "guide",
     "meta": {
-      "title": "Which AI video will bring customers to your business · Free guide | bfain.studio",
-      "description": "A short guide for business owners: 3 rules for the first second of an AI video, and which video fits restaurants, real estate, music and events, and brands and sport. With real examples and numbers.",
-      "og_alt": "Free guide: which AI video will bring customers to your business"
+      "title": "Which AI video can bring you customers? · Free guide | bfain.studio",
+      "description": "3 rules for the first second of an AI video, and which video fits restaurants, real estate, events and brands. Real examples and numbers.",
+      "og_alt": "Free guide: which AI video can bring customers to your business"
     },
-    "home_entry": "New · Free guide: which AI video will bring customers to your business",
+    "home_entry": "New · Free guide: which AI video can bring customers to your business",
     "hero": {
       "eyebrow": "Free guide · 3-minute read",
       "title_a": "Which AI video",
-      "title_b": "brings you customers",
+      "title_b": "can bring you customers",
       "lead": "Many business AI videos open on a logo, and viewers scroll past. This one opens on an ice cream tub from the freezer.",
       "stat_icecream": "views of the ice cream video",
       "stat_ratio": "the views of my typical Reel (the site's median)",
@@ -286,7 +286,7 @@
         {
           "title": "Open on something your customer knows, not your logo",
           "body": "Viewers decide within a second whether to stay. A logo tells them nothing. Something they know from home, the supermarket line or their phone tells them: this is about me.",
-          "example": "An ice cream tub that's in almost every Israeli freezer, right in the first frame."
+          "example": "An ice cream tub many Israelis know from the freezer, right in the first frame."
         },
         {
           "title": "The twist lands in the first second",
@@ -347,9 +347,8 @@
     "tool": {
       "eyebrow": "Ad · Affiliate link",
       "title": "Kolbo AI, one of the tools I create with",
-      "sub": "Sign up through the link and get 30% off your first three months. The code BARFAIN30 is applied automatically, or enter it on the payment page.",
+      "sub": "Sign up through the link and get 30% off your first three months. The code BARFAIN30 is applied automatically, or enter it on the payment page. The discount is for a first purchase only, not on annual plans.",
       "link": "Open Kolbo",
-      "note": "First purchase only, not on annual plans.",
       "ad": "If you sign up through this link, I may be paid."
     }
   },
@@ -486,7 +485,7 @@
         ],
         [
           "Counting visits",
-          "The site counts visits with Umami, without cookies: pages and films opened, WhatsApp clicks, the site you came from, device type, screen size, language and approximate location. Umami receives your IP address to estimate the location, but does not keep it in the statistics."
+          "The site counts visits with Umami, without cookies: pages and films opened, which parts of the page you reached, WhatsApp clicks, the site you came from, device type, screen size, language and approximate location. Umami receives your IP address to estimate the location, but does not keep it in the statistics."
         ],
         [
           "What your browser keeps",

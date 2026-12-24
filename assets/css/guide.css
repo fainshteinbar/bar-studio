@@ -115,3 +115,9 @@ a.g-want { background-image: none; }
 .g-film:active .reel-media, .g-ex:active .reel-media, .g-sector-media a:active .reel-media { scale: 0.97; }
 @media (hover: hover) and (pointer: fine) { .g-film:hover .reel-media, .g-ex:hover .reel-media { transform: scale(1.02); } }
 @media (prefers-reduced-motion: reduce) { .g-film .reel-media, .g-ex .reel-media, .g-sector-media .reel-media { transition: none; } }
+/* Low vision: readable English labels, no covered or cut text at strong zoom, shapes kept in forced colours */
+:lang(en) :is(.guide .eyebrow, .g-ex-label, .g-sector-copy dt) { font-size: 0.85rem; letter-spacing: 0.12em; }
+.g-want svg { flex: none; }
+@media (max-height: 480px) { .guide ~ .wa-float { display: none; } }
+@media (max-width: 359px) { .g-sector { grid-template-columns: minmax(0, 1fr); } .g-sector-media { max-inline-size: 160px; } }
+@media (forced-colors: active) { .wa-float, .guide .cta-card { border: 1px solid; } }
