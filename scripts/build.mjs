@@ -146,7 +146,7 @@ function guideContext(t, lang, items, compact) {
   const median = views.length % 2 ? views[(views.length - 1) / 2] : (views[views.length / 2 - 1] + views[views.length / 2]) / 2;
   const ice = pick(cfg.icecream, 'icecream');
   const hasNumbers = !!(ice?.views && median);
-  const nums = hasNumbers ? { icecream: compact.format(ice.views), ratio: String(Math.round(ice.views / median)) } : {};
+  const nums = hasNumbers ? { icecream: compact.format(ice.views), views: ice.views, ratio: String(Math.round(ice.views / median)) } : {};
   const rate = (x) => (x?.views ? (x.likes ?? 0) / x.views : 0);
   const topRate = Math.max(...items.map(rate));
   const pct = new Intl.NumberFormat(lang === 'he' ? 'he-IL' : 'en-US', { style: 'percent', maximumFractionDigits: 1 });
@@ -156,7 +156,7 @@ function guideContext(t, lang, items, compact) {
     if (!reel) return null;
     const likes = { likes_pct: pct.format(rate(reel)), likes_top: rate(reel) === topRate ? sct.likes_top || '' : '' };
     const shown = (cfg.hide_views || []).includes(sct.key) ? { ...reel, views_fmt: '', views_html: '' } : reel;
-    return { ...sct, reel: shown, gets: fill(sct.gets, likes) };
+    return { ...sct, reel: shown, gets: fill(sct.gets, likes), wa: `https://wa.me/${site.whatsapp_number}?text=${encodeURIComponent(fill(g.sectors.want_wa, { name: sct.name }))}` };
   }).filter(Boolean);
   return {
     t: g,
@@ -164,8 +164,10 @@ function guideContext(t, lang, items, compact) {
     title_b: wordsHtml(g.hero.title_b),
     lead: hasNumbers ? fill(g.hero.lead, nums) : g.hero.lead.split('. ')[0] + '.',
     has_numbers: hasNumbers,
+    film: ice,
     icecream_fmt: nums.icecream || '',
     ratio: nums.ratio || '',
+    icecream_views: nums.views || 0,
     rules,
     sectors,
   };

@@ -272,10 +272,11 @@
       "eyebrow": "Free guide · 3-minute read",
       "title_a": "Which AI video",
       "title_b": "brings you customers",
-      "lead": "Many business AI videos open on a logo, and viewers scroll past before they know what they're watching. On my page, a video that opens on an ice cream tub from the freezer reached {icecream} views, {ratio} times the median Reel on this site.",
-      "stat_icecream": "A video that opens on an ice cream tub from the freezer",
-      "stat_ratio": "the median Reel on this site",
-      "after": "The difference isn't budget or tools. It's what the viewer sees in the first second."
+      "lead": "Many business AI videos open on a logo, and viewers scroll past. This one opens on an ice cream tub from the freezer.",
+      "stat_icecream": "views of the ice cream video",
+      "stat_ratio": "the views of my typical Reel (the site's median)",
+      "after": "One video doesn't prove a rule, and views aren't customers. But the first second is your first chance to reach them, and it's where I start every video.",
+      "watch": "Watch the ice cream video"
     },
     "rules": {
       "eyebrow": "What works",
@@ -290,14 +291,15 @@
         {
           "title": "The twist lands in the first second",
           "body": "Once they recognize it, surprise them, and fast. A surprise at second five arrives when they're already on the next video.",
-          "example": "It opens on the ending: a guy walks out of a 7-Eleven with half a shelf. Only then do you learn he went in for a bottle of water."
+          "example": "It opens on the ending: a guy walks out of a 7-Eleven in Thailand with half a shelf. Only then do you learn he went in for a bottle of water."
         },
         {
           "title": "Your brand comes in after you've hooked them",
           "body": "Your product isn't the hook. It's the answer. Once the viewer is curious, the brand closes the story instead of opening it.",
           "example": "First the face of someone hearing \"139 shekels?!\". Only then does the cake box open."
         }
-      ]
+      ],
+      "note": "The examples are in Hebrew. The rules work in any language."
     },
     "sectors": {
       "eyebrow": "By industry",
@@ -308,8 +310,8 @@
         {
           "key": "food",
           "name": "Restaurants and food",
-          "what": "A moment every customer has had with the dish or the price: the argument over the price, the first bite, what's left in the box.",
-          "gets": "Shares and tags: people sending it to the friend who argues over every price, so your dish joins the conversation."
+          "what": "A moment every customer knows: the line before the holiday, and the last one left.",
+          "gets": "Shares and tags: people sending it to whoever stands in line with them, so your dish joins the conversation."
         },
         {
           "key": "realestate",
@@ -327,26 +329,28 @@
           "key": "sport",
           "name": "Brands and sport",
           "what": "The team's or the brand's news moment, on the day it happens: a signing, a launch, a win.",
-          "gets": "Fans sharing it, because it's theirs. In this example, likes equal {likes_pct} of views{likes_top}.",
+          "gets": "Fans reacting and sharing, because it's theirs. In this example, likes equal {likes_pct} of views{likes_top}.",
           "likes_top": ", the highest rate of any Reel on this site"
         }
-      ]
+      ],
+      "want": "Want one like this?",
+      "want_wa": "Hi Bar, I read the guide and I'd like to talk about a video. My field: {name}."
     },
     "cta": {
       "eyebrow": "Let's talk",
-      "title": "Which video will work for your business?",
-      "sub": "Tell me in a few words what the business is and what you want the video to do.",
+      "title": "Tell me about your business, and we'll find the right video",
+      "sub": "A few words about the business and the goal are enough. Videos start from ₪1,800.",
       "wa": "Message me on WhatsApp"
     },
     "wa_prefill": "Hi Bar, I read the guide and I'd like to hear which AI video would fit my business.",
     "back_home": "All the work",
     "tool": {
-      "eyebrow": "A tool I work with",
+      "eyebrow": "Ad · Affiliate link",
       "title": "Kolbo AI, one of the tools I create with",
       "sub": "Sign up through the link and get 30% off your first three months. The code BARFAIN30 is applied automatically, or enter it on the payment page.",
       "link": "Open Kolbo",
       "note": "First purchase only, not on annual plans.",
-      "ad": "Ad · Affiliate link: if you sign up through it, I may be paid."
+      "ad": "If you sign up through this link, I may be paid."
     }
   },
   "faq": {
