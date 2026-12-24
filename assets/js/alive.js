@@ -7,7 +7,7 @@
   const vids = [...document.querySelectorAll('video[data-alive]')], seen = new Set();
   let held = false;
   const sync = () => vids.forEach((v) => {
-    if (seen.has(v) && !held && !document.hidden) { if (!v.src) v.src = v.dataset.alive; if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+    if (seen.has(v) && !held && !document.hidden) { if (!v.src) v.src = v.dataset.alive; if (v.paused) v.play().catch(() => {}); } else v.pause();
   });
   const io = new IntersectionObserver((es) => { es.forEach((e) => { const v = e.target.matches('video') ? e.target : e.target.querySelector('video[data-alive]'); seen[e.isIntersecting ? 'add' : 'delete'](v); }); sync(); }, { rootMargin: '10% 0px' });
   vids.forEach((v) => {

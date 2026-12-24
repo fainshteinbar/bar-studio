@@ -7,6 +7,10 @@
   // One button in the header stops everything that moves by itself, on every page of this visit (WCAG 2.2.2).
   const html = document.documentElement, motion = document.querySelector('.motion');
   const still = () => html.classList.contains('still');
+  // Stopped means stopped: a clip whose start was already on its way (seen in Safari) is held the moment it begins.
+  // The film in the player is the visitor's own choice and is left alone.
+  const holdBack = (e) => { if (still() && e.target.matches?.('video') && !e.target.closest('dialog')) e.target.pause(); };
+  document.addEventListener('play', holdBack, true); document.addEventListener('playing', holdBack, true);
   const setStill = (on) => {
     html.classList.toggle('still', on); motion.setAttribute('aria-label', on ? motion.dataset.play : motion.dataset.pause);
     window.reels?.suspend(on); window.alive?.hold(on); dispatchEvent(new CustomEvent('motion', { detail: on }));
