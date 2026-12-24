@@ -39,3 +39,28 @@ export const CURRENCY_NAMES = { ILS: 'ILS ₪', USD: 'USD $', EUR: 'EUR €', TH
 export function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
+
+// What a document adds up to: lines, discount, total. Counted in agorot, the same rounding as the database.
+export function totals({ items = [], discount_type: type, discount_value: value }) {
+  const sub = items.reduce((a, it) => a + Math.round(Number(it.line_total ?? Number(it.qty) * Number(it.unit_price)) * 100), 0);
+  const v = type ? Math.round(Number(value || 0) * 100) : 0;
+  const off = type === 'percent' ? Math.round((sub * v) / 10000) : v;
+  return { subtotal: sub / 100, discount: off / 100, total: (sub - off) / 100 };
+}
+
+// "50/50" -> the stages of a payment with their amounts. The last one takes what the rounding left.
+export const splitOk = (split) => /^[1-9]\d?(\/[1-9]\d?){1,5}$/.test(split || '') && split.split('/').reduce((a, x) => a + Number(x), 0) === 100;
+export function stages(total, split) {
+  if (!splitOk(split)) return [];
+  const parts = split.split('/').map(Number);
+  const cents = Math.round(Number(total) * 100);
+  let left = cents;
+  return parts.map((percent, i) => {
+    const last = i === parts.length - 1;
+    const c = last ? left : Math.round((cents * percent) / 100);
+    left -= c;
+    return { part: i + 1, percent, amount: c / 100,
+      he: i === 0 ? 'מקדמה' : last ? 'יתרה' : `תשלום ${i + 1} מתוך ${parts.length}`,
+      en: i === 0 ? 'Advance payment' : last ? 'Balance' : `Payment ${i + 1} of ${parts.length}` };
+  });
+}

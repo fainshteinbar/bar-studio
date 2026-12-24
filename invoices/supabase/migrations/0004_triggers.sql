@@ -18,6 +18,9 @@ create or replace trigger clients_touch before update on public.clients
 create or replace trigger projects_touch before update on public.projects
   for each row execute function app.touch_updated_at();
 
+create or replace trigger services_touch before update on public.services
+  for each row execute function app.touch_updated_at();
+
 -- documents: issued rows never change and never go away. Only issue_document() may issue.
 create or replace function app.guard_document() returns trigger
 language plpgsql set search_path = ''
@@ -111,6 +114,8 @@ create or replace trigger settings_audit after insert or update or delete on pub
 create or replace trigger clients_audit after insert or update or delete on public.clients
   for each row execute function app.audit();
 create or replace trigger projects_audit after insert or update or delete on public.projects
+  for each row execute function app.audit();
+create or replace trigger services_audit after insert or update or delete on public.services
   for each row execute function app.audit();
 create or replace trigger documents_audit after insert or update or delete on public.documents
   for each row execute function app.audit();

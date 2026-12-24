@@ -175,6 +175,54 @@ alter table public.settings add column if not exists footer_text_he text default
 alter table public.settings add column if not exists payment_terms_text_he text default 'נא לציין את מספר המסמך בהעברה.';
 alter table public.settings add column if not exists quote_terms_text_he text default 'המחירים במטבע המצוין בהצעה. ההצעה מתייחסת רק לפריטים המפורטים בה.';
 
+-- Saved services, a discount, payment in stages, payment details and a log of messages (2026-12-24). Only added.
+-- "50/50" or "30/30/40": two to six whole percents that add up to 100.
+create or replace function app.split_ok(p_split text) returns boolean
+language sql immutable set search_path = ''
+as $$
+  select case when p_split ~ '^[1-9][0-9]?(/[1-9][0-9]?){1,5}$'
+              then (select sum(x::int) = 100 from unnest(string_to_array(p_split, '/')) x) else false end
+$$;
+-- The total of a draft after its discount.
+create or replace function app.after_discount(p_sum numeric, p_type text, p_value numeric) returns numeric
+language sql immutable set search_path = ''
+as $$
+  select round(case p_type when 'percent' then p_sum - round(p_sum * p_value / 100, 2)
+                           when 'amount' then p_sum - p_value else p_sum end, 2)
+$$;
+alter table public.documents add column if not exists discount_type text check (discount_type in ('percent', 'amount'));
+alter table public.documents add column if not exists discount_value numeric(14,2)
+  constraint documents_discount_rule check ((discount_type is null) = (discount_value is null) and discount_value > 0
+    and (discount_type <> 'percent' or discount_value < 100));
+alter table public.documents add column if not exists payment_split text
+  constraint documents_split_rule check (payment_split is null or (kind = 'quote' and app.split_ok(payment_split)));
+-- Which stage of its quote an invoice asks for: 1, 2, ... Empty: the whole quote.
+alter table public.documents add column if not exists part smallint
+  constraint documents_part_rule check (part is null or (kind = 'invoice' and part between 1 and 6));
+alter table public.clients add column if not exists phone text;
+alter table public.settings add column if not exists payment_details_he text;
+alter table public.settings add column if not exists payment_details_en text;
+
+create table if not exists public.services (
+  id uuid primary key default gen_random_uuid(),
+  name_he text,
+  name_en text,
+  unit_price numeric(14,2) not null check (unit_price >= 0),
+  currency public.currency not null default 'ILS',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint services_name_rule check (length(btrim(coalesce(name_he, ''))) > 0 or length(btrim(coalesce(name_en, ''))) > 0)
+);
+-- A message to the client that was opened from the app. The app cannot know that it was really sent.
+create table if not exists public.document_messages (
+  id uuid primary key default gen_random_uuid(),
+  document_id uuid not null references public.documents (id) on delete cascade,
+  purpose text not null check (purpose in ('send', 'reminder')),
+  channel text not null check (channel in ('whatsapp', 'email', 'copy')),
+  at timestamptz not null default now()
+);
+create index if not exists document_messages_doc_idx on public.document_messages (document_id, at desc);
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;
 
 -- >>> 0002_auth.sql
@@ -209,6 +257,8 @@ grant select, insert, update, delete on public.clients to authenticated;
 grant select, insert, update, delete on public.projects to authenticated;
 grant select, insert, update, delete on public.documents to authenticated;
 grant select, insert, update, delete on public.document_items to authenticated;
+grant select, insert, update, delete on public.services to authenticated;
+grant select, insert on public.document_messages to authenticated;
 grant select on public.audit_log to authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
 
@@ -244,6 +294,8 @@ alter table public.projects enable row level security;
 alter table public.documents enable row level security;
 alter table public.document_items enable row level security;
 alter table public.audit_log enable row level security;
+alter table public.services enable row level security;
+alter table public.document_messages enable row level security;
 alter table app.counters enable row level security;   -- no policies: only app.next_number() reaches it
 alter table app.migrations enable row level security;
 
@@ -258,6 +310,14 @@ select app.ensure_policy('public.clients', 'clients_owner',
   'for all to authenticated using ((select app.is_owner())) with check ((select app.is_owner()))');
 select app.ensure_policy('public.projects', 'projects_owner',
   'for all to authenticated using ((select app.is_owner())) with check ((select app.is_owner()))');
+
+select app.ensure_policy('public.services', 'services_owner',
+  'for all to authenticated using ((select app.is_owner())) with check ((select app.is_owner()))');
+-- messages to clients: a log. Read and add; nothing is edited or removed.
+select app.ensure_policy('public.document_messages', 'messages_select',
+  'for select to authenticated using ((select app.is_owner()))');
+select app.ensure_policy('public.document_messages', 'messages_insert',
+  'for insert to authenticated with check ((select app.is_owner()))');
 
 -- documents: read everything; create, edit and remove drafts only.
 -- A row can never be written as issued or with a number from the app; only issue_document() does that.
@@ -304,6 +364,9 @@ create or replace trigger settings_touch before update on public.settings
 create or replace trigger clients_touch before update on public.clients
   for each row execute function app.touch_updated_at();
 create or replace trigger projects_touch before update on public.projects
+  for each row execute function app.touch_updated_at();
+
+create or replace trigger services_touch before update on public.services
   for each row execute function app.touch_updated_at();
 
 -- documents: issued rows never change and never go away. Only issue_document() may issue.
@@ -399,6 +462,8 @@ create or replace trigger settings_audit after insert or update or delete on pub
 create or replace trigger clients_audit after insert or update or delete on public.clients
   for each row execute function app.audit();
 create or replace trigger projects_audit after insert or update or delete on public.projects
+  for each row execute function app.audit();
+create or replace trigger services_audit after insert or update or delete on public.services
   for each row execute function app.audit();
 create or replace trigger documents_audit after insert or update or delete on public.documents
   for each row execute function app.audit();
@@ -508,6 +573,8 @@ $$;
 revoke all on all functions in schema app from public, anon, authenticated;
 grant execute on function app.is_owner() to authenticated;
 grant execute on function app.today() to authenticated;   -- views use it; it only reads the clock
+grant execute on function app.split_ok(text) to authenticated;   -- a check on documents uses it
+grant execute on function app.after_discount(numeric, text, numeric) to authenticated;   -- views use it; plain arithmetic
 
 -- issue_document: validates, numbers, freezes and locks a draft, all in one transaction.
 create or replace function public.issue_document(p_id uuid) returns public.documents
@@ -569,6 +636,10 @@ begin
     if v_amount <= 0 then
       raise exception 'Add at least one line with a price before issuing.' using errcode = 'P0001', hint = 'validation';
     end if;
+    v_amount := app.after_discount(v_amount, d.discount_type, d.discount_value);
+    if v_amount <= 0 then
+      raise exception 'The discount leaves nothing to pay.' using errcode = 'P0001', hint = 'discount';
+    end if;
   end if;
 
   -- Receipts and credit notes against their invoice
@@ -610,9 +681,10 @@ begin
 
   if d.source_id is not null then
     select * into src from public.documents where id = d.source_id and status = 'issued' for update;
-    -- One quote, one invoice.
+    -- One quote, one invoice; a quote paid in stages, one invoice per stage.
     if d.kind = 'invoice' and src.kind = 'quote' and exists (
-      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued') then
+      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued'
+         and coalesce(x.part, 0) = coalesce(d.part, 0)) then
       raise exception 'Quote % already became an invoice.', src.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -664,6 +736,8 @@ begin
       'footer_text_he', s.footer_text_he,
       'terms_text', case d.kind when 'invoice' then s.payment_terms_text when 'quote' then s.quote_terms_text end,
       'terms_text_he', case d.kind when 'invoice' then s.payment_terms_text_he when 'quote' then s.quote_terms_text_he end,
+      'payment_details_he', case when d.kind = 'invoice' then nullif(btrim(s.payment_details_he), '') end,
+      'payment_details_en', case when d.kind = 'invoice' then nullif(btrim(s.payment_details_en), '') end,
       'replaces', case when old.id is not null then jsonb_build_object('number', old.number, 'issue_date', old.issue_date, 'revision', old.revision) end,
       'parent', case when inv.id is not null then jsonb_build_object(
         'number', inv.number, 'issue_date', inv.issue_date, 'amount', inv.amount) end,
@@ -723,7 +797,8 @@ begin
   if d.kind = 'receipt' then
     v_amount := d.amount;
   else
-    select coalesce(sum(line_total), 0) into v_amount from public.document_items where document_id = d.id;
+    select app.after_discount(coalesce(sum(line_total), 0), d.discount_type, d.discount_value) into v_amount
+      from public.document_items where document_id = d.id;
   end if;
   return jsonb_build_object(
     'issued', false,
@@ -750,10 +825,10 @@ begin
     raise exception 'Document not found.' using errcode = 'P0002', hint = 'validation';
   end if;
   insert into public.documents (kind, client_id, project_id, parent_id, source_id, currency, amount,
-                                payment_method, label_he, label_en, notes_he, notes_en, lang)
+                                payment_method, label_he, label_en, notes_he, notes_en, lang, discount_type, discount_value, payment_split)
   values (d.kind, d.client_id, d.project_id, d.parent_id, d.id, d.currency,
           case when d.kind = 'receipt' then d.amount end,
-          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang)
+          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang, d.discount_type, d.discount_value, d.payment_split)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -804,10 +879,21 @@ begin
   end if;
 
   if v_he is null and v_en is null then
-    select pr.payment_terms into v_terms from public.projects pr where pr.id = inv.project_id;
-    v_parts := app.payment_parts(v_terms);
+    if inv.part is not null then
+      select app.payment_parts(q.payment_split) into v_parts from public.documents q where q.id = inv.source_id;
+    else
+      select pr.payment_terms into v_terms from public.projects pr where pr.id = inv.project_id;
+      v_parts := app.payment_parts(v_terms);
+    end if;
     select count(*) + 1 into v_seq from public.documents where parent_id = inv.id and kind = 'receipt';
-    if v_parts >= 2 and v_seq < v_parts then
+    if inv.part is not null and p_amount = v_balance and v_paid = 0 then
+      -- The invoice itself is one stage of a quote, and this pays all of it.
+      v_he := case when inv.part = 1 then format('מקדמה 1 מתוך %s', v_parts) else format('תשלום %s מתוך %s', inv.part, v_parts) end;
+      v_en := case when inv.part = 1 then format('Advance payment 1 of %s', v_parts) else format('Payment %s of %s', inv.part, v_parts) end;
+    elsif inv.part is not null then
+      v_he := 'תשלום חלקי';
+      v_en := 'Partial payment';
+    elsif v_parts >= 2 and v_seq < v_parts then
       v_he := format('מקדמה %s מתוך %s', v_seq, v_parts);
       v_en := format('Advance payment %s of %s', v_seq, v_parts);
     elsif v_parts >= 2 then
@@ -834,12 +920,19 @@ begin
 end $$;
 
 -- convert_quote_to_invoice: an issued quote becomes a draft invoice with the same lines.
+-- A quote paid in stages gives one invoice per stage, in order; the last one takes what is left.
 create or replace function public.convert_quote_to_invoice(p_quote_id uuid) returns public.documents
 language plpgsql security definer set search_path = ''
 as $$
 declare
   q public.documents;
   n public.documents;
+  v_split int[];
+  v_part int;
+  v_billed numeric;
+  v_amount numeric;
+  v_he text;
+  v_en text;
 begin
   perform app.require_owner();
   select * into q from public.documents where id = p_quote_id for update;
@@ -852,13 +945,38 @@ begin
   if exists (select 1 from public.documents x where x.replaces_id = q.id and x.status = 'issued') then
     raise exception 'Quote % has a newer version.', q.number using errcode = 'P0001', hint = 'quote_replaced';
   end if;
-  if exists (select 1 from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued') then
+  v_split := string_to_array(q.payment_split, '/')::int[];
+  select count(*) + 1, coalesce(sum(x.amount), 0) into v_part, v_billed
+    from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued';
+  if v_part > coalesce(array_length(v_split, 1), 1) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
   select * into n from public.documents where source_id = q.id and kind = 'invoice' and status = 'draft' order by created_at limit 1;
   if found then return n; end if;   -- pressed before: back to the same draft
-  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang)
-  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang)
+
+  if v_split is not null then
+    v_amount := case when v_part = array_length(v_split, 1) then q.amount - v_billed else round(q.amount * v_split[v_part] / 100, 2) end;
+    if v_amount <= 0 then
+      raise exception 'Quote % is already billed in full.', q.number using errcode = 'P0001', hint = 'quote_accepted';
+    end if;
+    select string_agg(nullif(btrim(i.description_he), ''), ' + ' order by i.position), string_agg(nullif(btrim(i.description_en), ''), ' + ' order by i.position)
+      into v_he, v_en from public.document_items i where i.document_id = q.id;
+    insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang, part)
+    values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang, v_part)
+    returning * into n;
+    insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
+    values (n.id, 0,
+      case when q.lang <> 'en' then format('%s, %s%% מהצעת מחיר %s: %s',
+        case when v_part = 1 then 'מקדמה' when v_part = array_length(v_split, 1) then 'יתרה' else format('תשלום %s מתוך %s', v_part, array_length(v_split, 1)) end,
+        v_split[v_part], q.number, v_he) end,
+      case when q.lang <> 'he' then format('%s, %s%% of quote %s: %s',
+        case when v_part = 1 then 'Advance payment' when v_part = array_length(v_split, 1) then 'Balance' else format('Payment %s of %s', v_part, array_length(v_split, 1)) end,
+        v_split[v_part], q.number, v_en) end,
+      1, v_amount);
+    return n;
+  end if;
+  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang, discount_type, discount_value)
+  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang, q.discount_type, q.discount_value)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -892,7 +1010,8 @@ begin
     client_id = f.client_id, project_id = f.project_id, currency = f.currency, lang = f.lang, amount = f.amount,
     issue_date = f.issue_date, due_date = f.due_date, valid_until = f.valid_until,
     payment_method = f.payment_method, payment_date = f.payment_date,
-    label_he = f.label_he, label_en = f.label_en, notes_he = f.notes_he, notes_en = f.notes_en
+    label_he = f.label_he, label_en = f.label_en, notes_he = f.notes_he, notes_en = f.notes_en,
+    discount_type = f.discount_type, discount_value = f.discount_value, payment_split = f.payment_split
   where id = p_id returning * into d;
   if d.kind <> 'receipt' then
     delete from public.document_items i where i.document_id = p_id
@@ -928,8 +1047,8 @@ begin
   end if;
   select * into n from public.documents where replaces_id = q.id;
   if found then return n; end if;
-  insert into public.documents (kind, client_id, project_id, currency, notes_he, notes_en, lang, replaces_id, revision)
-  values ('quote', q.client_id, q.project_id, q.currency, q.notes_he, q.notes_en, q.lang, q.id, q.revision + 1)
+  insert into public.documents (kind, client_id, project_id, currency, notes_he, notes_en, lang, replaces_id, revision, discount_type, discount_value, payment_split)
+  values ('quote', q.client_id, q.project_id, q.currency, q.notes_he, q.notes_en, q.lang, q.id, q.revision + 1, q.discount_type, q.discount_value, q.payment_split)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -1015,7 +1134,12 @@ select q.id,
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
-       nv.number as replaced_by_number
+       nv.number as replaced_by_number,
+       q.payment_split,
+       (select count(*) from public.documents inv
+         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from public.documents inv
+         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
@@ -1032,7 +1156,7 @@ select d.id,
        d.parent_id,
        par.number as parent_number,
        d.currency,
-       coalesce(d.amount, (select sum(it.line_total) from public.document_items it where it.document_id = d.id), 0)::numeric(14,2) as display_amount,
+       coalesce(d.amount, greatest(app.after_discount((select sum(it.line_total) from public.document_items it where it.document_id = d.id), d.discount_type, d.discount_value), 0), 0)::numeric(14,2) as display_amount,
        d.issue_date,
        d.due_date,
        d.valid_until,
@@ -1049,7 +1173,8 @@ select d.id,
        b.balance,
        d.lang,
        d.revision,
-       rep.number as replaces_number
+       rep.number as replaces_number,
+       coalesce(b.is_overdue, false) as is_overdue
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id

@@ -90,7 +90,7 @@ const NAV = [
   ['#/docs', 'מסמכים', 'docs', /^#\/(docs|doc|new)/],
   ['#/clients', 'לקוחות', 'clients', /^#\/clients/],
   ['#/projects', 'פרויקטים', 'projects', /^#\/projects/],
-  ['#/settings', 'הגדרות', 'settings', /^#\/(settings|export)/],
+  ['#/settings', 'הגדרות', 'settings', /^#\/(settings|services|export)/],
 ];
 const icon = (name) => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -104,6 +104,7 @@ const ROUTES = [
   [/^#\/projects$/, () => import('./views/projects.js')],
   [/^#\/projects\/(new|[0-9a-f-]{36})$/, () => import('./views/project.js')],
   [/^#\/settings$/, () => import('./views/settings.js')],
+  [/^#\/services$/, () => import('./views/services.js')],
   [/^#\/export$/, () => import('./views/export.js')],
 ];
 

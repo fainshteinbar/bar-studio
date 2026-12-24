@@ -117,6 +117,18 @@ bdi.num, .num { unicode-bidi: isolate; direction: ltr; font-family: var(--latin)
 .total-amount { font-size: 34pt; line-height: 0.85; }
 .total-amount .num { font-family: var(--display); font-variant-numeric: normal; }
 
+/* Discount rows sit on the total, stages under it, all on the same edge */
+.before, .stages { inline-size: 58%; margin-inline-start: auto; padding-inline: 6mm; }
+.before { margin-block-start: 5mm; }
+.before .ledger-row:last-child { border-block-end: 0; }
+.total.has-before { margin-block-start: 2mm; }
+.stages { margin-block-start: 6mm; break-inside: avoid; }
+.stages .ledger-row:last-child { border-block-end: 0; }
+.pay { margin-block-start: 8mm; padding: 4.4mm 6mm 4.8mm; border: 0.8pt solid var(--ink); border-radius: 4mm; break-inside: avoid; }
+.pay-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(60mm, 1fr)); gap: 3mm 8mm; margin-block-start: 2mm; }
+.pay p { font: 500 9.2pt/1.6 var(--text); white-space: pre-line; }
+.pay p[lang="en"] { font-family: var(--latin); text-align: left; }
+
 /* ---------- Receipt ---------- */
 .paid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-block-start: 13mm; padding: 7mm 7mm 6.4mm; background: var(--cream); border-radius: 4mm; }
 .paid-main { display: flex; flex-direction: column; align-items: flex-start; gap: 3mm; }

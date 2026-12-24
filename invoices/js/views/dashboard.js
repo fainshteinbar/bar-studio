@@ -57,6 +57,11 @@ export default async function (el) {
       <div class="kpi"><p class="kpi-label">פתוח לגבייה</p>${sums(openByCurrency.map(([currency, value]) => ({ currency, value })))}</div>
     </section>
 
+    ${data.overdue.length ? `<section class="section" aria-labelledby="late-title">
+      <div class="section-head"><h2 id="late-title">עבר מועד התשלום</h2></div>
+      ${docRows(data.overdue)}
+    </section>` : ''}
+
     <section class="section" aria-labelledby="open-title">
       <div class="section-head"><h2 id="open-title">יתרות פתוחות לפי לקוח</h2></div>
       ${data.open.length ? `<ul class="rows">${data.open.map((r) => `

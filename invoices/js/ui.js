@@ -74,6 +74,7 @@ const LEADS = {
   validation: 'חסר משהו כדי להמשיך. בדוק שיש לפחות שורה אחת עם מחיר.',
   forbidden: 'אין הרשאה. נסה להיכנס מחדש.',
   lang_missing: 'חסר תיאור בשפת המסמך באחת השורות.',
+  discount: 'ההנחה לא יכולה להיות כל הסכום או יותר.',
   quote_accepted: 'ההצעה הזו כבר הפכה לחשבון.',
   quote_replaced: 'יש להצעה הזו גרסה חדשה יותר.',
   stale: 'הטיוטה השתנתה בחלון אחר. רענן את הדף כדי לראות את הגרסה האחרונה.',
@@ -115,7 +116,7 @@ export async function withBusy(button, busyLabel, fn) {
 // ---- Dialog ----
 // openDialog({ title, body (html), actions: [{ label, kind: 'primary'|'ghost'|'danger', value, onClick(dialog, button) }] })
 // Resolves with the value of the action that closed it, or null on Escape / backdrop.
-export function openDialog({ title, body, actions = [], wide = false }) {
+export function openDialog({ title, body, actions = [], wide = false, focus = true }) {
   return new Promise((resolve) => {
     const dlg = document.createElement('dialog');
     dlg.className = `dialog${wide ? ' dialog-wide' : ''}`;
@@ -144,7 +145,7 @@ export function openDialog({ title, body, actions = [], wide = false }) {
     });
     dlg.addEventListener('close', () => { dlg.querySelector('#dialog-title')?.removeAttribute('id'); setTimeout(() => dlg.remove(), 160); if (opener?.isConnected) opener.focus({ preventScroll: true }); resolve(result); });
     dlg.showModal();
-    dlg.querySelector('input, select, textarea')?.focus();
+    if (focus) dlg.querySelector('input, select, textarea')?.focus();
   });
 }
 

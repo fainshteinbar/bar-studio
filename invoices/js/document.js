@@ -7,7 +7,7 @@
 // Never prints anything that suggests an Israeli registered dealer: no VAT lines, no tax-invoice
 // wording, no dealer or allocation numbers.
 // Language: d.lang is 'he', 'en' or 'both'. Documents issued before languages existed are 'both' and look as they were sent.
-import { money, date, qty, sequence, escapeHtml as e } from './format.js';
+import { money, date, qty, sequence, totals, stages, escapeHtml as e } from './format.js';
 
 export const KINDS = {
   invoice: {
@@ -128,11 +128,29 @@ function itemsTable(d) {
 }
 
 function totalBlock(d) {
-  const sum = d.amount ?? (d.items || []).reduce((a, it) => a + Number(it.line_total ?? Number(it.qty) * Number(it.unit_price)), 0);
-  return `<section class="total">
+  const t = totals(d);
+  const sum = d.amount ?? Math.max(0, t.total);
+  const row = (he, en, value) => `<div class="ledger-row"><dt>${label(he, en)}</dt><dd>${n(value)}</dd></div>`;
+  const pc = d.discount_type === 'percent' ? ` ${qty(d.discount_value)}%` : '';
+  return `${t.discount ? `<dl class="ledger before">${row('סכום לפני הנחה', 'Subtotal', money(t.subtotal, d.currency))}${row(`הנחה${pc}`, `Discount${pc}`, `-${money(t.discount, d.currency)}`)}</dl>` : ''}
+  <section class="total${t.discount ? ' has-before' : ''}">
     ${label(...KINDS[d.kind].total, 'lbl-total')}
     <p class="total-amount display">${n(money(sum, d.currency))}</p>
   </section>`;
+}
+
+// A quote paid in stages: what is paid when.
+function stagesBlock(d) {
+  const list = stages(d.amount ?? totals(d).total, d.payment_split);
+  return list.length ? `<section class="stages">${label('חלוקת התשלום', 'Payment stages')}<dl class="ledger">${list.map((s) =>
+    `<div class="ledger-row"><dt>${label(`${s.he}, ${s.percent}%`, `${s.en}, ${s.percent}%`)}</dt><dd>${n(money(s.amount, d.currency))}</dd></div>`).join('')}</dl></section>` : '';
+}
+
+// Where to pay. On invoices only, right under the total.
+function payBlock(d) {
+  const s = d.snapshot || {};
+  const he = L !== 'en' && s.payment_details_he, en = L !== 'he' && s.payment_details_en;
+  return he || en ? `<section class="pay">${label('פרטי תשלום', 'Payment details')}<div class="pay-in">${he ? `<p dir="rtl">${e(he)}</p>` : ''}${en ? `<p lang="en" dir="ltr">${e(en)}</p>` : ''}</div></section>` : '';
 }
 
 function receiptBlock(d) {
@@ -162,7 +180,7 @@ function notesBlock(d) {
   const s = d.snapshot || {};
   const blocks = [];
   if (s.project?.description) {
-    blocks.push(`<div class="note">${label('פרויקט', 'Project')}<p dir="auto">${e(s.project.description)}</p>${s.project.payment_terms
+    blocks.push(`<div class="note">${label('פרויקט', 'Project')}<p dir="auto">${e(s.project.description)}</p>${s.project.payment_terms && !d.payment_split
       ? `<p class="note-sub">${label('חלוקת תשלומים', 'Payment split', 'lbl-inline')} ${n(s.project.payment_terms)}</p>` : ''}</div>`);
   }
   if (L === 'both' ? d.notes_he || d.notes_en : own(d.notes_he, d.notes_en)) {
@@ -210,7 +228,7 @@ export function renderDocument(d, { assets = './assets/' } = {}) {
     ${metaCells(d)}
   </section>
 
-  ${d.kind === 'receipt' ? receiptBlock(d) : itemsTable(d) + totalBlock(d)}
+  ${d.kind === 'receipt' ? receiptBlock(d) : itemsTable(d) + totalBlock(d) + stagesBlock(d) + payBlock(d)}
 
   ${notesBlock(d)}
 

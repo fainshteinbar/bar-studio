@@ -57,6 +57,8 @@ $$;
 revoke all on all functions in schema app from public, anon, authenticated;
 grant execute on function app.is_owner() to authenticated;
 grant execute on function app.today() to authenticated;   -- views use it; it only reads the clock
+grant execute on function app.split_ok(text) to authenticated;   -- a check on documents uses it
+grant execute on function app.after_discount(numeric, text, numeric) to authenticated;   -- views use it; plain arithmetic
 
 -- issue_document: validates, numbers, freezes and locks a draft, all in one transaction.
 create or replace function public.issue_document(p_id uuid) returns public.documents
@@ -118,6 +120,10 @@ begin
     if v_amount <= 0 then
       raise exception 'Add at least one line with a price before issuing.' using errcode = 'P0001', hint = 'validation';
     end if;
+    v_amount := app.after_discount(v_amount, d.discount_type, d.discount_value);
+    if v_amount <= 0 then
+      raise exception 'The discount leaves nothing to pay.' using errcode = 'P0001', hint = 'discount';
+    end if;
   end if;
 
   -- Receipts and credit notes against their invoice
@@ -159,9 +165,10 @@ begin
 
   if d.source_id is not null then
     select * into src from public.documents where id = d.source_id and status = 'issued' for update;
-    -- One quote, one invoice.
+    -- One quote, one invoice; a quote paid in stages, one invoice per stage.
     if d.kind = 'invoice' and src.kind = 'quote' and exists (
-      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued') then
+      select 1 from public.documents x where x.source_id = src.id and x.kind = 'invoice' and x.status = 'issued'
+         and coalesce(x.part, 0) = coalesce(d.part, 0)) then
       raise exception 'Quote % already became an invoice.', src.number using errcode = 'P0001', hint = 'quote_accepted';
     end if;
   end if;
@@ -213,6 +220,8 @@ begin
       'footer_text_he', s.footer_text_he,
       'terms_text', case d.kind when 'invoice' then s.payment_terms_text when 'quote' then s.quote_terms_text end,
       'terms_text_he', case d.kind when 'invoice' then s.payment_terms_text_he when 'quote' then s.quote_terms_text_he end,
+      'payment_details_he', case when d.kind = 'invoice' then nullif(btrim(s.payment_details_he), '') end,
+      'payment_details_en', case when d.kind = 'invoice' then nullif(btrim(s.payment_details_en), '') end,
       'replaces', case when old.id is not null then jsonb_build_object('number', old.number, 'issue_date', old.issue_date, 'revision', old.revision) end,
       'parent', case when inv.id is not null then jsonb_build_object(
         'number', inv.number, 'issue_date', inv.issue_date, 'amount', inv.amount) end,
@@ -272,7 +281,8 @@ begin
   if d.kind = 'receipt' then
     v_amount := d.amount;
   else
-    select coalesce(sum(line_total), 0) into v_amount from public.document_items where document_id = d.id;
+    select app.after_discount(coalesce(sum(line_total), 0), d.discount_type, d.discount_value) into v_amount
+      from public.document_items where document_id = d.id;
   end if;
   return jsonb_build_object(
     'issued', false,
@@ -299,10 +309,10 @@ begin
     raise exception 'Document not found.' using errcode = 'P0002', hint = 'validation';
   end if;
   insert into public.documents (kind, client_id, project_id, parent_id, source_id, currency, amount,
-                                payment_method, label_he, label_en, notes_he, notes_en, lang)
+                                payment_method, label_he, label_en, notes_he, notes_en, lang, discount_type, discount_value, payment_split)
   values (d.kind, d.client_id, d.project_id, d.parent_id, d.id, d.currency,
           case when d.kind = 'receipt' then d.amount end,
-          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang)
+          d.payment_method, d.label_he, d.label_en, d.notes_he, d.notes_en, d.lang, d.discount_type, d.discount_value, d.payment_split)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -353,10 +363,21 @@ begin
   end if;
 
   if v_he is null and v_en is null then
-    select pr.payment_terms into v_terms from public.projects pr where pr.id = inv.project_id;
-    v_parts := app.payment_parts(v_terms);
+    if inv.part is not null then
+      select app.payment_parts(q.payment_split) into v_parts from public.documents q where q.id = inv.source_id;
+    else
+      select pr.payment_terms into v_terms from public.projects pr where pr.id = inv.project_id;
+      v_parts := app.payment_parts(v_terms);
+    end if;
     select count(*) + 1 into v_seq from public.documents where parent_id = inv.id and kind = 'receipt';
-    if v_parts >= 2 and v_seq < v_parts then
+    if inv.part is not null and p_amount = v_balance and v_paid = 0 then
+      -- The invoice itself is one stage of a quote, and this pays all of it.
+      v_he := case when inv.part = 1 then format('מקדמה 1 מתוך %s', v_parts) else format('תשלום %s מתוך %s', inv.part, v_parts) end;
+      v_en := case when inv.part = 1 then format('Advance payment 1 of %s', v_parts) else format('Payment %s of %s', inv.part, v_parts) end;
+    elsif inv.part is not null then
+      v_he := 'תשלום חלקי';
+      v_en := 'Partial payment';
+    elsif v_parts >= 2 and v_seq < v_parts then
       v_he := format('מקדמה %s מתוך %s', v_seq, v_parts);
       v_en := format('Advance payment %s of %s', v_seq, v_parts);
     elsif v_parts >= 2 then
@@ -383,12 +404,19 @@ begin
 end $$;
 
 -- convert_quote_to_invoice: an issued quote becomes a draft invoice with the same lines.
+-- A quote paid in stages gives one invoice per stage, in order; the last one takes what is left.
 create or replace function public.convert_quote_to_invoice(p_quote_id uuid) returns public.documents
 language plpgsql security definer set search_path = ''
 as $$
 declare
   q public.documents;
   n public.documents;
+  v_split int[];
+  v_part int;
+  v_billed numeric;
+  v_amount numeric;
+  v_he text;
+  v_en text;
 begin
   perform app.require_owner();
   select * into q from public.documents where id = p_quote_id for update;
@@ -401,13 +429,38 @@ begin
   if exists (select 1 from public.documents x where x.replaces_id = q.id and x.status = 'issued') then
     raise exception 'Quote % has a newer version.', q.number using errcode = 'P0001', hint = 'quote_replaced';
   end if;
-  if exists (select 1 from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued') then
+  v_split := string_to_array(q.payment_split, '/')::int[];
+  select count(*) + 1, coalesce(sum(x.amount), 0) into v_part, v_billed
+    from public.documents x where x.source_id = q.id and x.kind = 'invoice' and x.status = 'issued';
+  if v_part > coalesce(array_length(v_split, 1), 1) then
     raise exception 'Quote % already became an invoice.', q.number using errcode = 'P0001', hint = 'quote_accepted';
   end if;
   select * into n from public.documents where source_id = q.id and kind = 'invoice' and status = 'draft' order by created_at limit 1;
   if found then return n; end if;   -- pressed before: back to the same draft
-  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang)
-  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang)
+
+  if v_split is not null then
+    v_amount := case when v_part = array_length(v_split, 1) then q.amount - v_billed else round(q.amount * v_split[v_part] / 100, 2) end;
+    if v_amount <= 0 then
+      raise exception 'Quote % is already billed in full.', q.number using errcode = 'P0001', hint = 'quote_accepted';
+    end if;
+    select string_agg(nullif(btrim(i.description_he), ''), ' + ' order by i.position), string_agg(nullif(btrim(i.description_en), ''), ' + ' order by i.position)
+      into v_he, v_en from public.document_items i where i.document_id = q.id;
+    insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang, part)
+    values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang, v_part)
+    returning * into n;
+    insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
+    values (n.id, 0,
+      case when q.lang <> 'en' then format('%s, %s%% מהצעת מחיר %s: %s',
+        case when v_part = 1 then 'מקדמה' when v_part = array_length(v_split, 1) then 'יתרה' else format('תשלום %s מתוך %s', v_part, array_length(v_split, 1)) end,
+        v_split[v_part], q.number, v_he) end,
+      case when q.lang <> 'he' then format('%s, %s%% of quote %s: %s',
+        case when v_part = 1 then 'Advance payment' when v_part = array_length(v_split, 1) then 'Balance' else format('Payment %s of %s', v_part, array_length(v_split, 1)) end,
+        v_split[v_part], q.number, v_en) end,
+      1, v_amount);
+    return n;
+  end if;
+  insert into public.documents (kind, client_id, project_id, source_id, currency, notes_he, notes_en, lang, discount_type, discount_value)
+  values ('invoice', q.client_id, q.project_id, q.id, q.currency, q.notes_he, q.notes_en, q.lang, q.discount_type, q.discount_value)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price
@@ -441,7 +494,8 @@ begin
     client_id = f.client_id, project_id = f.project_id, currency = f.currency, lang = f.lang, amount = f.amount,
     issue_date = f.issue_date, due_date = f.due_date, valid_until = f.valid_until,
     payment_method = f.payment_method, payment_date = f.payment_date,
-    label_he = f.label_he, label_en = f.label_en, notes_he = f.notes_he, notes_en = f.notes_en
+    label_he = f.label_he, label_en = f.label_en, notes_he = f.notes_he, notes_en = f.notes_en,
+    discount_type = f.discount_type, discount_value = f.discount_value, payment_split = f.payment_split
   where id = p_id returning * into d;
   if d.kind <> 'receipt' then
     delete from public.document_items i where i.document_id = p_id
@@ -477,8 +531,8 @@ begin
   end if;
   select * into n from public.documents where replaces_id = q.id;
   if found then return n; end if;
-  insert into public.documents (kind, client_id, project_id, currency, notes_he, notes_en, lang, replaces_id, revision)
-  values ('quote', q.client_id, q.project_id, q.currency, q.notes_he, q.notes_en, q.lang, q.id, q.revision + 1)
+  insert into public.documents (kind, client_id, project_id, currency, notes_he, notes_en, lang, replaces_id, revision, discount_type, discount_value, payment_split)
+  values ('quote', q.client_id, q.project_id, q.currency, q.notes_he, q.notes_en, q.lang, q.id, q.revision + 1, q.discount_type, q.discount_value, q.payment_split)
   returning * into n;
   insert into public.document_items (document_id, position, description_he, description_en, qty, unit_price)
   select n.id, i.position, i.description_he, i.description_en, i.qty, i.unit_price

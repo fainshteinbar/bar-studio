@@ -12,7 +12,7 @@ export function docRows(rows) {
     <li><a class="row" href="#/doc/${e(r.id)}">
       <span class="row-main">
         <span class="row-title">${e(r.client_name)}</span>
-        <span class="row-sub">${e(KIND[r.kind].short)}${r.number || r.replaces_number ? ` <bdi class="num">${e(r.number || r.replaces_number)}</bdi>` : ''}${r.revision > 1 ? ` · גרסה ${e(r.revision)}` : ''}${r.issue_date ? ` · ${d(r.issue_date)}` : ''}${r.label_he ? ` · ${e(r.label_he)}` : ''}${r.parent_number ? ` · בגין <bdi class="num">${e(r.parent_number)}</bdi>` : ''}</span>
+        <span class="row-sub">${e(KIND[r.kind].short)}${r.number || r.replaces_number ? ` <bdi class="num">${e(r.number || r.replaces_number)}</bdi>` : ''}${r.revision > 1 ? ` · גרסה ${e(r.revision)}` : ''}${r.issue_date ? ` · ${d(r.issue_date)}` : ''}${r.label_he ? ` · ${e(r.label_he)}` : ''}${r.parent_number ? ` · בגין <bdi class="num">${e(r.parent_number)}</bdi>` : ''}${r.is_overdue ? ' · <span class="warn">באיחור</span>' : ''}</span>
       </span>
       <span class="row-end">${m(r.display_amount, r.currency)}${chip(r.kind, r.display_status)}</span>
     </a></li>`).join('')}</ul>`;

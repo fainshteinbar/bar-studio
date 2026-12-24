@@ -44,7 +44,12 @@ select q.id,
             when q.valid_until is not null and q.valid_until < app.today() then 'expired'
             else 'open' end as quote_status,
        nv.id as replaced_by_id,
-       nv.number as replaced_by_number
+       nv.number as replaced_by_number,
+       q.payment_split,
+       (select count(*) from public.documents inv
+         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::int as invoices_issued,
+       (select coalesce(sum(inv.amount), 0) from public.documents inv
+         where inv.source_id = q.id and inv.kind = 'invoice' and inv.status = 'issued')::numeric(14,2) as billed
   from public.documents q
   left join public.documents nv on nv.replaces_id = q.id and nv.status = 'issued'
  where q.kind = 'quote' and q.status = 'issued';
@@ -61,7 +66,7 @@ select d.id,
        d.parent_id,
        par.number as parent_number,
        d.currency,
-       coalesce(d.amount, (select sum(it.line_total) from public.document_items it where it.document_id = d.id), 0)::numeric(14,2) as display_amount,
+       coalesce(d.amount, greatest(app.after_discount((select sum(it.line_total) from public.document_items it where it.document_id = d.id), d.discount_type, d.discount_value), 0), 0)::numeric(14,2) as display_amount,
        d.issue_date,
        d.due_date,
        d.valid_until,
@@ -78,7 +83,8 @@ select d.id,
        b.balance,
        d.lang,
        d.revision,
-       rep.number as replaces_number
+       rep.number as replaces_number,
+       coalesce(b.is_overdue, false) as is_overdue
   from public.documents d
   join public.clients c on c.id = d.client_id
   left join public.documents par on par.id = d.parent_id

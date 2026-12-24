@@ -337,3 +337,32 @@ a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px;
   .doc-layout.show-preview .actionbar { position: fixed; inset-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .spinner, .loading { animation: none !important; } }
+
+/* ---------- Saved services, discount, stages, messages ---------- */
+.line-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.line-actions .pill { min-block-size: 44px; }
+.discount { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 44px; gap: 10px; align-items: end; }
+.discount .seg span { min-block-size: 48px; }
+.discount .icon-btn { align-self: end; margin-block-end: 2px; }
+.sub-sums { display: flex; flex-direction: column; gap: 6px; }
+.sub-sums > div { display: flex; justify-content: space-between; gap: 12px; }
+.sub-sums dt { color: var(--ink-2); }
+.sub-sums dd { font-weight: 600; }
+.field-duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.card-link { text-decoration: none; gap: 4px; }
+.card-link:hover .card-title { text-decoration: underline; text-underline-offset: 3px; }
+.picks .row { inline-size: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.picks .row:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
+.picks .row:active { opacity: 0.6; }
+.keep { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.keep h3 { font: 700 0.95rem/1.3 var(--text); }
+.keep .linklike { min-block-size: 44px; text-align: start; }
+.steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; counter-increment: s; }
+.steps li::before { content: counter(s); flex: none; display: grid; place-items: center; inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 0.85rem/1 var(--latin); }
+.steps li span { flex: 1; min-inline-size: 0; }
+.send-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.send-row .pill { padding-inline: 8px; }
+.facts .facts-head dt { font-weight: 700; color: var(--ink); }
+.facts dt a { font-size: 0.9rem; }
+#log:empty { display: none; }

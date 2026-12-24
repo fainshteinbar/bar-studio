@@ -3,7 +3,8 @@
 import * as api from '../api.js';
 import { mountPreview } from '../preview.js';
 import { liveSnapshot } from '../snapshot.js';
-import { money, date as fmtDate, qty as fmtQty } from '../format.js';
+import { money, date as fmtDate, qty as fmtQty, totals, stages, splitOk } from '../format.js';
+import { pickService } from './services.js';
 import { e, m, n, chip, KIND, METHOD, CURRENCIES, options, toast, explainError, isOffline, withBusy, openDialog, confirmDialog, parseAmount, guard } from '../ui.js';
 
 const LOCAL = 'bfain-draft:';
@@ -16,9 +17,10 @@ const local = {
 export const dropLocalDrafts = () => { try { Object.keys(localStorage).filter((k) => k.startsWith(LOCAL)).forEach((k) => localStorage.removeItem(k)); } catch {} };
 
 const newLine = () => ({ id: crypto.randomUUID(), description_he: '', description_en: '', qty: '1', unit_price: '' });
+const SPLITS = [['', 'בתשלום אחד'], ['50/50', '50% מקדמה, 50% יתרה'], ['30/70', '30% מקדמה, 70% יתרה'], ['30/40/30', 'שלושה תשלומים: 30%, 40%, 30%'], ['other', 'חלוקה אחרת']];
 const price = (v) => (v === null || v === undefined || v === '' ? '' : Number(v).toFixed(2));
 
-export default async function draftView(el, { doc, items, settings, clients, projects, parent, parentBal, source, replaces }, query, reload) {
+export default async function draftView(el, { doc, items, settings, clients, projects, parent, parentBal, source, replaces, services }, query, reload) {
   const k = KIND[doc.kind];
   const isReceipt = doc.kind === 'receipt';
   const pickable = doc.kind === 'invoice' || doc.kind === 'quote';
@@ -31,6 +33,8 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     notes_he: d.notes_he || '', notes_en: d.notes_en || '',
     amount: price(d.amount), payment_method: d.payment_method || 'bank_transfer', payment_date: d.payment_date || '',
     label_he: d.label_he || '', label_en: d.label_en || '',
+    has_discount: Boolean(d.discount_type), discount_type: d.discount_type || 'percent',
+    discount_value: d.discount_value == null ? '' : fmtQty(d.discount_value), payment_split: d.payment_split || '',
     items: its.map((it) => ({ id: it.id, description_he: it.description_he || '', description_en: it.description_en || '', qty: fmtQty(it.qty), unit_price: price(it.unit_price) })),
   });
   let state = fromServer(doc, items);
@@ -51,7 +55,9 @@ export default async function draftView(el, { doc, items, settings, clients, pro
   if (!isReceipt && !state.items.length) state.items.push(newLine());
 
   const lineTotal = (it) => { const q = parseAmount(it.qty); const p = parseAmount(it.unit_price); return (q > 0 && p >= 0) ? Math.round(q * p * 100) / 100 : 0; };
-  const sum = () => (isReceipt ? Number(parseAmount(state.amount) || 0) : state.items.reduce((a, it) => a + lineTotal(it), 0));
+  // The discount as the paper and the database see it: only when it is on and has a value.
+  const discount = () => { const v = parseAmount(state.discount_value); return state.has_discount && v > 0 ? { discount_type: state.discount_type, discount_value: v } : { discount_type: null, discount_value: null }; };
+  const all = () => totals({ items: state.items.map((it) => ({ line_total: lineTotal(it) })), ...discount() });
   const clientName = (cid) => clients.find((c) => c.id === cid)?.display_name || '';
   const he = () => state.lang !== 'en';
   const en = () => state.lang !== 'he';
@@ -62,7 +68,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       <h1 class="display page-title" id="title"></h1>
       <p class="page-sub">${chip(doc.kind, 'draft')} <span>${isVersion && replaces
         ? `גרסה ${n(doc.revision)} של ${n(replaces.number)}. הלקוח עדיין רואה את גרסה ${n(replaces.revision)}.`
-        : 'המספר נקבע ברגע ההנפקה.'}</span></p>
+        : doc.part && source ? `תשלום ${n(doc.part)} מתוך ${n(source.payment_split.split('/').length)} של <a href="#/doc/${e(source.id)}">${n(source.number)}</a>` : 'המספר נקבע ברגע ההנפקה.'}</span></p>
       ${restored ? '<p class="notice" role="status">החזרתי שינויים שנשמרו במכשיר הזה.</p>' : ''}
     </header>
     <div class="doc-layout">
@@ -95,9 +101,30 @@ export default async function draftView(el, { doc, items, settings, clients, pro
         </section>` : `<section class="card">
           <h2 class="card-title">פירוט</h2>
           <ol class="items" id="items"></ol>
-          <button class="pill pill-ghost pill-sm" type="button" id="add-line">+ שורה</button>
+          <div class="line-actions">
+            <button class="pill pill-ghost pill-sm" type="button" id="add-line">+ שורה</button>
+            ${pickable ? '<button class="pill pill-ghost pill-sm" type="button" id="services">שירותים שמורים</button>' : ''}
+            ${pickable ? '<button class="pill pill-ghost pill-sm" type="button" id="add-discount">+ הנחה</button>' : ''}
+          </div>
+          <div class="discount" id="discount" hidden>
+            <div class="field"><label for="f-disc">הנחה</label><input id="f-disc" data-k="discount_value" data-money inputmode="decimal" dir="ltr" autocomplete="off" value="${e(state.discount_value)}"></div>
+            <fieldset class="seg"><legend class="sr-only">סוג ההנחה</legend>
+              <label><input type="radio" name="disc" data-k="discount_type" value="percent"${state.discount_type === 'percent' ? ' checked' : ''}><span>אחוזים</span></label>
+              <label><input type="radio" name="disc" data-k="discount_type" value="amount"${state.discount_type === 'amount' ? ' checked' : ''}><span>סכום קבוע</span></label></fieldset>
+            <button class="icon-btn" type="button" id="drop-discount" aria-label="ביטול ההנחה">×</button>
+          </div>
+          <dl class="sub-sums" id="sub-sums" hidden></dl>
           <p class="sum">סה״כ <span id="sum"></span></p>
+          ${doc.kind === 'invoice' ? '<p class="hint" id="pay-hint" hidden></p>' : ''}
         </section>`}
+        ${doc.kind === 'quote' ? `<section class="card">
+          <div class="field"><label class="card-title" for="f-split">איך הלקוח משלם</label>
+            <select id="f-split">${options(SPLITS, SPLITS.some(([v]) => v === state.payment_split) ? state.payment_split : 'other')}</select></div>
+          <div class="field" id="split-other" hidden><label for="f-split-own">אחוזים, עם קו נטוי ביניהם</label>
+            <input id="f-split-own" data-k="payment_split" dir="ltr" inputmode="text" autocomplete="off" placeholder="40/60" value="${e(state.payment_split)}">
+            <p class="hint">מספרים שלמים שמסתכמים ב־100. עד שישה תשלומים.</p></div>
+          <dl class="sub-sums" id="stages" hidden></dl>
+        </section>` : ''}
 
         <details class="card more" id="more">
           <summary><span class="card-title">${pickable ? 'תאריכים, מטבע והערות' : 'תאריך והערות'}</span></summary>
@@ -165,7 +192,27 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       ${state.items.length > 1 ? `<button class="icon-btn" type="button" data-remove aria-label="מחיקת שורה ${i + 1}">×</button>` : ''}
     </li>`).join('');
   };
-  const drawSum = () => { const s = $('#sum'); if (s) s.innerHTML = m(sum(), state.currency); };
+  const drawSum = () => {
+    if (isReceipt) return;
+    const t = all();
+    $('#sum').innerHTML = m(Math.max(0, t.total), state.currency);
+    $('#discount').hidden = !state.has_discount;
+    if ($('#add-discount')) $('#add-discount').hidden = state.has_discount;
+    $('#sub-sums').hidden = !t.discount;
+    $('#sub-sums').innerHTML = `<div><dt>לפני הנחה</dt><dd>${m(t.subtotal, state.currency)}</dd></div><div><dt>הנחה</dt><dd>${m(-t.discount, state.currency)}</dd></div>`;
+    if ($('#stages')) {
+      const list = t.total > 0 ? stages(t.total, state.payment_split) : [];
+      $('#stages').hidden = !list.length;
+      $('#stages').innerHTML = list.map((s) => `<div><dt>${e(s.he)}, ${n(`${s.percent}%`)}</dt><dd>${m(s.amount, state.currency)}</dd></div>`).join('');
+      $('#split-other').hidden = $('#f-split').value !== 'other';
+    }
+    const ph = $('#pay-hint');
+    if (ph) {
+      const lacks = [he() && !settings.payment_details_he && 'בעברית', en() && !settings.payment_details_en && 'באנגלית'].filter(Boolean);
+      ph.hidden = !lacks.length;
+      ph.innerHTML = `אין פרטי תשלום ${lacks.join(' ו')}, ולכן הם לא יופיעו בחשבון. <a href="#/settings">להוסיף</a>`;
+    }
+  };
 
   const preview = mountPreview($('#preview'), { onPick: isReceipt ? null : (i) => { showPreview(false); const f = $(`#d-p-${i}`); f?.focus(); f?.scrollIntoView({ block: 'center' }); } });
   let paintTimer = null;
@@ -174,7 +221,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       .filter((it) => it.description_he.trim() || it.description_en.trim() || parseAmount(it.unit_price))
       .map((it) => ({ ...it, qty: parseAmount(it.qty) || 0, unit_price: parseAmount(it.unit_price) || 0, line_total: lineTotal(it) }));
     preview.update({
-      ...state, kind: doc.kind, status: 'draft', number: null, revision: doc.revision,
+      ...state, ...discount(), payment_split: splitOk(state.payment_split) ? state.payment_split : null, kind: doc.kind, status: 'draft', number: null, revision: doc.revision,
       issue_date: state.issue_date || null, due_date: state.due_date || null, valid_until: state.valid_until || null, payment_date: state.payment_date || null,
       amount: isReceipt ? parseAmount(state.amount) : null, items: lines,
       snapshot: liveSnapshot({ kind: doc.kind, settings, client: clients.find((c) => c.id === state.client_id), project: projects.find((p) => p.id === state.project_id),
@@ -200,6 +247,11 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       issue_date: state.issue_date || null, due_date: state.due_date || null, valid_until: state.valid_until || null,
       notes_he: state.notes_he.trim() || null, notes_en: state.notes_en.trim() || null,
     };
+    if (!isReceipt) Object.assign(fields, discount());
+    if (doc.kind === 'quote') fields.payment_split = state.payment_split.trim() || null;
+    if (fields.payment_split && !splitOk(fields.payment_split)) problems.push({ text: 'חלוקת התשלום צריכה להסתכם ב־100, למשל 40/60.', at: '#f-split-own' });
+    if (state.has_discount && Number.isNaN(parseAmount(state.discount_value))) problems.push({ text: 'ההנחה צריכה להיות מספר.', at: '#f-disc' });
+    if (fields.discount_type === 'percent' && fields.discount_value >= 100) problems.push({ text: 'הנחה באחוזים חייבת להיות פחות מ־100.', at: '#f-disc' });
     if (isReceipt) {
       const a = parseAmount(state.amount);
       if (Number.isNaN(a) || (forIssue && !(a > 0))) problems.push({ text: 'חסר סכום תקין.', at: '#f-amount' });
@@ -220,6 +272,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
       if (!(q > 0)) problems.push({ text: `חסרה כמות בשורה ${i + 1}.`, at: `#d-q-${i}` });
       lines.push({ id: it.id, description_he: dh || null, description_en: de || null, qty: q, unit_price: p });
     });
+    if (forIssue && fields.discount_type && lines.length && all().total <= 0) problems.push({ text: 'ההנחה לא יכולה להיות כל הסכום או יותר.', at: '#f-disc' });
     if (forIssue && !isReceipt && !lines.length) problems.push({ text: 'צריך לפחות שורה אחת עם תיאור ומחיר.', at: `#d-${state.lang === 'en' ? 'en' : 'he'}-0` });
     return { fields, lines, problems };
   }
@@ -239,7 +292,7 @@ export default async function draftView(el, { doc, items, settings, clients, pro
         if (err?.hint !== 'stale') throw err;
         // Maybe the other window is us: a save that arrived although its answer was lost.
         const [now, its] = await Promise.all([api.getDocument(doc.id), api.getItems(doc.id)]);
-        const theirs = print(Object.fromEntries(Object.keys(fields).map((x) => [x, x === 'amount' && now[x] !== null ? Number(now[x]) : now[x]])), its);
+        const theirs = print(Object.fromEntries(Object.keys(fields).map((x) => [x, (x === 'amount' || x === 'discount_value') && now[x] !== null ? Number(now[x]) : now[x]])), its);
         if (theirs !== lostPrint) throw err;
         updatedAt = now.updated_at;
         d2 = await push();
@@ -308,6 +361,27 @@ export default async function draftView(el, { doc, items, settings, clients, pro
     if (t.dataset.k === 'currency') drawItems();
     drawSum();
     changed();
+  });
+  $('#f-split')?.addEventListener('change', (ev) => {
+    const own = ev.target.value === 'other';
+    state.payment_split = own ? '' : ev.target.value;
+    $('#f-split-own').value = state.payment_split;
+    drawSum(); changed();
+    if (own) $('#f-split-own').focus();
+  });
+  $('#add-discount')?.addEventListener('click', () => { state.has_discount = true; drawSum(); $('#f-disc').focus(); });
+  $('#drop-discount')?.addEventListener('click', () => { state.has_discount = false; state.discount_value = ''; $('#f-disc').value = ''; drawSum(); changed(); ($('#add-discount') || $('#add-line')).focus(); });
+  $('#services')?.addEventListener('click', async () => {
+    const lines = state.items.filter((it) => (it.description_he.trim() || it.description_en.trim()) && parseAmount(it.unit_price) >= 0 && parseAmount(it.unit_price) !== null)
+      .map((it) => ({ ...it, unit_price: parseAmount(it.unit_price) }));
+    const s = await pickService({ services, lang: state.lang, currency: state.currency, lines });
+    if (!s || !el.isConnected) return;
+    const last = state.items.at(-1);
+    const blank = !last.description_he.trim() && !last.description_en.trim() && !String(last.unit_price).trim();
+    const line = { ...(blank ? last : newLine()), description_he: s.name_he || '', description_en: s.name_en || '', unit_price: price(s.unit_price) };
+    if (blank) state.items[state.items.length - 1] = line; else state.items.push(line);
+    drawItems(); drawSum(); changed();
+    $(`#d-p-${state.items.length - 1}`)?.focus();
   });
   $('#add-line')?.addEventListener('click', () => {
     state.items.push(newLine());

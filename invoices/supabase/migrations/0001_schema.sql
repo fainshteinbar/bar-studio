@@ -169,4 +169,52 @@ alter table public.settings add column if not exists footer_text_he text default
 alter table public.settings add column if not exists payment_terms_text_he text default 'נא לציין את מספר המסמך בהעברה.';
 alter table public.settings add column if not exists quote_terms_text_he text default 'המחירים במטבע המצוין בהצעה. ההצעה מתייחסת רק לפריטים המפורטים בה.';
 
+-- Saved services, a discount, payment in stages, payment details and a log of messages (2026-12-24). Only added.
+-- "50/50" or "30/30/40": two to six whole percents that add up to 100.
+create or replace function app.split_ok(p_split text) returns boolean
+language sql immutable set search_path = ''
+as $$
+  select case when p_split ~ '^[1-9][0-9]?(/[1-9][0-9]?){1,5}$'
+              then (select sum(x::int) = 100 from unnest(string_to_array(p_split, '/')) x) else false end
+$$;
+-- The total of a draft after its discount.
+create or replace function app.after_discount(p_sum numeric, p_type text, p_value numeric) returns numeric
+language sql immutable set search_path = ''
+as $$
+  select round(case p_type when 'percent' then p_sum - round(p_sum * p_value / 100, 2)
+                           when 'amount' then p_sum - p_value else p_sum end, 2)
+$$;
+alter table public.documents add column if not exists discount_type text check (discount_type in ('percent', 'amount'));
+alter table public.documents add column if not exists discount_value numeric(14,2)
+  constraint documents_discount_rule check ((discount_type is null) = (discount_value is null) and discount_value > 0
+    and (discount_type <> 'percent' or discount_value < 100));
+alter table public.documents add column if not exists payment_split text
+  constraint documents_split_rule check (payment_split is null or (kind = 'quote' and app.split_ok(payment_split)));
+-- Which stage of its quote an invoice asks for: 1, 2, ... Empty: the whole quote.
+alter table public.documents add column if not exists part smallint
+  constraint documents_part_rule check (part is null or (kind = 'invoice' and part between 1 and 6));
+alter table public.clients add column if not exists phone text;
+alter table public.settings add column if not exists payment_details_he text;
+alter table public.settings add column if not exists payment_details_en text;
+
+create table if not exists public.services (
+  id uuid primary key default gen_random_uuid(),
+  name_he text,
+  name_en text,
+  unit_price numeric(14,2) not null check (unit_price >= 0),
+  currency public.currency not null default 'ILS',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint services_name_rule check (length(btrim(coalesce(name_he, ''))) > 0 or length(btrim(coalesce(name_en, ''))) > 0)
+);
+-- A message to the client that was opened from the app. The app cannot know that it was really sent.
+create table if not exists public.document_messages (
+  id uuid primary key default gen_random_uuid(),
+  document_id uuid not null references public.documents (id) on delete cascade,
+  purpose text not null check (purpose in ('send', 'reminder')),
+  channel text not null check (channel in ('whatsapp', 'email', 'copy')),
+  at timestamptz not null default now()
+);
+create index if not exists document_messages_doc_idx on public.document_messages (document_id, at desc);
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;

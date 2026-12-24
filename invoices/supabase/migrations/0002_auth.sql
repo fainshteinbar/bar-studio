@@ -29,6 +29,8 @@ grant select, insert, update, delete on public.clients to authenticated;
 grant select, insert, update, delete on public.projects to authenticated;
 grant select, insert, update, delete on public.documents to authenticated;
 grant select, insert, update, delete on public.document_items to authenticated;
+grant select, insert, update, delete on public.services to authenticated;
+grant select, insert on public.document_messages to authenticated;
 grant select on public.audit_log to authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
 

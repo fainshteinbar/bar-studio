@@ -16,6 +16,7 @@ export default async function (el) {
   el.innerHTML = `<div class="page page-narrow">
     <header class="page-head"><p class="eyebrow">הגדרות</p><h1 class="display page-title">הגדרות</h1>
       <p class="page-sub">שינויים כאן חלים על מסמכים שיונפקו מעכשיו. מסמך שכבר הונפק שומר את מה שהיה בו ברגע ההנפקה.</p></header>
+    <a class="card card-link" href="#/services"><span class="card-title">שירותים ומחירים</span><span class="hint">רשימה שממלאת תיאור ומחיר במסמכים.</span></a>
     <form class="form" id="settings-form" novalidate>
       <section class="card">
         <h2 class="card-title">הפרטים שלך במסמכים</h2>
@@ -24,6 +25,12 @@ export default async function (el) {
         ${text('supplier_address', 'כתובת באנגלית', { rows: 2 })}
         ${text('trading_as', 'שם העסק')}
         <div class="field-row">${text('supplier_email', 'אימייל')}${text('supplier_phone', 'טלפון')}</div>
+      </section>
+      <section class="card" id="pay-card">
+        <h2 class="card-title">פרטי תשלום</h2>
+        <p class="hint">מופיעים בכל חשבון חדש, מתחת לסכום. לא מופיעים בהצעות ובקבלות.</p>
+        ${text('payment_details_he', 'בעברית', { ...HE, rows: 4 })}
+        ${text('payment_details_en', 'באנגלית', { rows: 4 })}
       </section>
       <section class="card">
         <h2 class="card-title">הטקסטים הקבועים</h2>
@@ -75,7 +82,7 @@ export default async function (el) {
     if (!String(f.get('supplier_name')).trim()) { toast('חסר שם הספק.', { error: true }); return; }
     const patch = { show_identifier: form.show_identifier.checked, default_currency: f.get('default_currency'), default_due_days: due, default_quote_valid_days: valid };
     for (const k of ['supplier_name_he', 'supplier_address_he', 'footer_text_he', 'payment_terms_text_he', 'quote_terms_text_he', 'supplier_name', 'trading_as', 'supplier_address', 'supplier_email', 'supplier_phone', 'identifier_label', 'identifier_value',
-      'footer_text', 'payment_terms_text', 'quote_terms_text', 'notes_default_he', 'notes_default_en']) {
+      'footer_text', 'payment_terms_text', 'quote_terms_text', 'notes_default_he', 'notes_default_en', 'payment_details_he', 'payment_details_en']) {
       patch[k] = String(f.get(k) ?? '').trim() || null;
     }
     withBusy(el.querySelector('#save'), 'שומר', async () => {

@@ -24,6 +24,7 @@ export default async function (el, [id], query) {
         <p class="hint">כל מסמך חדש ללקוח הזה ייפתח בשפה הזו.</p></div>
       ${field('identifier', 'מספר מזהה', { dir: 'ltr' })}
       ${field('contact', 'איש קשר')}
+      ${field('phone', 'טלפון לוואטסאפ', { dir: 'ltr', type: 'tel', hint: 'לשליחת מסמכים. מספר מחוץ לישראל: עם + וקידומת המדינה.' })}
       ${field('email', 'אימייל', { dir: 'ltr', type: 'email' })}
       ${field('address', 'כתובת', { textarea: true })}
       ${field('notes', 'הערות פנימיות', { textarea: true, hint: 'לא מופיעות על המסמכים.' })}
