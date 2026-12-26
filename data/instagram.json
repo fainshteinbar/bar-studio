@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:17:48.322Z",
+  "generated_at": "2026-12-26T01:17:57.290Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 66,
     "all_videos": 111,
     "excluded_trial": 45,
-    "total_views": 977768,
+    "total_views": 977820,
     "views_counted_over": 66,
     "views_sample": false,
     "top_visible_views": 242541,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7671,
+      "views": 7689,
       "likes": 131,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -126,7 +126,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4833,
+      "views": 4835,
       "likes": 70,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -168,7 +168,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 14401,
+      "views": 14416,
       "likes": 160,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -394,7 +394,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2932,
+      "views": 2937,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -820,7 +820,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1818,
+      "views": 1820,
       "likes": 3
     },
     {
@@ -836,7 +836,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1472,
+      "views": 1474,
       "likes": 4
     },
     {
@@ -852,7 +852,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3663,
+      "views": 3664,
       "likes": 19
     },
     {
@@ -948,7 +948,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 2083,
+      "views": 2084,
       "likes": 7
     },
     {
@@ -988,7 +988,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2091,
+      "views": 2094,
       "likes": 42,
       "niche": "events",
       "niche_source": "manual"
@@ -1038,7 +1038,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3116,
+      "views": 3117,
       "likes": 61
     },
     {
@@ -1054,7 +1054,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3578,
+      "views": 3579,
       "likes": 62
     },
     {
@@ -1224,7 +1224,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 11795,
+      "views": 11797,
       "likes": 483,
       "niche": "pov",
       "niche_source": "gemini"
@@ -1562,7 +1562,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3777,
+      "views": 3778,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -1612,7 +1612,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 708,
+      "views": 709,
       "likes": 19,
       "playback": "file",
       "niche": "food",
@@ -1862,7 +1862,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53138,
+      "views": 53139,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
@@ -2096,7 +2096,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4844,
+      "views": 4846,
       "likes": 110,
       "playback": "file",
       "niche": "comedy",
@@ -2122,7 +2122,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52597,
+      "views": 52599,
       "likes": 1146,
       "playback": "file",
       "niche": "comedy",
