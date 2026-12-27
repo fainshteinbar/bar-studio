@@ -145,6 +145,11 @@
       "hash": "2687c8b322dedf24",
       "niche": "comedy",
       "source": "gemini-3.5-flash-lite (Gemini), 2026-12-23"
+    },
+    "18134579755855621": {
+      "hash": "437ff29635a2b4e9",
+      "niche": "realestate",
+      "source": "gemini-3.8-flash (Gemini), 2026-12-27"
     }
   }
 }
