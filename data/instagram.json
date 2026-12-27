@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:17:38.835Z",
+  "generated_at": "2026-12-27T13:17:49.340Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 67,
     "all_videos": 112,
     "excluded_trial": 45,
-    "total_views": 978442,
+    "total_views": 978455,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242555,
@@ -42,8 +42,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 351,
-      "likes": 7,
+      "views": 360,
+      "likes": 8,
       "niche": "realestate",
       "niche_source": "gemini"
     },
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7740,
+      "views": 7741,
       "likes": 133,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -126,7 +126,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1978,
+      "views": 1979,
       "likes": 26,
       "niche": "ads",
       "niche_source": "manual"
@@ -336,7 +336,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2469,
+      "views": 2470,
       "likes": 83,
       "niche": "ads",
       "niche_source": "manual"
@@ -420,7 +420,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2978,
+      "views": 2979,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -644,7 +644,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3214,
+      "views": 3215,
       "likes": 21
     },
     {
@@ -878,7 +878,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3696,
+      "views": 3703,
       "likes": 19
     },
     {
@@ -1080,7 +1080,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3579,
+      "views": 3580,
       "likes": 62
     },
     {
