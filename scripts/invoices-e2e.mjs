@@ -389,6 +389,22 @@ await step('print by id: the issued invoice prints its frozen snapshot', async (
   await p2.close();
 });
 
+await step('a receipt issued by mistake: cancelled with one question, stops counting, and says so', async () => {
+  const [was] = await page.evaluate(async () => { const api = await import('./js/api.js'); return (await api.listDocuments({ limit: 50 })).filter((d) => d.kind === 'receipt' && d.status === 'issued'); });
+  await page.goto(`${APP}#/doc/${was.id}`);
+  await page.getByRole('button', { name: 'ביטול הקבלה' }).click();
+  await dialog().getByText('תפסיק להיספר').waitFor();
+  await page.screenshot({ path: `${OUT}/app-void-dialog.png` });
+  await dialog().getByRole('button', { name: 'ביטול הקבלה' }).click();
+  await page.getByText('הקבלה הזאת בוטלה ולא נספרת').waitFor();
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  assert.equal(await page.locator('#void').count(), 0);
+  await page.screenshot({ path: `${OUT}/app-void-done.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: `${OUT}/app-void-mobile.png` });
+  await page.setViewportSize({ width: 1440, height: 900 });
+});
+
 await step('no errors in the console', async () => {
   const real = errors.filter((x) => !/favicon|typekit|ERR_FAILED/i.test(x));
   assert.deepEqual(real, [], real.join(' | '));
