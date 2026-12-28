@@ -99,6 +99,8 @@ export const issuePreview = async (id) => ok(await sb.rpc('issue_preview', { p_i
 export const issueDocument = async (id) => ok(await sb.rpc('issue_document', { p_id: id }));
 export const duplicateDocument = async (id) => ok(await sb.rpc('duplicate_document', { p_id: id }));
 export const convertQuote = async (id) => ok(await sb.rpc('convert_quote_to_invoice', { p_quote_id: id }));
+export const voidReceipt = async (id) => ok(await sb.rpc('void_receipt', { p_id: id }));
+export const receiptVoided = async (id) => Boolean(ok(await sb.from('receipt_voids').select('id').eq('id', id).maybeSingle()));
 export const createReceipt = async (invoiceId, { amount, method, paymentDate, labelHe, labelEn }) =>
   ok(await sb.rpc('create_receipt_from_invoice', {
     p_invoice_id: invoiceId, p_amount: amount, p_method: method, p_payment_date: paymentDate,
@@ -133,7 +135,7 @@ export async function issuedForYear(year) {
 }
 // Every row of every table. Supabase returns at most 1000 rows per request, so read in pages.
 export async function fullBackup() {
-  const tables = ['settings', 'clients', 'projects', 'documents', 'document_items', 'services', 'document_messages', 'audit_log'];
+  const tables = ['settings', 'clients', 'projects', 'documents', 'document_items', 'services', 'document_messages', 'receipt_voids', 'audit_log'];
   const PAGE = 1000;
   const out = {};
   for (const t of tables) {

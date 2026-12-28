@@ -122,6 +122,9 @@ create or replace trigger documents_audit after insert or update or delete on pu
 create or replace trigger document_items_audit after insert or update or delete on public.document_items
   for each row execute function app.audit();
 
+create or replace trigger receipt_voids_audit after insert or update or delete on public.receipt_voids
+  for each row execute function app.audit();
+
 -- audit_log and counters: no edits, no removals, for anyone.
 create or replace function app.deny() returns trigger
 language plpgsql set search_path = ''
@@ -131,6 +134,10 @@ begin
     using errcode = 'P0001', hint = 'locked';
 end $$;
 
+create or replace trigger receipt_voids_no_update before update or delete on public.receipt_voids
+  for each row execute function app.deny();
+create or replace trigger receipt_voids_no_truncate before truncate on public.receipt_voids
+  for each statement execute function app.deny();
 create or replace trigger audit_log_no_update before update or delete on public.audit_log
   for each row execute function app.deny();
 create or replace trigger audit_log_no_truncate before truncate on public.audit_log

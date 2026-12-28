@@ -26,7 +26,8 @@ const issuedFacts = (doc) => {
   const isQuote = doc.kind === 'quote';
   const isInvoice = doc.kind === 'invoice';
   return Promise.all([
-    api.listMessages(doc.id), isQuote ? api.quoteInvoices(doc.id) : { active: [], drafts: [] }, isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null, isQuote ? api.nextVersion(doc.id) : null]);
+    api.listMessages(doc.id), isQuote ? api.quoteInvoices(doc.id) : { active: [], drafts: [] }, isInvoice ? api.invoiceBalance(doc.id) : null, isInvoice ? api.childDocuments(doc.id) : [], isQuote ? api.quoteStatus(doc.id) : null, isQuote ? api.nextVersion(doc.id) : null,
+    doc.kind === 'receipt' ? api.receiptVoided(doc.id) : false]);
 };
 
 async function issuedView(el, { doc, items, parent, projects, clients, source, replaces, facts }) {
@@ -34,8 +35,9 @@ async function issuedView(el, { doc, items, parent, projects, clients, source, r
   const client = doc.snapshot?.client || {};
   const isQuote = doc.kind === 'quote';
   const isInvoice = doc.kind === 'invoice';
-  const [log, invoices, bal, children, quote, next] = facts;
-  const status = bal?.invoice_status || quote?.quote_status || 'issued';
+  const [log, invoices, bal, children, quote, next, voided] = facts;
+  const isReceipt = doc.kind === 'receipt';
+  const status = bal?.invoice_status || quote?.quote_status || (voided ? 'cancelled' : 'issued');
   const open = bal ? Number(bal.balance) : 0;
   const editable = isQuote && status !== 'accepted' && status !== 'replaced';
   // A quote paid in stages: which invoice comes next. A cancelled invoice does not count.
@@ -58,6 +60,7 @@ async function issuedView(el, { doc, items, parent, projects, clients, source, r
       <p class="page-sub"><strong class="page-amount">${m(doc.amount, doc.currency)}</strong> ${staged && active.length ? `<span class="chip chip-partially_paid">חויבו ${active.length} מתוך ${plan.rows.length}</span>` : `${chip(doc.kind, status)}${late ? ' <span class="chip chip-overdue">באיחור</span>' : ''}`} <span>${d(doc.issue_date)}</span></p>
       ${editable && next?.status === 'draft' ? `<p class="notice">גרסה ${n(next.revision)} מחכה בטיוטה ועוד לא נשלחה. <a href="#/doc/${e(next.id)}">להמשך העריכה</a></p>` : ''}
       ${status === 'replaced' ? `<p class="notice">יש גרסה חדשה יותר להצעה הזו. <a href="#/doc/${e(quote.replaced_by_id)}">מעבר לגרסה החדשה</a></p>` : ''}
+      ${voided ? '<p class="notice">הקבלה הזאת בוטלה ולא נספרת. אם שלחת אותה ללקוח, כדאי לכתוב לו שהיא הייתה בטעות.</p>' : ''}
       ${status === 'accepted' && !staged ? `<p class="notice">ההצעה כבר הפכה לחשבון ${n(quote.invoice_number)}, ולכן אי אפשר לשנות אותה.</p>` : ''}
     </header>
     <div class="doc-layout">
@@ -65,12 +68,13 @@ async function issuedView(el, { doc, items, parent, projects, clients, source, r
         <div class="side-actions">
           ${nextFirst ? btn('convert', 'pill pill-cyan is-wide', convertText) : ''}
           ${late ? btn('remind', 'pill pill-cyan is-wide', 'תזכורת לתשלום') : ''}
-          ${status === 'replaced' ? '' : btn('send', nextFirst || late ? 'pill pill-ink' : 'pill pill-cyan', 'שליחה ללקוח')}
-          <a class="pill pill-ink" href="${printUrl(doc.id, true)}" target="_blank" rel="noopener">שמירה כ־PDF</a>
+          ${status === 'replaced' || voided ? '' : btn('send', nextFirst || late ? 'pill pill-ink' : 'pill pill-cyan', 'שליחה ללקוח')}
+          ${voided ? '' : `<a class="pill pill-ink" href="${printUrl(doc.id, true)}" target="_blank" rel="noopener">שמירה כ־PDF</a>`}
           ${canConvert && !nextFirst ? btn('convert', 'pill pill-ghost', convertText) : ''}
           ${editable ? btn('edit', 'pill pill-ghost', 'עריכת ההצעה') : ''}
           ${isInvoice && open > 0 && status !== 'cancelled' ? btn('receipt', `pill pill-ghost${late ? '' : ' is-half'}`, 'קבלה על תשלום') + (late ? '' : btn('remind', 'pill pill-ghost is-half', 'תזכורת לתשלום')) : ''}
           ${isInvoice && status !== 'cancelled' ? btn('credit', 'pill pill-ghost', 'ביטול או תיקון (הודעת זיכוי)') : ''}
+          ${isReceipt && !voided ? btn('void', 'pill pill-ghost', 'ביטול הקבלה') : ''}
           ${btn('duplicate', 'pill pill-ghost', 'שכפול למסמך חדש')}
         </div>
         ${source?.number ? `<p class="side-note" id="from">${source.kind === 'quote' ? 'מתוך הצעה' : 'עותק של חשבון'} <a href="#/doc/${e(source.id)}">${n(source.number)}</a></p>` : ''}
@@ -88,6 +92,7 @@ async function issuedView(el, { doc, items, parent, projects, clients, source, r
         ${replaces ? `<p class="side-note">מחליפה את <a href="#/doc/${e(replaces.id)}">גרסה ${n(replaces.revision)}</a> מיום ${d(replaces.issue_date)}.</p>` : ''}
         ${parent ? `<p class="side-note">בגין <a href="#/doc/${e(parent.id)}">${n(parent.number)}</a></p>` : ''}
         ${editable ? '<p class="side-note muted">עריכה פותחת גרסה חדשה. מה שכבר שלחת נשאר שמור.</p>' : ''}
+        ${isReceipt && !voided ? '<p class="side-note muted">קבלה שהונפקה נעולה. אם הסכום לא נכון או שהכסף לא הגיע, מבטלים אותה ומוציאים חדשה מהחשבון.</p>' : ''}
         ${isInvoice ? `<p class="side-note muted">חשבון שהונפק נעול. מתקנים אותו בהודעת זיכוי.</p>
           <div class="side-children"><h2>קבלות וזיכויים</h2>${children.length ? docRows(children) : '<p class="muted">אין עדיין קבלות או זיכויים.</p>'}</div>` : ''}
       </aside>
@@ -107,6 +112,16 @@ async function issuedView(el, { doc, items, parent, projects, clients, source, r
   act('#duplicate', 'משכפל', async () => { const c = await api.duplicateDocument(doc.id); location.hash = `#/doc/${c.id}`; });
   act('#convert', 'ממיר', async () => { const c = await api.convertQuote(doc.id); location.hash = `#/doc/${c.id}`; });
   act('#credit', 'יוצר', async () => { const c = await api.createCreditNote(doc); location.hash = `#/doc/${c.id}`; });
+  el.querySelector('#void')?.addEventListener('click', () => openDialog({
+    title: 'לבטל את הקבלה?',
+    body: `<p>קבלה ${n(doc.number)} על ${m(doc.amount, doc.currency)} תפסיק להיספר, והסכום יחזור להיות פתוח בחשבון. אי אפשר להחזיר אותה אחר כך.</p><p class="dialog-error" role="alert" hidden></p>`,
+    actions: [
+      { label: 'לא לבטל', kind: 'ghost', value: '' },
+      { label: 'ביטול הקבלה', kind: 'primary', onClick: (dlg, b) => withBusy(b, 'מבטל', async () => {
+        try { await api.voidReceipt(doc.id); reload(); return doc.id; } catch (err) { const p = dlg.querySelector('.dialog-error'); p.hidden = false; p.textContent = explainError(err); return undefined; }
+      }) },
+    ],
+  }));
   const send = (purpose) => sendDialog(doc, { purpose, status, balance: bal ? open : undefined, client: clients.find((c) => c.id === doc.client_id), log, pdfUrl: printUrl(doc.id, true),
     onLogged: () => { const box = el.querySelector('#log'); if (box) box.innerHTML = logRows(log, (at) => new Date(at).toLocaleDateString('en-GB').replaceAll('/', '.')); } });
   el.querySelector('#send')?.addEventListener('click', () => send('send'));

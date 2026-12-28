@@ -28,7 +28,7 @@ function he(doc, { purpose, tone, balance, status }) {
   const more = {
     quote: `סה״כ: ${sum(doc.amount, doc.currency)}.${status === 'open' && doc.valid_until ? `\nההצעה בתוקף עד ${date(doc.valid_until)}.` : ''}${status === 'open' ? '\nאם הכול מתאים, אפשר לאשר בתשובה להודעה הזאת.' : ''}`,
     invoice: status === 'cancelled' ? 'החשבון בוטל, ואין צורך לשלם אותו.' : owed <= 0 ? 'החשבון שולם במלואו.' : `${owed < Number(doc.amount) ? 'נשאר לתשלום' : 'לתשלום'}: ${sum(owed, doc.currency)}${doc.due_date ? `, עד ${date(doc.due_date)}` : ''}.${bank}`,
-    receipt: `התקבל: ${sum(doc.amount, doc.currency)}.`,
+    receipt: status === 'cancelled' ? 'הקבלה הזאת בוטלה.' : `התקבל: ${sum(doc.amount, doc.currency)}.`,
     credit_note: `סכום הזיכוי: ${sum(doc.amount, doc.currency)}.`,
   }[doc.kind];
   return `${open}\nמצורפת ${what}.\n${more}\nתודה, בר`.replace('מצורפת החשבון', 'מצורף החשבון');
@@ -50,7 +50,7 @@ function en(doc, { purpose, tone, balance, status }) {
   const more = {
     quote: `Total: ${sum(doc.amount, doc.currency)}.${status === 'open' && doc.valid_until ? `\nThe quote is valid until ${dateEn(doc.valid_until)}.` : ''}${status === 'open' ? '\nIf everything looks right, you can approve it by replying to this message.' : ''}`,
     invoice: status === 'cancelled' ? 'This invoice has been cancelled. No payment is needed.' : owed <= 0 ? 'The invoice is paid in full.' : `${owed < Number(doc.amount) ? 'Balance due' : 'Total due'}: ${sum(owed, doc.currency)}${doc.due_date ? `, by ${dateEn(doc.due_date)}` : ''}.${bank}`,
-    receipt: `Received: ${sum(doc.amount, doc.currency)}.`,
+    receipt: status === 'cancelled' ? 'This receipt has been cancelled.' : `Received: ${sum(doc.amount, doc.currency)}.`,
     credit_note: `Credited: ${sum(doc.amount, doc.currency)}.`,
   }[doc.kind];
   return `${open}\nAttached is ${what}.\n${more}\nThank you, Bar`;

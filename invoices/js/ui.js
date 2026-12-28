@@ -17,7 +17,7 @@ export const CURRENCIES = ['ILS', 'USD', 'EUR', 'THB'];
 export function statusLabel(kind, status) {
   if (status === 'draft') return 'טיוטה';
   if (kind === 'quote') return { open: 'פתוחה', accepted: 'הפכה לחשבון', expired: 'פג תוקף', replaced: 'הוחלפה' }[status] || 'הונפקה';
-  if (kind !== 'invoice') return 'הונפקה';
+  if (kind !== 'invoice') return status === 'cancelled' ? 'בוטלה' : 'הונפקה';
   return { open: 'פתוח', partially_paid: 'שולם חלקית', paid: 'שולם', cancelled: 'בוטל', issued: 'הונפק' }[status] || status;
 }
 export const chip = (kind, status) => `<span class="chip chip-${e(status)}">${e(statusLabel(kind, status))}</span>`;

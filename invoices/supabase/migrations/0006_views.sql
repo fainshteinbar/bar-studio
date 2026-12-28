@@ -25,7 +25,8 @@ select i.id,
     select coalesce(sum(x.amount) filter (where x.kind = 'receipt'), 0)::numeric(14,2) as paid,
            coalesce(sum(x.amount) filter (where x.kind = 'credit_note'), 0)::numeric(14,2) as credited
       from public.documents x
-     where x.parent_id = i.id and x.status = 'issued') t
+     where x.parent_id = i.id and x.status = 'issued'
+       and not exists (select 1 from public.receipt_voids v where v.id = x.id)) t
  where i.kind = 'invoice' and i.status = 'issued';
 
 -- A fully credited (cancelled) invoice does not count: its quote can be billed again.
@@ -82,6 +83,7 @@ select d.id,
        case when d.status = 'draft' then 'draft'
             when d.kind = 'invoice' then b.invoice_status
             when d.kind = 'quote' then qs.quote_status
+            when d.kind = 'receipt' and exists (select 1 from public.receipt_voids v where v.id = d.id) then 'cancelled'
             else 'issued' end as display_status,
        b.balance,
        d.lang,
@@ -118,6 +120,7 @@ select date_trunc('month', r.payment_date)::date as month,
        count(*) as receipts
   from public.documents r
  where r.kind = 'receipt' and r.status = 'issued'
+   and not exists (select 1 from public.receipt_voids v where v.id = r.id)
  group by 1, 2;
 
 create or replace view public.v_received_yearly with (security_invoker = true) as
@@ -127,6 +130,7 @@ select extract(year from r.payment_date)::int as year,
        count(*) as receipts
   from public.documents r
  where r.kind = 'receipt' and r.status = 'issued'
+   and not exists (select 1 from public.receipt_voids v where v.id = r.id)
  group by 1, 2;
 
 -- Backup banner: show it when 30 days passed or anything was issued since the last full export.

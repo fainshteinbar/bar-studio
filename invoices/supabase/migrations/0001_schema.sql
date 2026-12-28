@@ -217,4 +217,11 @@ create table if not exists public.document_messages (
 );
 create index if not exists document_messages_doc_idx on public.document_messages (document_id, at desc);
 
+-- Receipts written by mistake: the money never arrived, or another sum did. The receipt itself stays as it was issued;
+-- a row here takes it out of every total. id is the id of the receipt.
+create table if not exists public.receipt_voids (
+  id uuid primary key references public.documents (id) on delete restrict,
+  at timestamptz not null default now()
+);
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;

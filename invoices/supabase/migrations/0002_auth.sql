@@ -32,6 +32,7 @@ grant select, insert, update, delete on public.document_items to authenticated;
 grant select, insert, update, delete on public.services to authenticated;
 grant select, insert on public.document_messages to authenticated;
 grant select on public.audit_log to authenticated;
+grant select on public.receipt_voids to authenticated;   -- written only by void_receipt()
 revoke all on all sequences in schema public from anon, authenticated;
 
 insert into app.migrations (name) values ('0002_auth') on conflict do nothing;

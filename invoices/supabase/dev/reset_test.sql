@@ -23,7 +23,7 @@ drop function if exists public.convert_quote_to_invoice(uuid) cascade;
 drop function if exists public.mark_backup() cascade;
 drop view if exists public.v_backup_status, public.v_received_yearly, public.v_received_monthly,
   public.v_client_open_balance, public.v_documents_recent, public.v_quote_invoices, public.v_quote_status, public.v_invoice_balances cascade;
-drop table if exists public.document_messages, public.services, public.document_items, public.documents, public.projects, public.clients,
+drop table if exists public.receipt_voids, public.document_messages, public.services, public.document_items, public.documents, public.projects, public.clients,
   public.settings, public.audit_log cascade;
 drop type if exists public.payment_method, public.document_status, public.document_kind, public.currency cascade;
 drop schema if exists app cascade;
@@ -253,6 +253,13 @@ create table if not exists public.document_messages (
 );
 create index if not exists document_messages_doc_idx on public.document_messages (document_id, at desc);
 
+-- Receipts written by mistake: the money never arrived, or another sum did. The receipt itself stays as it was issued;
+-- a row here takes it out of every total. id is the id of the receipt.
+create table if not exists public.receipt_voids (
+  id uuid primary key references public.documents (id) on delete restrict,
+  at timestamptz not null default now()
+);
+
 insert into app.migrations (name) values ('0001_schema') on conflict do nothing;
 
 -- >>> 0002_auth.sql
@@ -290,6 +297,7 @@ grant select, insert, update, delete on public.document_items to authenticated;
 grant select, insert, update, delete on public.services to authenticated;
 grant select, insert on public.document_messages to authenticated;
 grant select on public.audit_log to authenticated;
+grant select on public.receipt_voids to authenticated;   -- written only by void_receipt()
 revoke all on all sequences in schema public from anon, authenticated;
 
 insert into app.migrations (name) values ('0002_auth') on conflict do nothing;
@@ -326,6 +334,7 @@ alter table public.document_items enable row level security;
 alter table public.audit_log enable row level security;
 alter table public.services enable row level security;
 alter table public.document_messages enable row level security;
+alter table public.receipt_voids enable row level security;
 alter table app.counters enable row level security;   -- no policies: only app.next_number() reaches it
 alter table app.migrations enable row level security;
 
@@ -348,6 +357,9 @@ select app.ensure_policy('public.document_messages', 'messages_select',
   'for select to authenticated using ((select app.is_owner()))');
 select app.ensure_policy('public.document_messages', 'messages_insert',
   'for insert to authenticated with check ((select app.is_owner()))');
+
+select app.ensure_policy('public.receipt_voids', 'receipt_voids_select',
+  'for select to authenticated using ((select app.is_owner()))');
 
 -- documents: read everything; create, edit and remove drafts only.
 -- A row can never be written as issued or with a number from the app; only issue_document() does that.
@@ -500,6 +512,9 @@ create or replace trigger documents_audit after insert or update or delete on pu
 create or replace trigger document_items_audit after insert or update or delete on public.document_items
   for each row execute function app.audit();
 
+create or replace trigger receipt_voids_audit after insert or update or delete on public.receipt_voids
+  for each row execute function app.audit();
+
 -- audit_log and counters: no edits, no removals, for anyone.
 create or replace function app.deny() returns trigger
 language plpgsql set search_path = ''
@@ -509,6 +524,10 @@ begin
     using errcode = 'P0001', hint = 'locked';
 end $$;
 
+create or replace trigger receipt_voids_no_update before update or delete on public.receipt_voids
+  for each row execute function app.deny();
+create or replace trigger receipt_voids_no_truncate before truncate on public.receipt_voids
+  for each statement execute function app.deny();
 create or replace trigger audit_log_no_update before update or delete on public.audit_log
   for each row execute function app.deny();
 create or replace trigger audit_log_no_truncate before truncate on public.audit_log
@@ -596,8 +615,9 @@ language sql stable set search_path = ''
 as $$
   select coalesce(sum(amount) filter (where kind = 'receipt'), 0),
          coalesce(sum(amount) filter (where kind = 'credit_note'), 0)
-    from public.documents
+    from public.documents d
    where parent_id = p_invoice_id and status = 'issued'
+     and not exists (select 1 from public.receipt_voids v where v.id = d.id)
 $$;
 
 -- The invoices a quote really has: issued, and not cancelled by a full credit note.
@@ -916,6 +936,23 @@ begin
   return n;
 end $$;
 
+-- void_receipt: a receipt that was issued by mistake stops counting. Nothing in it changes and its number stays taken.
+create or replace function public.void_receipt(p_id uuid) returns public.documents
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  d public.documents;
+begin
+  perform app.require_owner();
+  select * into d from public.documents where id = p_id;
+  if not found or d.kind <> 'receipt' or d.status <> 'issued' then
+    raise exception 'Only an issued receipt can be voided.' using errcode = 'P0001', hint = 'validation';
+  end if;
+  perform 1 from public.documents where id = d.parent_id for update;   -- one at a time with receipts and credits on the same invoice
+  insert into public.receipt_voids (id) values (d.id) on conflict do nothing;
+  return d;
+end $$;
+
 -- create_receipt_from_invoice: a draft receipt in one click. Labels default to the payment terms,
 -- e.g. "מקדמה 1 מתוך 2" / "Advance payment 1 of 2" for a 50/50 project.
 create or replace function public.create_receipt_from_invoice(
@@ -965,7 +1002,8 @@ begin
       select pr.payment_terms into v_terms from public.projects pr where pr.id = inv.project_id;
       v_parts := app.payment_parts(v_terms);
     end if;
-    select count(*) + 1 into v_seq from public.documents where parent_id = inv.id and kind = 'receipt';
+    select count(*) + 1 into v_seq from public.documents x where x.parent_id = inv.id and x.kind = 'receipt'
+      and not exists (select 1 from public.receipt_voids v where v.id = x.id);
     if inv.part is not null and p_amount = v_balance and v_paid = 0 then
       -- The invoice itself is one stage of a quote, and this pays all of it.
       v_he := case when inv.part = 1 then 'מקדמה' when inv.part = v_parts then 'יתרה' else format('תשלום %s מתוך %s', inv.part, v_parts) end;
@@ -1156,6 +1194,7 @@ end $$;
 revoke all on function public.issue_document(uuid) from public, anon, authenticated;
 revoke all on function public.issue_preview(uuid) from public, anon, authenticated;
 revoke all on function public.duplicate_document(uuid) from public, anon, authenticated;
+revoke all on function public.void_receipt(uuid) from public, anon, authenticated;
 revoke all on function public.create_receipt_from_invoice(uuid, numeric, public.payment_method, date, text, text) from public, anon, authenticated;
 revoke all on function public.convert_quote_to_invoice(uuid) from public, anon, authenticated;
 revoke all on function public.save_draft(uuid, jsonb, jsonb, timestamptz) from public, anon, authenticated;
@@ -1164,6 +1203,7 @@ revoke all on function public.mark_backup() from public, anon, authenticated;
 grant execute on function public.issue_document(uuid) to authenticated;
 grant execute on function public.issue_preview(uuid) to authenticated;
 grant execute on function public.duplicate_document(uuid) to authenticated;
+grant execute on function public.void_receipt(uuid) to authenticated;
 grant execute on function public.create_receipt_from_invoice(uuid, numeric, public.payment_method, date, text, text) to authenticated;
 grant execute on function public.convert_quote_to_invoice(uuid) to authenticated;
 grant execute on function public.save_draft(uuid, jsonb, jsonb, timestamptz) to authenticated;
@@ -1200,7 +1240,8 @@ select i.id,
     select coalesce(sum(x.amount) filter (where x.kind = 'receipt'), 0)::numeric(14,2) as paid,
            coalesce(sum(x.amount) filter (where x.kind = 'credit_note'), 0)::numeric(14,2) as credited
       from public.documents x
-     where x.parent_id = i.id and x.status = 'issued') t
+     where x.parent_id = i.id and x.status = 'issued'
+       and not exists (select 1 from public.receipt_voids v where v.id = x.id)) t
  where i.kind = 'invoice' and i.status = 'issued';
 
 -- A fully credited (cancelled) invoice does not count: its quote can be billed again.
@@ -1257,6 +1298,7 @@ select d.id,
        case when d.status = 'draft' then 'draft'
             when d.kind = 'invoice' then b.invoice_status
             when d.kind = 'quote' then qs.quote_status
+            when d.kind = 'receipt' and exists (select 1 from public.receipt_voids v where v.id = d.id) then 'cancelled'
             else 'issued' end as display_status,
        b.balance,
        d.lang,
@@ -1293,6 +1335,7 @@ select date_trunc('month', r.payment_date)::date as month,
        count(*) as receipts
   from public.documents r
  where r.kind = 'receipt' and r.status = 'issued'
+   and not exists (select 1 from public.receipt_voids v where v.id = r.id)
  group by 1, 2;
 
 create or replace view public.v_received_yearly with (security_invoker = true) as
@@ -1302,6 +1345,7 @@ select extract(year from r.payment_date)::int as year,
        count(*) as receipts
   from public.documents r
  where r.kind = 'receipt' and r.status = 'issued'
+   and not exists (select 1 from public.receipt_voids v where v.id = r.id)
  group by 1, 2;
 
 -- Backup banner: show it when 30 days passed or anything was issued since the last full export.
