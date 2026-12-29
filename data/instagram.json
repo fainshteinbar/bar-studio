@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:17:47.738Z",
+  "generated_at": "2026-12-29T20:17:51.308Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,10 +8,10 @@
     "total_videos": 67,
     "all_videos": 112,
     "excluded_trial": 45,
-    "total_views": 979111,
+    "total_views": 979156,
     "views_counted_over": 67,
     "views_sample": false,
-    "top_visible_views": 242645,
+    "top_visible_views": 242651,
     "top_visible_id": "17943051837086700",
     "shown": 67,
     "hidden": 0,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 474,
+      "views": 476,
       "likes": 14,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7815,
+      "views": 7832,
       "likes": 135,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -152,7 +152,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4915,
+      "views": 4916,
       "likes": 70,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -294,7 +294,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2825,
+      "views": 2826,
       "likes": 35,
       "niche": "ads",
       "niche_source": "manual"
@@ -336,7 +336,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2473,
+      "views": 2475,
       "likes": 83,
       "niche": "ads",
       "niche_source": "manual"
@@ -362,7 +362,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1998,
+      "views": 1999,
       "likes": 38,
       "niche": "ads",
       "niche_source": "manual"
@@ -420,7 +420,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3126,
+      "views": 3127,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -528,7 +528,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1881,
+      "views": 1882,
       "likes": 16
     },
     {
@@ -568,7 +568,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6176,
+      "views": 6184,
       "likes": 56,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -644,7 +644,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3228,
+      "views": 3229,
       "likes": 21
     },
     {
@@ -830,7 +830,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3837,
+      "views": 3838,
       "likes": 13
     },
     {
@@ -1014,7 +1014,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2106,
+      "views": 2107,
       "likes": 42,
       "niche": "events",
       "niche_source": "manual"
@@ -1080,7 +1080,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3603,
+      "views": 3607,
       "likes": 62
     },
     {
@@ -1664,7 +1664,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1699,
+      "views": 1700,
       "likes": 12,
       "playback": "file",
       "niche": "ai",
@@ -1690,7 +1690,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 622,
+      "views": 623,
       "likes": 7,
       "playback": "file",
       "niche": "realestate",
@@ -1742,7 +1742,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 1121,
+      "views": 1122,
       "likes": 20,
       "playback": "file",
       "niche": "food",
@@ -1888,7 +1888,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53207,
+      "views": 53209,
       "likes": 860,
       "playback": "file",
       "niche": "pov",
@@ -2200,8 +2200,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242645,
-      "likes": 5144,
+      "views": 242651,
+      "likes": 5145,
       "playback": "file",
       "niche": "food",
       "niche_source": "manual"
