@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:17:44.708Z",
+  "generated_at": "2026-12-30T23:17:50.974Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 67,
     "all_videos": 112,
     "excluded_trial": 45,
-    "total_views": 979510,
+    "total_views": 979518,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242662,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 603,
+      "views": 604,
       "likes": 17,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7913,
+      "views": 7914,
       "likes": 136,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -336,7 +336,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2485,
+      "views": 2486,
       "likes": 83,
       "niche": "ads",
       "niche_source": "manual"
@@ -420,7 +420,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3138,
+      "views": 3140,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -528,7 +528,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1882,
+      "views": 1883,
       "likes": 16
     },
     {
@@ -1638,7 +1638,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 718,
+      "views": 719,
       "likes": 19,
       "playback": "file",
       "niche": "food",
@@ -1888,7 +1888,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53221,
+      "views": 53223,
       "likes": 861,
       "playback": "file",
       "niche": "pov",
