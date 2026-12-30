@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:17:57.485Z",
+  "generated_at": "2026-12-30T07:17:34.318Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 67,
     "all_videos": 112,
     "excluded_trial": 45,
-    "total_views": 979243,
+    "total_views": 979255,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242653,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 496,
+      "views": 504,
       "likes": 15,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7853,
+      "views": 7857,
       "likes": 136,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -644,7 +644,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3229,
+      "views": 3230,
       "likes": 21
     },
     {
