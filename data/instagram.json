@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:17:44.541Z",
+  "generated_at": "2026-12-30T20:17:51.556Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,7 +8,7 @@
     "total_videos": 67,
     "all_videos": 112,
     "excluded_trial": 45,
-    "total_views": 979463,
+    "total_views": 979492,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242662,
@@ -42,7 +42,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 590,
+      "views": 601,
       "likes": 17,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -68,7 +68,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7898,
+      "views": 7906,
       "likes": 136,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -152,7 +152,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4924,
+      "views": 4927,
       "likes": 70,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -336,7 +336,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 2481,
+      "views": 2485,
       "likes": 83,
       "niche": "ads",
       "niche_source": "manual"
@@ -1251,7 +1251,7 @@
       "is_shared_to_feed": true,
       "flag_reason": "",
       "views": 11831,
-      "likes": 484,
+      "likes": 483,
       "niche": "pov",
       "niche_source": "gemini"
     },
@@ -1588,7 +1588,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3785,
+      "views": 3786,
       "likes": 46,
       "playback": "file",
       "niche": "comedy",
@@ -2434,7 +2434,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 58701,
+      "views": 58703,
       "likes": 2082,
       "playback": "file",
       "niche": "sport",
