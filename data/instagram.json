@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-31T17:17:40.397Z",
+  "generated_at": "2026-12-31T18:17:52.083Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "1bca0fd56fe4695e",
   "stats": {
     "total_videos": 67,
-    "all_videos": 112,
-    "excluded_trial": 45,
-    "total_views": 979817,
+    "all_videos": 113,
+    "excluded_trial": 46,
+    "total_views": 979824,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242666,
@@ -21,6 +21,22 @@
   },
   "hero": null,
   "items": [
+    {
+      "has_video": false,
+      "id": "18161066146534868",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/Dhn0gTFyltT/",
+      "timestamp": "2026-12-31T18:00:28+0000",
+      "caption": "We all have that friend who would film Medusa.\nWhich story should I film next?\n\nMade with AI\n#history #mythology #timetravel #storytelling",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 0,
+      "likes": 0
+    },
     {
       "has_video": true,
       "video_url": "https://fainshteinbar.github.io/bar-studio-media/reels/18134579755855621.mp4",
@@ -42,7 +58,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 628,
+      "views": 629,
       "likes": 18,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -68,7 +84,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 7978,
+      "views": 7983,
       "likes": 139,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -568,7 +584,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6218,
+      "views": 6219,
       "likes": 56,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -644,7 +660,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3245,
+      "views": 3246,
       "likes": 21
     },
     {
