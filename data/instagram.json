@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T20:17:44.494Z",
+  "generated_at": "2026-12-31T21:17:37.782Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
@@ -8,10 +8,10 @@
     "total_videos": 67,
     "all_videos": 113,
     "excluded_trial": 46,
-    "total_views": 979853,
+    "total_views": 979867,
     "views_counted_over": 67,
     "views_sample": false,
-    "top_visible_views": 242666,
+    "top_visible_views": 242667,
     "top_visible_id": "17943051837086700",
     "shown": 67,
     "hidden": 0,
@@ -34,7 +34,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 164,
+      "views": 168,
       "likes": 0
     },
     {
@@ -58,7 +58,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 629,
+      "views": 630,
       "likes": 18,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -84,7 +84,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8001,
+      "views": 8010,
       "likes": 139,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -584,7 +584,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6221,
+      "views": 6222,
       "likes": 57,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -846,7 +846,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3839,
+      "views": 3841,
       "likes": 13
     },
     {
@@ -1904,7 +1904,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53232,
+      "views": 53234,
       "likes": 861,
       "playback": "file",
       "niche": "pov",
@@ -2216,7 +2216,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 242666,
+      "views": 242667,
       "likes": 5144,
       "playback": "file",
       "niche": "food",
