@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T14:17:41.254Z",
+  "generated_at": "2027-01-01T18:17:52.028Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "1bca0fd56fe4695e",
   "stats": {
     "total_videos": 67,
-    "all_videos": 114,
-    "excluded_trial": 47,
-    "total_views": 980004,
+    "all_videos": 115,
+    "excluded_trial": 48,
+    "total_views": 980030,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242668,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "18133046611665649",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DhqHPLZSm7c/",
+      "timestamp": "2027-01-01T15:22:28+0000",
+      "caption": "Send this to the friend who’d film Medusa.\nWhich story should I film next?\nMade with AI\n#history #mythology #timetravel #storytelling",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 161,
+      "likes": 0
+    },
+    {
+      "has_video": false,
       "id": "17883454026566601",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/DhpuWdZyCDp/",
@@ -34,8 +50,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 974,
-      "likes": 4
+      "views": 1378,
+      "likes": 11
     },
     {
       "has_video": false,
@@ -50,8 +66,8 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 589,
-      "likes": 11
+      "views": 772,
+      "likes": 15
     },
     {
       "has_video": true,
@@ -100,7 +116,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8053,
+      "views": 8060,
       "likes": 139,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -184,7 +200,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4933,
+      "views": 4935,
       "likes": 70,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -452,7 +468,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3147,
+      "views": 3148,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -560,7 +576,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1884,
+      "views": 1885,
       "likes": 16
     },
     {
@@ -600,7 +616,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6245,
+      "views": 6251,
       "likes": 57,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -626,7 +642,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 5799,
+      "views": 5800,
       "likes": 37,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -676,7 +692,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3257,
+      "views": 3258,
       "likes": 21
     },
     {
@@ -764,7 +780,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 22910,
+      "views": 22912,
       "likes": 303,
       "niche": "food",
       "niche_source": "manual"
@@ -910,7 +926,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 3715,
+      "views": 3722,
       "likes": 19
     },
     {
@@ -1920,8 +1936,8 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53245,
-      "likes": 861,
+      "views": 53248,
+      "likes": 862,
       "playback": "file",
       "niche": "pov",
       "niche_source": "manual"
@@ -2154,7 +2170,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 4858,
+      "views": 4859,
       "likes": 110,
       "playback": "file",
       "niche": "comedy",
@@ -2180,7 +2196,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 52611,
+      "views": 52614,
       "likes": 1146,
       "playback": "file",
       "niche": "comedy",
