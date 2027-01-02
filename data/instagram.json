@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-02T09:18:22.053Z",
+  "generated_at": "2027-01-02T10:17:58.260Z",
   "placeholder": false,
   "source": "instagram api → github pages media repo",
   "media_base_url": "https://fainshteinbar.github.io/bar-studio-media",
   "build_inputs": "1bca0fd56fe4695e",
   "stats": {
     "total_videos": 67,
-    "all_videos": 115,
-    "excluded_trial": 48,
-    "total_views": 980107,
+    "all_videos": 116,
+    "excluded_trial": 49,
+    "total_views": 980114,
     "views_counted_over": 67,
     "views_sample": false,
     "top_visible_views": 242668,
@@ -23,6 +23,22 @@
   "items": [
     {
       "has_video": false,
+      "id": "18122403404010880",
+      "placeholder": false,
+      "permalink": "https://www.instagram.com/reel/DhsG4Oly1cV/",
+      "timestamp": "2027-01-02T09:58:18+0000",
+      "caption": "כמה סבבים הילדים שלכם כבר עברו?\nשלחו למי שיורד איתכם למקלט.\nנוצר ב־AI. הדמויות והמקום לא אמיתיים, והצלילים בסרט הם לא התרעה אמיתית.\n#מקלט #ממד #הורים #אמהות #ישראל",
+      "lane": "reels",
+      "visible": false,
+      "status": "excluded-trial",
+      "excluded": "trial",
+      "is_shared_to_feed": false,
+      "flag_reason": "",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "has_video": false,
       "id": "18133046611665649",
       "placeholder": false,
       "permalink": "https://www.instagram.com/reel/DhqHPLZSm7c/",
@@ -34,7 +50,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 198,
+      "views": 202,
       "likes": 0
     },
     {
@@ -50,7 +66,7 @@
       "excluded": "trial",
       "is_shared_to_feed": false,
       "flag_reason": "",
-      "views": 1570,
+      "views": 1598,
       "likes": 11
     },
     {
@@ -90,7 +106,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 657,
+      "views": 658,
       "likes": 18,
       "niche": "realestate",
       "niche_source": "gemini"
@@ -116,7 +132,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 8077,
+      "views": 8078,
       "likes": 139,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -468,7 +484,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 3148,
+      "views": 3150,
       "likes": 41,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -616,7 +632,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 6262,
+      "views": 6264,
       "likes": 57,
       "niche": "comedy",
       "niche_source": "gemini"
@@ -1936,7 +1952,7 @@
       "status": "shown",
       "is_shared_to_feed": true,
       "flag_reason": "",
-      "views": 53254,
+      "views": 53255,
       "likes": 861,
       "playback": "file",
       "niche": "pov",
